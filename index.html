@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=210" />
+  <link rel="stylesheet" href="style.css?v=211" />
   <style>
     /* ── 언어 토글 버튼 ── */
     .lang-toggle {
@@ -58,6 +58,7 @@
         <a href="#analysis" data-i18n="nav_analysis">분석 역량</a>
         <a href="#report"   data-i18n="nav_report">보고서</a>
         <a href="#cases"    data-i18n="nav_cases">활용 사례</a>
+        <a href="#security" data-i18n="nav_security">보안</a>
       </div>
       <!-- 언어 전환 토글 -->
       <div class="lang-toggle">
@@ -75,6 +76,7 @@
       <a href="#analysis" data-i18n="nav_analysis">분석 역량</a>
       <a href="#report"   data-i18n="nav_report">보고서</a>
       <a href="#cases"    data-i18n="nav_cases">활용 사례</a>
+      <a href="#security" data-i18n="nav_security">보안</a>
     </div>
   </nav>
 
@@ -109,6 +111,10 @@
         <a href="#process" class="btn btn-ghost btn-lg">
           <span data-i18n="hero_cta_ghost">어떻게 진행되나요?</span>
         </a>
+      </div>
+      <div class="hero-trust-badge fade-up delay-3">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span data-i18n="hero_trust_badge">AI 모델 학습 절대 미사용(Zero-Training) · 전 구간 암호화 보호 · 요청 시 즉시 영구 파기</span>
       </div>
       <div class="hero-stats fade-up delay-4">
         <div class="stat-item">
@@ -658,6 +664,89 @@
     </div>
   </section>
 
+  <!-- ─── 보안 및 아이디어 기밀 보호 ─── -->
+  <section class="security-section section-dark" id="security">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-label" data-i18n="sec_label">SECURITY &amp; CONFIDENTIALITY</span>
+        <h2 class="section-title" data-i18n="sec_title">
+          대표님의 미공개 사업 아이디어,<br /><span class="gradient-text">오직 대표님만의 기밀</span>로 남습니다
+        </h2>
+        <p class="section-desc" data-i18n="sec_desc">
+          창업 아이템과 원가·수익 구조를 외부에 입력하는 것이 조심스러우신가요?<br />힐스톤은 데이터 무학습 격리와 암호화 설계를 통해 입력하신 모든 사업 정보의 기밀성과 독점적 권리를 철저히 보호합니다.
+        </p>
+      </div>
+
+      <div class="security-grid">
+        <div class="security-card fade-up">
+          <div class="security-badge" data-i18n="sec_c1_badge">01 · ZERO TRAINING</div>
+          <h3 data-i18n="sec_c1_title">AI 모델 학습 절대 미사용</h3>
+          <p data-i18n="sec_c1_desc">입력하신 사업 아이템, 원가, 전략 데이터는 외부 공개 AI 모델의 학습 데이터로 절대 사용되지 않습니다. 다른 사용자의 분석이나 추천 결과에 대표님의 아이디어가 노출될 가능성을 원천 차단합니다.</p>
+        </div>
+
+        <div class="security-card fade-up delay-1">
+          <div class="security-badge" data-i18n="sec_c2_badge">02 · ENCRYPTION &amp; ANONYMIZED SEARCH</div>
+          <h3 data-i18n="sec_c2_title">전 구간 암호화 및 익명 리서치</h3>
+          <p data-i18n="sec_c2_desc">모든 데이터는 전송 구간(SSL/TLS)과 저장 시 암호화로 보호됩니다. 실시간 시장·경쟁사 조사를 수행할 때도 고유 상호와 민감 수치를 제외한 일반 산업 키워드로만 안전하게 검색합니다.</p>
+        </div>
+
+        <div class="security-card fade-up delay-2">
+          <div class="security-badge" data-i18n="sec_c3_badge">03 · STRICT ISOLATION &amp; IP RIGHTS</div>
+          <h3 data-i18n="sec_c3_title">내부 열람 차단 및 권리 100% 귀속</h3>
+          <p data-i18n="sec_c3_desc">계정별 접근 통제(RLS)로 타인 및 운영진의 임의 열람을 차단하며, 오직 고객의 기술지원 요청 시에만 제한적으로 확인합니다. 입력한 아이디어와 생성된 보고서의 모든 지식재산권은 100% 고객에게 귀속됩니다.</p>
+        </div>
+
+        <div class="security-card fade-up delay-3">
+          <div class="security-badge" data-i18n="sec_c4_badge">04 · DATA SOVEREIGNTY &amp; PURGE</div>
+          <h3 data-i18n="sec_c4_title">즉시 영구 파기 및 보관 통제</h3>
+          <p data-i18n="sec_c4_desc">보고서 PDF를 내려받은 뒤 서버에 기록을 남기고 싶지 않다면 언제든 삭제·영구 파기를 요청 및 실행할 수 있습니다. 파기 시 입력한 답변과 분석 데이터는 복구 불가능한 방식으로 완전 삭제됩니다.</p>
+        </div>
+      </div>
+
+      <div class="security-faq-wrap fade-up">
+        <div class="security-faq-item open">
+          <button type="button" class="security-faq-btn" aria-expanded="true">
+            <span data-i18n="sec_faq1_q">Q. 아직 공개되지 않은 창업 아이디어인데, 입력한 내용이 AI에 학습되어 다른 사람에게 노출되지 않나요?</span>
+            <span class="security-faq-icon" aria-hidden="true">−</span>
+          </button>
+          <div class="security-faq-panel">
+            <p data-i18n="sec_faq1_a">절대 노출되지 않습니다. 힐스톤은 입력 데이터를 모델 재학습에 사용하지 않는 기업 전용 보안 API(Zero-Training Policy)만을 사용하며, 사용자 간 데이터는 완전히 격리되어 처리됩니다. 대표님이 입력하신 아이디어가 타인의 보고서나 외부 AI 답변에 활용되지 않습니다.</p>
+          </div>
+        </div>
+
+        <div class="security-faq-item">
+          <button type="button" class="security-faq-btn" aria-expanded="false">
+            <span data-i18n="sec_faq2_q">Q. 힐스톤 내부 직원이나 운영진이 제 사업계획 내용을 임의로 볼 수 있나요?</span>
+            <span class="security-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="security-faq-panel">
+            <p data-i18n="sec_faq2_a">계정별 행 단위 격리(RLS) 및 최소 권한 원칙에 따라 타인과 내부 직원의 임의 열람은 엄격히 제한됩니다. 오직 고객 본인이 오류 복구 등 기술지원을 위해 명시적으로 요청·동의한 경우에 한해서만 제한적으로 점검이 이루어집니다.</p>
+          </div>
+        </div>
+
+        <div class="security-faq-item">
+          <button type="button" class="security-faq-btn" aria-expanded="false">
+            <span data-i18n="sec_faq3_q">Q. 컨설팅 보고서를 받은 뒤 서버에서 제 사업 정보를 완전히 지울 수 있나요?</span>
+            <span class="security-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="security-faq-panel">
+            <p data-i18n="sec_faq3_a">네. 완성된 보고서를 PDF로 저장하신 뒤 세션 삭제 또는 파기 요청을 진행하시면 입력하신 질문 답변과 분석 데이터는 복구 불가능한 방법으로 지체 없이 영구 삭제됩니다.</p>
+          </div>
+        </div>
+
+        <div class="security-faq-item">
+          <button type="button" class="security-faq-btn" aria-expanded="false">
+            <span data-i18n="sec_faq4_q">Q. 입력한 사업 구상과 생성된 전략 보고서의 지식재산권은 누구에게 있나요?</span>
+            <span class="security-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="security-faq-panel">
+            <p data-i18n="sec_faq4_a">100% 대표님(이용자)에게 있습니다. 힐스톤은 고객이 입력한 모든 사업 정보와 최종 생성된 보고서에 대해 어떠한 권리도 주장하지 않으며, 외부 제3자에게 데이터를 판매하거나 공유하지 않습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ─── CTA ─── -->
   <section class="cta-section section-dark" id="cta">
     <div class="cta-glow"></div>
@@ -707,6 +796,7 @@
             <a href="#analysis" data-i18n="footer_analysis">분석 역량</a>
             <a href="#report"   data-i18n="footer_report">보고서</a>
             <a href="#cases"    data-i18n="footer_cases">활용 사례</a>
+            <a href="#security" data-i18n="footer_security">보안 및 기밀 보호</a>
           </div>
           <div class="footer-col">
             <h5 data-i18n="footer_support">지원</h5>
@@ -745,7 +835,7 @@
     </div>
   </div>
 
-  <script src="lang.js?v=210"></script>
-  <script src="script.js?v=210"></script>
+  <script src="lang.js?v=211"></script>
+  <script src="script.js?v=211"></script>
 </body>
 </html>

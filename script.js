@@ -366,4 +366,27 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // ─── 14. 보안 및 기밀 보호 FAQ 아코디언 ───
+  const securityFaqItems = document.querySelectorAll('.security-faq-item');
+  securityFaqItems.forEach((item) => {
+    const btn = item.querySelector('.security-faq-btn');
+    const icon = item.querySelector('.security-faq-icon');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('open');
+      securityFaqItems.forEach((other) => {
+        other.classList.remove('open');
+        const otherBtn = other.querySelector('.security-faq-btn');
+        const otherIcon = other.querySelector('.security-faq-icon');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        if (otherIcon) otherIcon.textContent = '+';
+      });
+      if (willOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        if (icon) icon.textContent = '−';
+      }
+    });
+  });
 });
