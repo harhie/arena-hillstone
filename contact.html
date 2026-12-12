@@ -310,17 +310,12 @@
 
         <button type="submit" class="btn-submit">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          문의 보내기
+          이메일 앱에서 문의 작성
         </button>
 
       </form>
 
-      <!-- 완료 메시지 -->
-      <div class="success-msg" id="successMsg">
-        <div class="success-icon">✉️</div>
-        <h3>문의가 접수되었습니다</h3>
-        <p>영업일 기준 1일 이내에 입력하신 이메일로 답변 드리겠습니다.<br />감사합니다.</p>
-      </div>
+      <p role="status" id="mailHelp">이메일 앱에서 직접 보내야 접수됩니다. 앱이 열리지 않으면 입력 내용을 복사해 contact@hillstone.cc로 보내 주세요.</p>
     </div>
   </div>
 
@@ -336,9 +331,16 @@
   <script>
     function handleSubmit(e) {
       e.preventDefault();
-      // 실제 서버 연동 전 UI 확인용 처리
-      document.getElementById('contactForm').style.display = 'none';
-      document.getElementById('successMsg').style.display = 'block';
+      const f = e.currentTarget.elements;
+      const body = [f.namedItem('name').value, f.company.value, f.email.value, f.message.value,
+        '개인정보 수집 동의: 예', '마케팅 동의: ' + (f.marketing.checked ? '예' : '아니오')].join('\n');
+      const url = 'mailto:contact@hillstone.cc?subject=' + encodeURIComponent(f.category.selectedOptions[0].textContent) + '&body=' + encodeURIComponent(body);
+      if (url.length > 1900) {
+        document.getElementById('mailHelp').textContent = '내용이 길어 자동으로 열 수 없습니다. 입력 내용을 복사해 contact@hillstone.cc로 직접 보내 주세요.';
+        return;
+      }
+      document.getElementById('mailHelp').textContent = '아직 접수되지 않았습니다. 이메일 앱에서 보내 주세요. 열리지 않으면 contact@hillstone.cc로 직접 보내 주세요.';
+      window.location.href = url;
     }
   </script>
 </body>

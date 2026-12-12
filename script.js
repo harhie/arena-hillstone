@@ -344,6 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 모든 '컨설팅 요청하기' 링크에 클릭 이벤트 연결
   document.querySelectorAll('a[href^="https://app.hillstone.cc"]').forEach((link) => {
     link.addEventListener('click', (e) => {
+      if (!window.matchMedia("(max-width: 1024px)").matches) return;
       e.preventDefault();
       openDesktopModal(link.href);
     });

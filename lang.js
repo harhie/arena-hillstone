@@ -85,7 +85,7 @@ const i18n = {
     process_desc:     "복잡한 사업 분석을 6단계의 체계적인 과정으로 진행합니다.<br />각 단계에서 확보된 정보와 근거가 다음 단계의 분석을 더 정확하게 만듭니다.",
     step1_badge:      "약 10분",
     step1_title:      "사업에 대해 이야기해 주세요",
-    step1_desc:       "10여개의 핵심 질문을 통해 사업의 전체 그림을 파악합니다. 어떤 문제를 해결하려는지, 누구를 위한 것인지, 어떤 환경에서 운영되는지 — 사업을 이해하기 위한 가장 중요한 정보부터 하나씩 여쭤봅니다.",
+    step1_desc:       "기본 질문 4개을 통해 사업의 전체 그림을 파악합니다. 어떤 문제를 해결하려는지, 누구를 위한 것인지, 어떤 환경에서 운영되는지 — 사업을 이해하기 위한 가장 중요한 정보부터 하나씩 여쭤봅니다.",
     step1_chip1: "사업 목적과 해결할 문제", step1_chip2: "제품·서비스의 핵심",
     step1_chip3: "목표 고객",              step1_chip4: "시장과 지역 범위",
     step1_chip5: "현재 진행 단계",          step1_chip6: "수익 구조",
@@ -202,7 +202,7 @@ const i18n = {
 
     /* ── CTA ── */
     cta_title:    "사업의 핵심 질문에 대한<br /><span class=\"gradient-text\">구조화된 답</span>을 받아보세요",
-    cta_desc:     "10여개의 질문으로 시작합니다. 약 15~20분이면 충분합니다.",
+    cta_desc:     "기본 4개 포함 최대 28개 항목을 확인하고, 답변에 따라 추가 검증 질문이 이어집니다.",
     cta_btn:      "컨설팅 요청하기",
     disclaimer_title: "알려 드립니다",
     disclaimer_desc:  "Hillstone Arena AI 컨설팅은 의사결정에 도움을 드리는 분석 보조 도구입니다. 법률, 의료, 투자 영역의 확정적인 전문 자문을 대체하지 않으며, 중요한 결정에는 반드시 해당 분야 전문가의 검토를 받으시기를 권합니다.",
@@ -304,7 +304,7 @@ const i18n = {
     process_desc:     "Complex business analysis conducted through a systematic 6-step process.<br />Information and evidence gathered at each stage makes the next step more precise.",
     step1_badge:      "~10 min",
     step1_title:      "Tell us about your business",
-    step1_desc:       "We capture the full picture of your business through about 10 key questions—what problem you're solving, who it's for, and what environment you're operating in.",
+    step1_desc:       "We capture the full picture of your business through 4 initial questions—what problem you're solving, who it's for, and what environment you're operating in.",
     step1_chip1: "Business purpose & problem to solve", step1_chip2: "Core product / service",
     step1_chip3: "Target customers",                   step1_chip4: "Market & geographic scope",
     step1_chip5: "Current stage",                      step1_chip6: "Revenue model",
@@ -421,7 +421,7 @@ const i18n = {
 
     /* ── CTA ── */
     cta_title:    "Get <span class=\"gradient-text\">structured answers</span><br />to your business's core questions",
-    cta_desc:     "It starts with about 10 questions. Around 15–20 minutes is all you need.",
+    cta_desc:     "Review up to 28 items including 4 initial questions, followed by verification questions based on your answers.",
     cta_btn:      "Request Consulting",
     disclaimer_title: "Please Note",
     disclaimer_desc:  "Hillstone Arena AI Consulting is an analytical support tool to assist in decision-making. It does not replace definitive professional advice in legal, medical, or investment fields. For important decisions, we strongly recommend review by a relevant domain expert.",
