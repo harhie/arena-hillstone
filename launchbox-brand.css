@@ -1,0 +1,5 @@
+.launchbox-lockup{display:inline-flex;align-items:center;gap:8px;color:#fff;white-space:nowrap;font-weight:820;font-size:20px;letter-spacing:-.035em;line-height:1;text-decoration:none}
+.launchbox-lockup img{height:28px;width:28px;flex:none}
+.launchbox-lockup--footer{font-size:24px}
+.launchbox-lockup--footer img{height:32px;width:32px}
+@media(max-width:360px){.launchbox-lockup:not(.launchbox-lockup--footer){gap:5px;font-size:16px}.launchbox-lockup:not(.launchbox-lockup--footer) img{height:23px;width:23px}}
