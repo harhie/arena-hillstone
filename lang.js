@@ -1,12 +1,12 @@
 /* ══════════════════════════════════════════════
-   ArenaChat — 다국어 번역 데이터
+   LaunchBox — 다국어 번역 데이터
    lang.js
    ══════════════════════════════════════════════ */
 
 const i18n = {
   ko: {
     /* ── 페이지 메타 ── */
-    page_title: "Hillstone Arena AI Consulting — 글로벌 Top 3 컨설팅펌의 방법론을 적용한 AI 전략 컨설팅",
+    page_title: "LaunchBox — AI 사업성 검증 · 전략 컨설팅",
 
     /* ── 네비게이션 ── */
     nav_methodology:  "방법론",
@@ -18,7 +18,7 @@ const i18n = {
 
     /* ── 히어로 ── */
     hero_tagline_1:   "지금까지 경험해보지 못한",
-    hero_tagline_2:   "최고의 AI 전략 컨설팅",
+    hero_tagline_2:   "AI 사업성 검증 · 전략 컨설팅",
     hero_tagline_3:   "이 시작됩니다",
     hero_subtitle:    "글로벌 Top 3 컨설팅펌(McKinsey · BCG · Bain)의 핵심 방법론을 AI로 구현하여<br />기존 수천만 원 수준의 컨설팅 비용으로 얻을 수 있었던 독보적인 전략 인사이트를 제공합니다.",
     hero_cta_primary: "컨설팅 요청하기",
@@ -31,12 +31,12 @@ const i18n = {
     /* ── 데스크톱 최적화 모달 ── */
     desktop_modal_badge:   "기기 최적화 안내",
     desktop_modal_title:   "본 서비스는 데스크톱(PC)에 최적화되어 있습니다",
-    desktop_modal_desc:    "Hillstone Arena의 심층 AI 전략 컨설팅 및 보고서는 <strong>데스크톱(PC) 환경에 최적화</strong>되어 있습니다.<br />모바일 환경에서는 일부 분석 차트 열람 및 입력이 제한될 수 있으므로, 원활한 진단을 위해 가급적 PC 접속을 권장합니다.",
+    desktop_modal_desc:    "LaunchBox의 심층 AI 전략 컨설팅 및 보고서는 <strong>데스크톱(PC) 환경에 최적화</strong>되어 있습니다.<br />모바일 환경에서는 일부 분석 차트 열람 및 입력이 제한될 수 있으므로, 원활한 진단을 위해 가급적 PC 접속을 권장합니다.",
     desktop_modal_confirm: "계속 진행하기",
     desktop_modal_cancel:  "취소",
 
     /* ── 문제 제기 ── */
-    problem_label:    "WHY HILLSTONE ARENA",
+    problem_label:    "WHY LAUNCHBOX",
     problem_title:    "사업 결정 앞에서<br /><span class=\"gradient-text\">이런 고민</span>을 하고 계신가요?",
     problem_card1_title: "\"시장에 가능성이 있는 건 알겠는데, 어디서부터 시작해야 할지 모르겠습니다\"",
     problem_card1_desc:  "좋은 아이디어가 있지만 실행 가능성을 체계적으로 검증할 방법이 없어 감에 의존하게 됩니다.",
@@ -138,7 +138,7 @@ const i18n = {
     /* ── 보고서 ── */
     report_label: "CONSULTING REPORT",
     report_title: "결론부터 시작하고<br /><span class=\"gradient-text\">근거로 뒷받침</span>하는<br />보고서",
-    report_philosophy: "Hillstone Arena의 보고서는 McKinsey의 <strong>피라미드 구조 방식</strong>으로 작성됩니다. 가장 중요한 결론을 먼저 제시하고, 그 결론을 지지하는 근거를 단계적으로 펼칩니다. 모든 근거에는 출처가 명시되며, 확인된 사실과 전략적 추론을 명확히 구분합니다.",
+    report_philosophy: "LaunchBox의 보고서는 McKinsey의 <strong>피라미드 구조 방식</strong>으로 작성됩니다. 가장 중요한 결론을 먼저 제시하고, 그 결론을 지지하는 근거를 단계적으로 펼칩니다. 모든 근거에는 출처가 명시되며, 확인된 사실과 전략적 추론을 명확히 구분합니다.",
     pyramid_l1:  "핵심 결론",
     pyramid_l2:  "독립된 3대 근거",
     pyramid_l3:  "사실 · 외부 근거 · 데이터 · 계산",
@@ -192,7 +192,7 @@ const i18n = {
     sec_c4_title: "즉시 영구 파기 및 보관 통제",
     sec_c4_desc:  "보고서 PDF를 내려받은 뒤 서버에 기록을 남기고 싶지 않다면 언제든 삭제·영구 파기를 요청 및 실행할 수 있습니다. 파기 시 입력한 답변과 분석 데이터는 복구 불가능한 방식으로 완전 삭제됩니다.",
     sec_faq1_q:   "Q. 아직 공개되지 않은 창업 아이디어인데, 입력한 내용이 AI에 학습되어 다른 사람에게 노출되지 않나요?",
-    sec_faq1_a:   "절대 노출되지 않습니다. 힐스톤은 입력 데이터를 모델 재학습에 사용하지 않는 기업 전용 보안 API(Zero-Training Policy)만을 사용하며, 사용자 간 데이터는 완전히 격리되어 처리됩니다. 대표님이 입력하신 아이디어가 타인의 보고서나 외부 AI 답변에 활용되지 않습니다.",
+    sec_faq1_a:   "절대 노출되지 않습니다. LaunchBox(운영사 Hillstone Partners)는 입력 데이터를 모델 재학습에 사용하지 않는 기업 전용 보안 API(Zero-Training Policy)만을 사용하며, 사용자 간 데이터는 완전히 격리되어 처리됩니다. 대표님이 입력하신 아이디어가 타인의 보고서나 외부 AI 답변에 활용되지 않습니다.",
     sec_faq2_q:   "Q. 힐스톤 내부 직원이나 운영진이 제 사업계획 내용을 임의로 볼 수 있나요?",
     sec_faq2_a:   "계정별 행 단위 격리(RLS) 및 최소 권한 원칙에 따라 타인과 내부 직원의 임의 열람은 엄격히 제한됩니다. 오직 고객 본인이 오류 복구 등 기술지원을 위해 명시적으로 요청·동의한 경우에 한해서만 제한적으로 점검이 이루어집니다.",
     sec_faq3_q:   "Q. 컨설팅 보고서를 받은 뒤 서버에서 제 사업 정보를 완전히 지울 수 있나요?",
@@ -205,7 +205,7 @@ const i18n = {
     cta_desc:     "기본 4개 포함 최대 28개 항목을 확인하고, 답변에 따라 추가 검증 질문이 이어집니다.",
     cta_btn:      "컨설팅 요청하기",
     disclaimer_title: "알려 드립니다",
-    disclaimer_desc:  "Hillstone Arena AI 컨설팅은 의사결정에 도움을 드리는 분석 보조 도구입니다. 법률, 의료, 투자 영역의 확정적인 전문 자문을 대체하지 않으며, 중요한 결정에는 반드시 해당 분야 전문가의 검토를 받으시기를 권합니다.",
+    disclaimer_desc:  "LaunchBox AI 컨설팅은 의사결정에 도움을 드리는 분석 보조 도구입니다. 법률, 의료, 투자 영역의 확정적인 전문 자문을 대체하지 않으며, 중요한 결정에는 반드시 해당 분야 전문가의 검토를 받으시기를 권합니다.",
 
     /* ── 푸터 ── */
     footer_tagline:     "데이터 기반 전략 컨설팅",
@@ -220,12 +220,12 @@ const i18n = {
     footer_terms:       "이용 약관",
     footer_privacy:     "개인정보 처리방침",
     footer_contact:     "문의하기",
-    footer_copyright:   "© 2026 Hillstone. All rights reserved.",
+    footer_copyright:   "© 2026 Hillstone Partners. All rights reserved.",
   },
 
   en: {
     /* ── 페이지 메타 ── */
-    page_title: "Hillstone Arena AI Consulting — AI-Powered Strategy Consulting with Global Top 3 Methodology",
+    page_title: "LaunchBox — AI Business Validation & Strategy Consulting",
 
     /* ── 네비게이션 ── */
     nav_methodology:  "Methodology",
@@ -237,7 +237,7 @@ const i18n = {
 
     /* ── 히어로 ── */
     hero_tagline_1:   "Experience the",
-    hero_tagline_2:   "Premier Strategy Consulting",
+    hero_tagline_2:   "AI Business Validation & Strategy Consulting",
     hero_tagline_3:   "you've never seen before",
     hero_subtitle:    "We implement the core methodologies of the Global Top 3 consulting firms (McKinsey · BCG · Bain) through AI,<br />delivering the unparalleled strategic insights once reserved for multi-million dollar engagements.",
     hero_cta_primary: "Request Consulting",
@@ -250,12 +250,12 @@ const i18n = {
     /* ── 데스크톱 최적화 모달 ── */
     desktop_modal_badge:   "Device Optimization Notice",
     desktop_modal_title:   "Optimized for Desktop (PC) Use",
-    desktop_modal_desc:    "Hillstone Arena's comprehensive strategic consulting and reports are <strong>optimized for desktop (PC) environments</strong>.<br />Certain analytical charts, data entry, and dashboards may be limited on mobile devices. For the best diagnosis experience, we strongly recommend accessing via desktop.",
+    desktop_modal_desc:    "LaunchBox's comprehensive strategic consulting and reports are <strong>optimized for desktop (PC) environments</strong>.<br />Certain analytical charts, data entry, and dashboards may be limited on mobile devices. For the best diagnosis experience, we strongly recommend accessing via desktop.",
     desktop_modal_confirm: "Continue to Consulting",
     desktop_modal_cancel:  "Cancel",
 
     /* ── 문제 제기 ── */
-    problem_label:    "WHY HILLSTONE ARENA",
+    problem_label:    "WHY LAUNCHBOX",
     problem_title:    "Do you face these challenges<br />before <span class=\"gradient-text\">major business decisions?</span>",
     problem_card1_title: "\"I can see the market potential, but I don't know where to start\"",
     problem_card1_desc:  "You have a great idea but no systematic way to validate its feasibility, so you end up relying on gut feeling.",
@@ -357,7 +357,7 @@ const i18n = {
     /* ── 보고서 ── */
     report_label: "CONSULTING REPORT",
     report_title: "Start with conclusions,<br />supported by <span class=\"gradient-text\">evidence</span>—<br />that's our report",
-    report_philosophy: "Hillstone Arena reports follow McKinsey's <strong>Pyramid Structure</strong>. We present the most important conclusion first, then lay out supporting evidence in stages. Every piece of evidence is cited, and verified facts are clearly distinguished from strategic reasoning.",
+    report_philosophy: "LaunchBox reports follow McKinsey's <strong>Pyramid Structure</strong>. We present the most important conclusion first, then lay out supporting evidence in stages. Every piece of evidence is cited, and verified facts are clearly distinguished from strategic reasoning.",
     pyramid_l1:  "Core Conclusion",
     pyramid_l2:  "3 Supporting Arguments",
     pyramid_l3:  "Facts · External Evidence · Data · Calculations",
@@ -424,7 +424,7 @@ const i18n = {
     cta_desc:     "Review up to 28 items including 4 initial questions, followed by verification questions based on your answers.",
     cta_btn:      "Request Consulting",
     disclaimer_title: "Please Note",
-    disclaimer_desc:  "Hillstone Arena AI Consulting is an analytical support tool to assist in decision-making. It does not replace definitive professional advice in legal, medical, or investment fields. For important decisions, we strongly recommend review by a relevant domain expert.",
+    disclaimer_desc:  "LaunchBox is an analytical support tool to assist in decision-making. It does not replace definitive professional advice in legal, medical, or investment fields. For important decisions, we strongly recommend review by a relevant domain expert.",
 
     /* ── 푸터 ── */
     footer_tagline:     "Data-Driven Strategy Consulting",
@@ -439,7 +439,7 @@ const i18n = {
     footer_terms:       "Terms of Service",
     footer_privacy:     "Privacy Policy",
     footer_contact:     "Contact Us",
-    footer_copyright:   "© 2026 Hillstone. All rights reserved.",
+    footer_copyright:   "© 2026 Hillstone Partners. All rights reserved.",
   }
 };
 
