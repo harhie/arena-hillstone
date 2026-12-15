@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="LaunchBox">
-  <path fill="#D8AB63" d="M8 35.5 46.3 14 63 23.3 24.7 44.8v28.8L8 64.3Z"/>
-  <path fill="#F5E4D1" d="M30.3 47.8 68.6 26.3 88 37.1 49.7 58.6Z"/>
-  <path fill="#F5E4D1" d="M30.3 54.7 46.4 63.6v22.1l-16.1-8.9Z"/>
-  <path fill="#D7AAB0" d="M52.9 63.6 88 44v22.1L52.9 85.7Z"/>
+  <path fill="#C81E32" d="M8 35.5 46.3 14 63 23.3 24.7 44.8v28.8L8 64.3Z"/>
+  <path fill="#FFFFFF" d="M30.3 47.8 68.6 26.3 88 37.1 49.7 58.6Z"/>
+  <path fill="#F4C2C9" d="M30.3 54.7 46.4 63.6v22.1l-16.1-8.9Z"/>
+  <path fill="#8E1828" d="M52.9 63.6 88 44v22.1L52.9 85.7Z"/>
 </svg>

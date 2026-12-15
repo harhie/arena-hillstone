@@ -2,963 +2,2415 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/images/launchbox-symbol.svg" />
-  <link rel="stylesheet" href="/launchbox-brand.css" />
+  <link rel="icon" type="image/svg+xml" href="/images/launchbox-symbol.svg?v=3" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LaunchBox — AI 사업성 검증 · 전략 컨설팅</title>
-  <meta name="description" content="LaunchBox는 출시 전 사업성을 검증하고 실행 전략을 설계하는 AI 컨설팅 서비스입니다." />
+  <meta name="description" content="LaunchBox는 사업성을 검증하고 실행 전략을 설계하는 AI 컨설팅 서비스입니다." />
   <meta property="og:title" content="LaunchBox — AI 사업성 검증 · 전략 컨설팅" />
-  <meta property="og:description" content="LaunchBox는 출시 전 사업성을 검증하고 실행 전략을 설계하는 AI 컨설팅 서비스입니다." />
+  <meta property="og:description" content="LaunchBox는 사업성을 검증하고 실행 전략을 설계하는 AI 컨설팅 서비스입니다." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://launchbox.hillstone.cc/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=212" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    /* ── 언어 토글 버튼 ── */
-    .lang-toggle {
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --font-ko: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-num: 'Space Grotesk', 'Noto Sans KR', sans-serif;
+      --brand-red: #8e1828;
+      --brand-red-hover: #a81d31;
+      --brand-rose: #ff7a8a;
+      --accent-day: #fbbf24;
+      --accent-night: #ff7a8a;
+      --accent-final: #fde047;
+      --ui-bg: rgba(14, 9, 13, 0.74);
+      --ui-border: rgba(255, 255, 255, 0.16);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #05070d;
+      color: #ffffff;
+      font-family: var(--font-ko);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: #05070d;
+      color: #ffffff;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── 상단 고정 네비게이션 (데스크톱 + 모바일) ─── */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: 58px;
+      background: rgba(6, 9, 17, 0.78);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0 clamp(16px, 4vw, 40px);
+    }
+    .nav-inner {
+      max-width: 1320px;
+      height: 100%;
+      margin: 0 auto;
       display: flex;
       align-items: center;
-      gap: 2px;
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 20px;
-      padding: 3px;
-      margin-left: 16px;
-      flex-shrink: 0;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .lang-btn {
-      background: none;
-      border: none;
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-num);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .nav-brand img { width: 24px; height: 24px; display: block; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.82);
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: #ffffff; }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      background: var(--brand-red);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .nav-cta:hover { background: var(--brand-red-hover); }
+    .nav-cta:active { transform: scale(0.95); }
+
+    .nav-hamburger {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
       cursor: pointer;
-      font-family: 'Inter', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      color: rgba(255,255,255,0.45);
-      padding: 4px 10px;
-      border-radius: 16px;
-      transition: all .2s;
-      line-height: 1;
     }
-    .lang-btn.active {
-      background: rgba(255,255,255,0.15);
+    .nav-hamburger span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 58px;
+      left: 0;
+      right: 0;
+      z-index: 48;
+      background: rgba(8, 12, 22, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 16px 20px 22px;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      padding: 12px 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mobile-drawer a:last-child { border-bottom: none; }
+
+    /* ─── 우측 세로 섹션 도트 내비게이션 (데스크톱) ─── */
+    #section-dots {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 8px;
+      border-radius: 9999px;
+      background: rgba(8, 12, 22, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .s-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.34);
+      cursor: pointer;
+      padding: 0;
+      transition: height 0.25s ease, background-color 0.25s ease;
+    }
+    .s-dot.active {
+      height: 24px;
+      background: #ffffff;
+    }
+
+    /* ─── 풀스크린 2.5D 시네마틱 섹션 (클릭 전환 없음, 모든 장 독립 노출) ─── */
+    .story-section {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: #080c16;
+      --px: 0;
+      --py: 0;
+    }
+
+    /* 방향성 스크림 */
+    .story-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .story-section[data-align="left"]::after {
+      background: linear-gradient(90deg,
+        rgba(8, 10, 18, 0.88) 0%,
+        rgba(8, 10, 18, 0.72) 48%,
+        rgba(8, 10, 18, 0.36) 100%);
+    }
+    .story-section[data-align="right"]::after {
+      background: linear-gradient(270deg,
+        rgba(8, 10, 18, 0.88) 0%,
+        rgba(8, 10, 18, 0.72) 48%,
+        rgba(8, 10, 18, 0.36) 100%);
+    }
+    .story-section[data-align="center"]::after {
+      background: radial-gradient(ellipse 80% 78% at 50% 50%,
+        rgba(8, 10, 18, 0.86) 0%,
+        rgba(8, 10, 18, 0.68) 52%,
+        rgba(8, 10, 18, 0.44) 100%);
+    }
+    .story-section.is-cover::after {
+      background: linear-gradient(180deg,
+        rgba(8, 10, 18, 0.72) 0%,
+        rgba(8, 10, 18, 0.58) 48%,
+        rgba(8, 10, 18, 0.74) 100%);
+    }
+    /* 01 GLOBAL FRAMEWORK: 우측 슬레이트 벽면의 은은한 MBB 로고가 자연스럽게 보이도록 우측 스크림 경량화 */
+    #method.story-section::after {
+      background: linear-gradient(90deg,
+        rgba(8, 10, 18, 0.86) 0%,
+        rgba(8, 10, 18, 0.62) 44%,
+        rgba(8, 10, 18, 0.14) 100%);
+    }
+    /* 03 HOW IT WORKS: 우측 6인 AI 컨설턴트 패널이 또렷하게 보이도록 우측 스크림 경량화 */
+    #process.story-section::after {
+      background: linear-gradient(90deg,
+        rgba(8, 10, 18, 0.76) 0%,
+        rgba(8, 10, 18, 0.44) 42%,
+        rgba(8, 10, 18, 0.08) 100%);
+    }
+    /* 05 PYRAMID REPORT: 우측 3단 피라미드 다이어그램이 또렷하게 보이도록 우측 스크림 경량화 */
+    #report-pyramid.story-section::after {
+      background: linear-gradient(90deg,
+        rgba(8, 10, 18, 0.76) 0%,
+        rgba(8, 10, 18, 0.42) 42%,
+        rgba(8, 10, 18, 0.08) 100%);
+    }
+
+    /* 3-레이어 2.5D 스택 (움직이는 평면/이미지에 filter 금지) */
+    .layer-stack {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      transform: translate3d(-50%, -50%, 0) scale(1.1);
+      pointer-events: none;
+    }
+    .plane {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.14s ease-out;
+    }
+    .z-scene {
+      z-index: 1;
+      will-change: transform;
+      transform: translate3d(calc(var(--px) * -2.5%), calc(var(--py) * -2.5%), 0);
+    }
+    .z-cover-title {
+      z-index: 2;
+      will-change: transform;
+      transform: translate3d(calc(var(--px) * -3.5%), calc(var(--py) * -3.5%), 0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 96px 24px 80px;
+      pointer-events: none;
+    }
+    .z-near {
+      z-index: 3;
+      will-change: transform;
+      transform: translate3d(calc(var(--px) * -6.5%), calc(var(--py) * -6.5%), 0);
+      pointer-events: none;
+    }
+    .plane img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ─── 1페이지 표지 (Z-샌드위치 Hero) ─── */
+    .cover-inner {
+      position: relative;
+      z-index: 6;
+      text-align: center;
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 110px 24px 84px;
+    }
+    .cover-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      background: rgba(8, 12, 22, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 18px;
+    }
+    .cover-wordmark {
+      font-family: var(--font-num);
+      font-size: clamp(3.6rem, min(12.5vw, 20dvh), 11.5rem);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      text-shadow: 0 10px 36px rgba(5, 10, 22, 0.45);
+      white-space: nowrap;
+    }
+    .cover-subtitle {
+      margin-top: 20px;
+      font-size: clamp(1.2rem, 2.5vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      color: rgba(255, 255, 255, 0.96);
+      text-wrap: balance;
+      text-shadow: 0 4px 20px rgba(5, 10, 22, 0.55);
+    }
+    .cover-desc {
+      margin: 14px auto 0;
+      max-width: 640px;
+      font-size: clamp(0.96rem, 1.35vw, 1.18rem);
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.65;
+    }
+    .hero-cta-row {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-pill-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 9999px;
+      background: var(--brand-red);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 190, 200, 0.22);
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-pill-primary:hover { background: var(--brand-red-hover); }
+    .btn-pill-primary:active { transform: scale(0.95); }
+
+    .btn-pill-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 9999px;
+      background: rgba(8, 12, 22, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-pill-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.68);
+    }
+    .btn-pill-ghost:active { transform: scale(0.95); }
+
+    .cover-meta {
+      margin-top: 28px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .cover-meta span {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(8, 12, 22, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 6;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── 2~11 본문 섹션 레이아웃 ─── */
+    .copy-wrap {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 110px clamp(22px, 6.5vw, 88px) 84px;
+      display: flex;
+      align-items: center;
+    }
+    .story-section[data-align="left"] .copy-wrap { justify-content: flex-start; text-align: left; }
+    .story-section[data-align="right"] .copy-wrap { justify-content: flex-end; text-align: right; }
+    .story-section[data-align="center"] .copy-wrap { justify-content: center; text-align: center; }
+
+    .copy-block {
+      max-width: min(580px, 50%);
+      will-change: transform;
+      transform: translate3d(calc(var(--px) * -3.5%), calc(var(--py) * -3.5%), 0);
+      transition: transform 0.14s ease-out;
+    }
+    .story-section[data-align="center"] .copy-block { max-width: min(760px, 76%); }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(8, 12, 22, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-family: var(--font-num);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 14px;
+    }
+    .tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--metric-color, var(--accent-day));
+    }
+
+    .hero-metric {
+      font-family: var(--font-num);
+      font-size: clamp(3.4rem, min(9.5vw, 16dvh), 9.2rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+      color: var(--metric-color, var(--accent-day));
+      margin-bottom: 14px;
+    }
+    .slide-h2 {
+      font-size: clamp(1.75rem, min(3.4vw, 5.6dvh), 3.3rem);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-wrap: balance;
+      margin-bottom: 16px;
+    }
+    .slide-sub {
+      font-size: clamp(1rem, min(1.55vw, 2.5dvh), 1.38rem);
+      font-weight: 400;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 26px;
+    }
+
+    .action-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .story-section[data-align="right"] .action-row { justify-content: flex-end; }
+    .story-section[data-align="center"] .action-row { justify-content: center; }
+
+    .detail-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+      font-family: var(--font-ko);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .detail-trigger:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+    .detail-trigger:active { transform: scale(0.96); }
+
+    /* ─── 적응형 반대편 사이드바 (#detail-sidebar) ─── */
+    #sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(4, 7, 15, 0.56);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+    #sidebar-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    #detail-sidebar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: min(580px, 100vw);
+      z-index: 85;
+      background: rgba(11, 15, 26, 0.97);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      overflow-y: auto;
+      padding: 32px clamp(20px, 4vw, 34px) 44px;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    #detail-sidebar.no-transition { transition: none !important; }
+    #detail-sidebar.side-right {
+      right: 0; left: auto; border-right: none;
+      transform: translate3d(100%, 0, 0);
+    }
+    #detail-sidebar.side-left {
+      left: 0; right: auto; border-left: none;
+      transform: translate3d(-100%, 0, 0);
+    }
+    #detail-sidebar.open { transform: translate3d(0, 0, 0); }
+
+    .sb-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .sb-kicker {
+      font-family: var(--font-num);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--brand-rose);
+      margin-bottom: 6px;
+    }
+    .sb-title { font-size: 22px; font-weight: 900; line-height: 1.32; letter-spacing: -0.02em; }
+    .sb-close {
+      flex: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .sb-summary {
+      font-size: 15px;
+      line-height: 1.68;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 24px;
+    }
+    .sb-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .sb-kpi {
+      padding: 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .sb-kpi-label { font-size: 12.5px; color: rgba(255, 255, 255, 0.68); margin-bottom: 6px; }
+    .sb-kpi-val {
+      font-family: var(--font-num);
+      font-size: 23px;
+      font-weight: 700;
+      color: #fbbf24;
+      margin-bottom: 4px;
+    }
+    .sb-kpi-note { font-size: 12px; color: rgba(255, 255, 255, 0.68); line-height: 1.45; }
+    .sb-chart { margin-bottom: 26px; }
+    .sb-chart-title { font-size: 13.5px; font-weight: 700; color: rgba(255, 255, 255, 0.92); margin-bottom: 12px; }
+    .sb-bar-row { margin-bottom: 12px; }
+    .sb-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 5px;
+    }
+    .sb-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .sb-bar-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #8e1828, #ff7a8a);
+    }
+    .sb-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .sb-bullets li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .sb-bullets li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--brand-rose);
+      font-weight: 900;
+    }
+    .sb-why-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .sb-why-card {
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 3px solid var(--brand-rose);
+    }
+    .sb-why-card h4 {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.45;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .sb-why-card p {
+      font-size: 14px;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .sb-mbb-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .sb-mbb-card {
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .sb-mbb-head {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .sb-mbb-logo {
+      display: block;
+      width: auto;
+      margin-bottom: 10px;
+      opacity: 0.96;
+    }
+    .sb-mbb-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.62);
+    }
+    .sb-mbb-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sb-mbb-item {
+      position: relative;
+      padding-left: 16px;
+    }
+    .sb-mbb-dot {
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .sb-mbb-item strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+    .sb-mbb-item p {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    /* 03 HOW IT WORKS 6단계 타임라인 카드 */
+    .sb-steps {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-left: 34px;
+    }
+    .sb-steps::before {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 16px;
+      bottom: 16px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .sb-step {
+      position: relative;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+    .sb-step-num {
+      position: absolute;
+      left: -34px;
+      top: 16px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #a81d31, #721320);
+      border: 1px solid rgba(255, 122, 138, 0.45);
+      color: #ffffff;
+      font-family: var(--font-num);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(142, 24, 40, 0.45);
+    }
+    .sb-step-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: rgba(142, 24, 40, 0.32);
+      border: 1px solid rgba(255, 122, 138, 0.28);
+      color: #ff9aa6;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .sb-step-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .sb-step-desc {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.76);
+    }
+    .sb-step-desc strong {
+      color: #ff9aa6;
+      font-weight: 700;
+    }
+    .sb-step-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+    .sb-step-chips span {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .sb-step-dots {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .sb-step-dots li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .sb-step-dots li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-rose);
+    }
+    .sb-step-quote {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+    .sb-step-quote-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ff9aa6;
+      margin-bottom: 6px;
+    }
+    .sb-step-quote-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .sb-step-quote-tags {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .sb-step-quote-tags span {
+      padding: 3px 9px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .sb-step-quote-tags span.accent {
+      background: rgba(142, 24, 40, 0.35);
+      color: #ff9aa6;
+    }
+    .sb-step-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .sb-step-bar-row {
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .sb-step-bar-track {
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .sb-step-bar-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #8e1828, #ff7a8a);
+    }
+    .sb-step-bar-label {
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .sb-step-bar-rank {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ff9aa6;
+    }
+    .sb-step-checks {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .sb-step-checks li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .sb-step-checks li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #4ade80;
+      font-weight: 800;
+    }
+    /* 04 10 CORE AXES 2열 카드 그리드 */
+    .sb-axes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .sb-axis-card {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sb-axis-card:first-child {
+      border-color: rgba(255, 122, 138, 0.34);
+    }
+    .sb-axis-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(142, 24, 40, 0.28);
+      border: 1px solid rgba(255, 122, 138, 0.25);
+      color: #ff9aa6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sb-axis-icon svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .sb-axis-card h4 {
+      font-size: 14.5px;
+      font-weight: 800;
       color: #ffffff;
     }
-    .lang-btn:hover:not(.active) {
-      color: rgba(255,255,255,0.75);
+    .sb-axis-card p {
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    @media (max-width: 520px) {
+      .sb-axes-grid { grid-template-columns: 1fr; }
+    }
+    /* 05 PYRAMID REPORT 10개 챕터 리스트 */
+    .sb-chapters {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .sb-chapter {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+    .sb-chapter-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #a81d31, #781422);
+      border: 1px solid rgba(255, 122, 138, 0.35);
+      color: #ffffff;
+      font-family: var(--font-num);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sb-chapter-body h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+    .sb-chapter-body p {
+      font-size: 13.2px;
+      line-height: 1.52;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    /* 06 USE CASES 6가지 활용 사례 카드 */
+    .sb-usecases {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .sb-usecase-card {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+    .sb-usecase-badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      background: rgba(142, 24, 40, 0.34);
+      border: 1px solid rgba(255, 122, 138, 0.28);
+      color: #ff9aa6;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .sb-usecase-card h4 {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .sb-usecase-card p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.74);
+    }
+    .sb-usecase-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 13px;
+    }
+    .sb-usecase-chips span {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    /* 07 WELCOME OFFER 전체 요금표 카드 */
+    .sb-pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .sb-plan-card {
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+    }
+    .sb-plan-card.is-best {
+      background: linear-gradient(180deg, rgba(142, 24, 40, 0.24) 0%, rgba(28, 12, 18, 0.65) 100%);
+      border-color: rgba(255, 122, 138, 0.48);
+    }
+    .sb-plan-badge {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(142, 24, 40, 0.34);
+      border: 1px solid rgba(255, 122, 138, 0.28);
+      color: #ff9aa6;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .sb-plan-card.is-best .sb-plan-badge {
+      background: #a81d31;
+      border-color: rgba(255, 160, 174, 0.45);
+      color: #ffffff;
+    }
+    .sb-plan-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+    .sb-plan-points {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.64);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .sb-plan-orig {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.46);
+      text-decoration: line-through;
+    }
+    .sb-plan-price {
+      font-family: var(--font-num);
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffccd3;
+      line-height: 1.2;
+      margin: 2px 0 6px;
+    }
+    .sb-plan-off {
+      align-self: flex-start;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(168, 29, 49, 0.42);
+      color: #ff9aa6;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .sb-plan-meta {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.68);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .sb-plan-desc {
+      font-size: 12.2px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.74);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .sb-plan-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .sb-plan-cta:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .sb-plan-card.is-best .sb-plan-cta {
+      background: #8e1828;
+      border-color: rgba(255, 130, 148, 0.45);
+      color: #ffffff;
+    }
+    .sb-plan-card.is-best .sb-plan-cta:hover {
+      background: #a81d31;
+    }
+    .sb-pricing-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      margin-bottom: 18px;
+    }
+    .sb-pricing-note-col h5 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .sb-pricing-note-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sb-pricing-note-col li {
+      position: relative;
+      padding-left: 13px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.74);
+    }
+    .sb-pricing-note-col li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: rgba(255, 255, 255, 0.55);
+    }
+    .sb-voucher-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ff9aa6;
+    }
+    .sb-voucher-link:hover { text-decoration: underline; }
+    @media (max-width: 520px) {
+      .sb-pricing-grid { grid-template-columns: 1fr; }
+    }
+    /* 08 SECURITY 4대 보안 원칙 카드 */
+    .sb-sec-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .sb-sec-card {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-top: 2px solid rgba(168, 29, 49, 0.72);
+    }
+    .sb-sec-kicker {
+      font-family: var(--font-num);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ff9aa6;
+      margin-bottom: 8px;
+    }
+    .sb-sec-card h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .sb-sec-card p {
+      font-size: 13.5px;
+      line-height: 1.64;
+      color: rgba(255, 255, 255, 0.76);
+    }
+    /* 08 SECURITY 보안 Q&A 아코디언 */
+    .sb-faq-wrap {
+      margin-top: 24px;
+      margin-bottom: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 20px;
+    }
+    .sb-faq-heading {
+      font-family: var(--font-num);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ff9aa6;
+      margin-bottom: 12px;
+    }
+    .sb-faq-item {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .sb-faq-btn {
+      width: 100%;
+      padding: 15px 4px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+      transition: color 0.2s ease;
+    }
+    .sb-faq-btn:hover,
+    .sb-faq-item.open .sb-faq-btn {
+      color: #ff9aa6;
+    }
+    .sb-faq-icon {
+      flex-shrink: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ff9aa6;
+    }
+    .sb-faq-panel {
+      display: none;
+      padding: 0 4px 16px;
+      font-size: 13.3px;
+      line-height: 1.66;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .sb-faq-item.open .sb-faq-panel {
+      display: block;
+    }
+    .sb-source {
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    /* ─── 공식 푸터 ─── */
+    .site-footer {
+      background: #070a12;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 56px clamp(20px, 5vw, 60px) 40px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-brand-col { max-width: 380px; }
+    .footer-brand-col p {
+      margin-top: 12px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.62);
+    }
+    .footer-cols {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+    }
+    .footer-col h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+    .footer-col a:hover { color: var(--brand-rose); }
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ─── 모바일 반응형 (≤ 860px) ─── */
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: inline-flex; }
+      #section-dots { display: none; }
+
+      .story-section {
+        min-height: 100svh;
+      }
+      .layer-stack {
+        transform: translate3d(-50%, -50%, 0) scale(1);
+      }
+      .z-scene, .z-cover-title, .z-near, .copy-block {
+        transform: none !important;
+      }
+      .z-near {
+        opacity: 0.48;
+      }
+      #method .z-scene img {
+        object-position: 66% center;
+      }
+      #process .z-scene img {
+        object-position: 78% center;
+      }
+      #report-pyramid .z-scene img {
+        object-position: 72% center;
+      }
+      .story-section[data-align="left"]::after,
+      .story-section[data-align="right"]::after,
+      .story-section[data-align="center"]::after {
+        background: linear-gradient(180deg,
+          rgba(8, 12, 22, 0.45) 0%,
+          rgba(8, 12, 22, 0.72) 48%,
+          rgba(8, 12, 22, 0.88) 100%);
+      }
+      .copy-wrap {
+        padding: 96px 22px 68px;
+        justify-content: flex-start !important;
+        text-align: left !important;
+      }
+      .story-section[data-align="center"] .copy-wrap {
+        justify-content: center !important;
+        text-align: center !important;
+      }
+      .copy-block,
+      .story-section[data-align="center"] .copy-block {
+        max-width: 100%;
+        width: 100%;
+      }
+      .story-section[data-align="right"] .action-row {
+        justify-content: flex-start;
+      }
+      .hero-metric {
+        font-size: clamp(3rem, 14vw, 4.6rem);
+      }
+      .slide-h2 {
+        font-size: clamp(1.6rem, 7vw, 2.3rem);
+      }
+      .slide-sub {
+        font-size: 1rem;
+      }
+      .cover-inner {
+        padding: 102px 20px 76px;
+      }
+      .cover-wordmark {
+        font-size: clamp(3.1rem, 15vw, 4.6rem);
+      }
+      .sb-kpis {
+        grid-template-columns: 1fr;
+      }
+      .mbb-wall-sign {
+        right: 6%;
+        top: 16%;
+        width: 88%;
+        opacity: 0.24;
+        transform: none;
+        justify-content: center;
+        gap: 22px;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- ─── 네비게이션 ─── -->
-  <nav class="nav nav-dark" id="nav">
+  <!-- ─── 상단 네비게이션 ─── -->
+  <nav class="site-nav" aria-label="메인 메뉴">
     <div class="nav-inner">
-      <a href="#" class="nav-logo">
-        <span class="launchbox-lockup"><img src="/images/launchbox-symbol-dark.svg" width="28" height="28" alt="" /><span>LaunchBox</span></span>
+      <a href="#hero" class="nav-brand">
+        <img src="/images/launchbox-symbol-dark.svg?v=3" width="24" height="24" alt="" />
+        <span>LaunchBox</span>
       </a>
       <div class="nav-links">
-        <a href="#mbb"      data-i18n="nav_methodology">방법론</a>
-        <a href="#process"  data-i18n="nav_process">진행 방식</a>
-        <a href="#analysis" data-i18n="nav_analysis">분석 역량</a>
-        <a href="#report"   data-i18n="nav_report">보고서</a>
-        <a href="#cases"    data-i18n="nav_cases">활용 사례</a>
-        <a href="#pricing"  data-i18n="nav_pricing">요금 안내</a>
-        <a href="#security" data-i18n="nav_security">보안</a>
+        <a href="#method">방법론</a>
+        <a href="#process">진행 방식</a>
+        <a href="#report">분석 · 보고서</a>
+        <a href="#pricing">요금 안내</a>
+        <a href="#security">보안</a>
       </div>
-      <!-- 언어 전환 토글 -->
-      <div class="lang-toggle">
-        <button class="lang-btn"        data-lang="ko" onclick="applyLang('ko')">KO</button>
-        <button class="lang-btn active" data-lang="en" onclick="applyLang('en')">EN</button>
+      <div class="nav-right">
+        <a href="https://app.hillstone.cc" class="nav-cta">컨설팅 요청하기</a>
+        <button type="button" class="nav-hamburger" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
-      <button class="nav-mobile-toggle" id="mobileToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <!-- 모바일 메뉴 -->
-    <div class="nav-mobile-menu" id="mobileMenu">
-      <a href="#mbb"      data-i18n="nav_methodology">방법론</a>
-      <a href="#process"  data-i18n="nav_process">진행 방식</a>
-      <a href="#analysis" data-i18n="nav_analysis">분석 역량</a>
-      <a href="#report"   data-i18n="nav_report">보고서</a>
-      <a href="#cases"    data-i18n="nav_cases">활용 사례</a>
-      <a href="#pricing"  data-i18n="nav_pricing">요금 안내</a>
-      <a href="#security" data-i18n="nav_security">보안</a>
     </div>
   </nav>
 
-  <!-- ─── 히어로 ─── -->
-  <section class="hero" id="hero">
-    <video class="hero-video" autoplay muted loop playsinline>
-      <source src="https://videos.pexels.com/video-files/3129671/3129671-sd_640_360_30fps.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-bg-grid"></div>
-    <div class="hero-glow hero-glow-1"></div>
-    <div class="hero-glow hero-glow-2"></div>
-    <div class="container">
-      <div class="mbb-logos fade-up" style="display: flex; align-items: center; gap: 40px; justify-content: center; margin-bottom: 24px; opacity: 0.85;">
-        <img src="images/mckinsey.svg" alt="McKinsey" style="height: 32px; filter: brightness(0) invert(1);" />
-        <img src="images/bcg.svg" alt="BCG" style="height: 24px; filter: brightness(0) invert(1);" />
-        <img src="images/bain.svg" alt="Bain" style="height: 22px; filter: brightness(0) invert(1);" />
-      </div>
-      <h1 class="hero-title fade-up delay-1">
-        <span class="hero-brand-title" style="display: block; font-size: clamp(3.2rem, 7vw, 5.2rem); font-weight: 900; letter-spacing: -0.03em; background: linear-gradient(135deg, #ffffff 10%, #f0c0c8 50%, #d44050 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; filter: drop-shadow(0 0 35px rgba(153, 19, 37, 0.5));">LaunchBox</span>
-        <span data-i18n="hero_tagline_1">지금까지 경험해보지 못한</span><br />
-        <span class="gradient-text" data-i18n="hero_tagline_2" style="background: linear-gradient(135deg, #f0c0c8, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">AI 사업성 검증 · 전략 컨설팅</span>
-        <span data-i18n="hero_tagline_3">이 시작됩니다</span>
-      </h1>
-      <p class="hero-subtitle fade-up delay-2" data-i18n="hero_subtitle">
-        글로벌 Top 3 컨설팅펌(McKinsey · BCG · Bain)의 핵심 방법론을 AI로 구현하여<br />기존 수천만 원 수준의 컨설팅 비용으로 얻을 수 있었던 독보적인 전략 인사이트를 제공합니다.
-      </p>
-      <div class="hero-actions fade-up delay-3">
-        <a href="https://app.hillstone.cc" class="btn btn-primary btn-lg">
-          <span data-i18n="hero_cta_primary">컨설팅 요청하기</span>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="#process" class="btn btn-ghost btn-lg">
-          <span data-i18n="hero_cta_ghost">어떻게 진행되나요?</span>
-        </a>
-      </div>
-      <div class="hero-trust-badge fade-up delay-3">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        <span data-i18n="hero_trust_badge">AI 모델 학습 절대 미사용(Zero-Training) · 전 구간 암호화 보호 · 요청 시 즉시 영구 파기</span>
-      </div>
-      <div class="hero-stats fade-up delay-4">
-        <div class="stat-item">
-          <span class="stat-number" data-target="3">0</span>
-          <span class="stat-label" data-i18n="stat_label_1">글로벌 Top 컨설팅펌 방법론</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-number" data-target="10">0</span>
-          <span class="stat-label" data-i18n="stat_label_2">핵심 분석 축 커버리지</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-number" data-target="14">0</span>
-          <span class="stat-label" data-i18n="stat_label_3">보고서 분석 섹션</span>
-        </div>
-      </div>
-    </div>
-    <div class="hero-scroll-indicator fade-up delay-5">
-      <div class="scroll-line"></div>
-    </div>
-  </section>
+  <!-- 모바일 드로어 메뉴 -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="모바일 메뉴">
+    <a href="#method">방법론 (12개 프레임워크 · 1,000+ 데이터)</a>
+    <a href="#process">진행 방식 (6단계 · 최대 28개 항목)</a>
+    <a href="#report">분석 · 보고서 (10개 축 · 30·60·90일)</a>
+    <a href="#pricing">요금 안내 (19,900원~ · 20P)</a>
+    <a href="#security">보안 및 기밀 보호</a>
+    <a href="faq.html">자주 묻는 질문 (FAQ)</a>
+    <a href="contact.html">문의하기</a>
+  </div>
 
-  <!-- ─── 문제 제기 ─── -->
-  <section class="problem-section section-dark" id="problem">
-    <div class="container">
-      <div class="problem-grid">
-        <div class="problem-text fade-up">
-          <span class="section-label" data-i18n="problem_label">WHY LAUNCHBOX</span>
-          <h2 class="section-title" data-i18n="problem_title">
-            사업 결정 앞에서<br /><span class="gradient-text">이런 고민</span>을 하고 계신가요?
-          </h2>
+  <!-- 우측 섹션 도트 (데스크톱) -->
+  <aside id="section-dots" aria-label="섹션 바로가기"></aside>
+
+  <main>
+    <!-- 01. 표지 (Hero · Day) -->
+    <section class="story-section is-cover" id="hero" data-align="center" data-section-name="시작">
+      <div class="layer-stack">
+        <div class="plane z-scene">
+          <img src="images/keynote/sec01_bg.webp" alt="LaunchBox 서울 스카이라인 아트리움" fetchpriority="high" decoding="async" />
         </div>
-        <div class="problem-cards">
-          <div class="problem-card scroll-reveal stagger-1">
-            <div class="problem-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-            </div>
-            <h3 data-i18n="problem_card1_title">"시장에 가능성이 있는 건 알겠는데, 어디서부터 시작해야 할지 모르겠습니다"</h3>
-            <p data-i18n="problem_card1_desc">좋은 아이디어가 있지만 실행 가능성을 체계적으로 검증할 방법이 없어 감에 의존하게 됩니다.</p>
-          </div>
-          <div class="problem-card scroll-reveal stagger-2">
-            <div class="problem-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-            </div>
-            <h3 data-i18n="problem_card2_title">"전문 컨설팅은 수천만 원이 넘고, 일반 자문은 너무 피상적입니다"</h3>
-            <p data-i18n="problem_card2_desc">깊이 있는 분석이 필요하지만, 대형 컨설팅펌의 비용은 감당하기 어렵습니다.</p>
-          </div>
-          <div class="problem-card scroll-reveal stagger-3">
-            <div class="problem-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-            </div>
-            <h3 data-i18n="problem_card3_title">"AI에게 물어봐도 일반 검색 결과에서 벗어나지 못하고, 매번 똑같은 답만 합니다"</h3>
-            <p data-i18n="problem_card3_desc">단순 리서치나 데이터 검색 결과물이 아니라 검증된 진단 알고리즘을 통한 결과물이 필요합니다.</p>
+        <div class="plane z-near">
+          <img src="images/keynote/sec01_fg.webp" alt="" fetchpriority="high" decoding="async" />
+        </div>
+      </div>
+      <div class="cover-inner">
+        <div class="cover-kicker">AI BUSINESS VALIDATION · STRATEGY CONSULTING</div>
+        <h1 class="cover-wordmark">LaunchBox</h1>
+        <p class="cover-subtitle">사업성을 검증하는 AI 전략 컨설팅</p>
+        <p class="cover-desc">글로벌 Top 3 컨설팅펌(McKinsey · BCG · Bain)의 핵심 방법론과 국내 1,000개 이상 기업 검증 데이터를 결합해, 사업 실행 전 냉정한 진단과 실행 로드맵을 제공합니다.</p>
+        <div class="hero-cta-row">
+          <a href="https://app.hillstone.cc" class="btn-pill-primary">컨설팅 요청하기 →</a>
+          <button type="button" class="btn-pill-ghost detail-trigger" data-detail-id="why">왜 LaunchBox인가요? +</button>
+        </div>
+        <div class="cover-meta">
+          <span>McKinsey · BCG · Bain</span>
+          <span>16개 업종 맞춤 검증</span>
+          <span>AI 무학습 · 전 구간 암호화</span>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">아래로 스크롤하여 전체 보기 ↓</div>
+    </section>
+
+    <!-- 02. 글로벌 3대 펌 프레임워크 (Left · 다크 슬레이트 벽면 MBB 로고) -->
+    <section class="story-section" id="method" data-align="left" data-section-name="MBB 프레임워크" style="--metric-color: var(--accent-night);">
+      <div class="layer-stack">
+        <div class="plane z-scene">
+          <img src="images/keynote/sec03_mbb_wall_bg.webp?v=3" alt="McKinsey, BCG, Bain 로고가 각인된 다크 슬레이트 보드룸 벽면 배경" loading="lazy" decoding="async" />
+        </div>
+        <div class="plane z-near">
+          <img src="images/keynote/sec02_fg.webp" alt="" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div class="copy-wrap">
+        <div class="copy-block">
+          <div class="section-tag"><span class="tag-dot"></span><span>01 · GLOBAL FRAMEWORK</span></div>
+          <div class="hero-metric">12개</div>
+          <h2 class="slide-h2">McKinsey · BCG · Bain 프레임워크</h2>
+          <p class="slide-sub">MECE·가설 주도·이슈 트리·단위 경제학·시나리오 플래닝까지 글로벌 3대 전략 컨설팅펌의 12개 핵심 방법론을 AI로 구현했습니다.</p>
+          <div class="action-row">
+            <button type="button" class="detail-trigger" data-detail-id="mbb">방법론 상세 보기 +</button>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ─── MBB 방법론 ─── -->
-  <section class="mbb-section section-dark" id="mbb">
-    <div class="container">
-      <div class="section-header fade-up">
-        <span class="section-label" data-i18n="mbb_label">GLOBAL CONSULTING FRAMEWORK</span>
-        <h2 class="section-title" data-i18n="mbb_title">
-          세계 최고 컨설팅펌의<br /><span class="gradient-text">검증된 방법론</span>을 그대로 적용합니다
-        </h2>
-        <p class="section-desc" data-i18n="mbb_desc">
-          50년 이상 글로벌 기업들의 전략적 의사결정을 이끌어 온<br />3대 컨설팅펌의 핵심 방법론을 AI로 구현하여 모든 비즈니스 검증에 적용합니다.
-        </p>
+    <!-- 03. 국내 기업 검증 데이터 (Right) -->
+    <section class="story-section" id="method-data" data-align="right" data-section-name="국내 데이터" style="--metric-color: var(--accent-day);">
+      <div class="layer-stack">
+        <div class="plane z-scene">
+          <img src="images/keynote/sec02_bg.webp" alt="현대적 기업 오피스 빌딩군" loading="lazy" decoding="async" />
+        </div>
+        <div class="plane z-near">
+          <img src="images/keynote/sec03_fg.webp" alt="" loading="lazy" decoding="async" />
+        </div>
       </div>
-
-      <div class="mbb-grid">
-        <!-- 맥킨지 -->
-        <div class="mbb-card cascade-in scroll-reveal">
-          <div class="mbb-card-header">
-            <div class="mbb-logo-image">
-              <img src="images/mckinsey.svg" alt="McKinsey" style="filter: brightness(0) invert(1);" />
-            </div>
-            <div>
-              <span class="mbb-tagline" data-i18n="mck_tagline">가설 기반 문제 해결</span>
-            </div>
-          </div>
-          <div class="mbb-methods">
-            <div class="mbb-method">
-              <div class="mbb-method-dot"></div>
-              <div><h4 data-i18n="mck_m1_title">MECE 분석</h4><p data-i18n="mck_m1_desc">상호 배타적이고 전체를 포괄하는 분류로 문제를 빠짐없이 분해합니다</p></div>
-            </div>
-            <div class="mbb-method">
-              <div class="mbb-method-dot"></div>
-              <div><h4 data-i18n="mck_m2_title">가설 주도 접근</h4><p data-i18n="mck_m2_desc">핵심 가설을 먼저 세우고, 데이터와 근거로 체계적으로 검증합니다</p></div>
-            </div>
-            <div class="mbb-method">
-              <div class="mbb-method-dot"></div>
-              <div><h4 data-i18n="mck_m3_title">피라미드 원칙</h4><p data-i18n="mck_m3_desc">결론을 먼저 제시하고 근거로 뒷받침하는 구조화된 커뮤니케이션</p></div>
-            </div>
-            <div class="mbb-method">
-              <div class="mbb-method-dot"></div>
-              <div><h4 data-i18n="mck_m4_title">이슈 트리</h4><p data-i18n="mck_m4_desc">복잡한 문제를 검증 가능한 하위 질문으로 체계적으로 분해합니다</p></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BCG -->
-        <div class="mbb-card cascade-in scroll-reveal stagger-1">
-          <div class="mbb-card-header">
-            <div class="mbb-logo-image">
-              <img src="images/bcg.svg" alt="BCG" style="max-width: 85px; height: auto; filter: brightness(0) invert(1);" />
-            </div>
-            <div>
-              <span class="mbb-tagline" data-i18n="bcg_tagline">전략 프레임워크 설계</span>
-            </div>
-          </div>
-          <div class="mbb-methods">
-            <div class="mbb-method">
-              <div class="mbb-method-dot mbb-dot-bcg"></div>
-              <div><h4 data-i18n="bcg_m1_title">맞춤 프레임워크 선택</h4><p data-i18n="bcg_m1_desc">사업 유형과 결정 상황에 따라 최적의 분석 프레임워크를 조합합니다</p></div>
-            </div>
-            <div class="mbb-method">
-              <div class="mbb-method-dot mbb-dot-bcg"></div>
-              <div><h4 data-i18n="bcg_m2_title">경쟁 포지셔닝 분석</h4><p data-i18n="bcg_m2_desc">시장 내 경쟁 구조와 차별화 기회를 체계적으로 평가합니다</p></div>
-            </div>
-            <div class="mbb-method">
-              <div class="mbb-method-dot mbb-dot-bcg"></div>
-              <div><h4 data-i18n="bcg_m3_title">성장 전략 수립</h4><p data-i18n="bcg_m3_desc">시장 매력도와 역량을 교차 분석하여 성장 경로를 설계합니다</p></div>
-            </div>
-            <div class="mbb-method">
-              <div class="mbb-method-dot mbb-dot-bcg"></div>
-              <div><h4 data-i18n="bcg_m4_title">시나리오 플래닝</h4><p data-i18n="bcg_m4_desc">다양한 가정 하의 시나리오를 비교하여 최적 전략을 도출합니다</p></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bain -->
-        <div class="mbb-card cascade-in scroll-reveal stagger-2">
-          <div class="mbb-card-header">
-            <div class="mbb-logo-image">
-              <img src="images/bain.svg" alt="Bain" style="filter: brightness(0) invert(1);" />
-            </div>
-            <div>
-              <span class="mbb-tagline" data-i18n="bain_tagline">실행 중심 권고</span>
-            </div>
-          </div>
-          <div class="mbb-methods">
-            <div class="mbb-method">
-              <div class="mbb-method-dot mbb-dot-bain"></div>
-              <div><h4 data-i18n="bain_m1_title">결과 지향적 권고</h4><p data-i18n="bain_m1_desc">분석에서 그치지 않고, 즉시 실행 가능한 구체적 행동 계획을 제시합니다</p></div>
-            </div>
-            <div class="mbb-method">
-              <div class="mbb-method-dot mbb-dot-bain"></div>
-              <div><h4 data-i18n="bain_m2_title">단위 경제학 분석</h4><p data-i18n="bain_m2_desc">매출·비용·마진을 단위별로 분해하여 수익 구조의 본질을 파악합니다</p></div>
-            </div>
-            <div class="mbb-method">
-              <div class="mbb-method-dot mbb-dot-bain"></div>
-              <div><h4 data-i18n="bain_m3_title">고객 중심 전략</h4><p data-i18n="bain_m3_desc">고객의 실제 행동과 구매 결정 과정을 기반으로 전략을 수립합니다</p></div>
-            </div>
-            <div class="mbb-method">
-              <div class="mbb-method-dot mbb-dot-bain"></div>
-              <div><h4 data-i18n="bain_m4_title">KPI와 중단 조건</h4><p data-i18n="bain_m4_desc">성과를 측정할 지표와 철수 기준을 명확히 설정합니다</p></div>
-            </div>
+      <div class="copy-wrap">
+        <div class="copy-block">
+          <div class="section-tag"><span class="tag-dot"></span><span>02 · LOCALIZED DATA</span></div>
+          <div class="hero-metric">1,000+</div>
+          <h2 class="slide-h2">국내 기업 검증 데이터 기반</h2>
+          <p class="slide-sub">10여 년간 축적된 1,000개 이상 국내 기업 데이터를 결합해 대한민국 법률·규제·시장에 맞게 분석합니다.</p>
+          <div class="action-row">
+            <button type="button" class="detail-trigger" data-detail-id="2">세부 내용 보기 +</button>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Connector -->
-      <div class="mbb-connector fade-up delay-3" style="display: flex; justify-content: center; align-items: center; margin-top: -16px; margin-bottom: 32px; color: var(--text-muted);">
-        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 50%; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+    <!-- 04. 6단계 검증 프로세스 (Day · Left) -->
+    <section class="story-section" id="process" data-align="left" data-section-name="6단계 프로세스" style="--metric-color: var(--accent-night);">
+      <div class="layer-stack">
+        <div class="plane z-scene">
+          <img src="images/keynote/sec04_consultants_bg.webp?v=3" alt="LaunchBox AI 전략 컨설턴트 6인 인터뷰 패널" loading="lazy" decoding="async" />
+        </div>
+        <div class="plane z-near">
+          <img src="images/keynote/sec04_fg.webp" alt="" loading="lazy" decoding="async" />
         </div>
       </div>
-      <!-- 국가별 맞춤 -->
-      <div class="localize-banner fade-up">
-        <div class="localize-text">
-          <div class="mbb-card-header">
-            <div class="mbb-logo-image" style="height: auto;">
-            </div>
-            <div>
-              <span class="mbb-tagline" data-i18n="localize_tagline">국가별·사업별 맞춤 최적화</span>
-            </div>
-          </div>
-          <p data-i18n="localize_desc"><strong>동일한 프레임워크라도 국가의 규제 환경, 시장 구조, 산업 특성에 따라 적용 방식이 달라야 합니다. Hillstone Partners의 지난 10여년간 1,000개 이상의 국내 기업 컨설팅 데이터를 바탕으로 대한민국의 법률·규제·시장 상황에 맞게 커스터마이즈된 분석을 제공합니다.</strong></p>
-          <div class="localize-tags history-tags">
-            <span>창업진흥원 대학투자 표준모델 개발</span>
-            <span>경기과학기술진흥원, 대전경제진흥원, KAIA(국토교통과학진흥원), 대구창조경제 혁신센터, 서강대학교, 동국대학교, 대구 C-LAB, 벤처 스타트업 캐스팅페어 창업기업 심사</span>
-            <span>중소기업기술혁신대전 ITS2019, ITS2020, 아시아경제TV 블록배틀 방송, Huobi-웨이키체인 해커톤, 숭실대학교 Innovation Day 블록체인 공모전 심사</span>
-            <span>창업진흥원 예비창업자 투자교육, 과기정통부 블록체인 교육, 서울대학교 디지털경제와 DAO, SADI 기초학과 창업지원과정, 중국 상해 복단대학교 국제컨퍼런스 창업 강의</span>
+      <div class="copy-wrap">
+        <div class="copy-block">
+          <div class="section-tag"><span class="tag-dot"></span><span>03 · HOW IT WORKS</span></div>
+          <div class="hero-metric">6단계</div>
+          <h2 class="slide-h2">대화에서 전략 보고서까지</h2>
+          <p class="slide-sub">기본 질문 4개(약 10분)로 시작해 분석 구조 설계, 반증 조건 포함 가설 수립, 외부 출처 조사, 추가 확인을 거쳐 최종 보고서를 완성합니다.</p>
+          <div class="action-row">
+            <button type="button" class="detail-trigger" data-detail-id="3">6단계 상세 보기 +</button>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ─── 진행 방식 ─── -->
-  <section class="process-section section-dark" id="process">
-    <div class="container">
-      <div class="section-header fade-up">
-        <span class="section-label" data-i18n="process_label">HOW IT WORKS</span>
-        <h2 class="section-title" data-i18n="process_title">
-          대화에서 시작하여<br /><span class="gradient-text">전략 보고서</span>로 완성됩니다
-        </h2>
-        <p class="section-desc" data-i18n="process_desc">
-          복잡한 사업 분석을 6단계의 체계적인 과정으로 진행합니다.<br />각 단계에서 확보된 정보와 근거가 다음 단계의 분석을 더 정확하게 만듭니다.
-        </p>
+    <!-- 05. 10대 핵심 분석 축 (Right) -->
+    <section class="story-section" id="report" data-align="right" data-section-name="10대 분석 축" style="--metric-color: var(--accent-day);">
+      <div class="layer-stack">
+        <div class="plane z-scene">
+          <img src="images/keynote/s3_night_bg.webp" alt="미니멀 다크 아키텍처 전략 공간" loading="lazy" decoding="async" />
+        </div>
+        <div class="plane z-near">
+          <img src="images/keynote/sec06_fg.webp" alt="" loading="lazy" decoding="async" />
+        </div>
       </div>
-
-      <div class="process-timeline">
-        <!-- Step 1 -->
-        <div class="process-step fade-up" data-step="1">
-          <div class="step-marker">
-            <div class="step-number">01</div>
-            <div class="step-line"></div>
-          </div>
-          <div class="step-content">
-            <div class="step-badge" data-i18n="step1_badge">약 10분</div>
-            <h3 class="step-title" data-i18n="step1_title">사업에 대해 이야기해 주세요</h3>
-            <p class="step-desc" data-i18n="step1_desc">
-              기본 질문 4개을 통해 사업의 전체 그림을 파악합니다. 어떤 문제를 해결하려는지, 누구를 위한 것인지, 어떤 환경에서 운영되는지 — 사업을 이해하기 위한 가장 중요한 정보부터 하나씩 여쭤봅니다.
-            </p>
-            <div class="step-details">
-              <div class="detail-chip" data-i18n="step1_chip1">사업 목적과 해결할 문제</div>
-              <div class="detail-chip" data-i18n="step1_chip2">제품·서비스의 핵심</div>
-              <div class="detail-chip" data-i18n="step1_chip3">목표 고객</div>
-              <div class="detail-chip" data-i18n="step1_chip4">시장과 지역 범위</div>
-              <div class="detail-chip" data-i18n="step1_chip5">현재 진행 단계</div>
-              <div class="detail-chip" data-i18n="step1_chip6">수익 구조</div>
-              <div class="detail-chip" data-i18n="step1_chip7">보유 자원과 제약</div>
-              <div class="detail-chip" data-i18n="step1_chip8">성공 기준과 위험 요소</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 2 -->
-        <div class="process-step fade-up" data-step="2">
-          <div class="step-marker">
-            <div class="step-number">02</div>
-            <div class="step-line"></div>
-          </div>
-          <div class="step-content">
-            <div class="step-badge" data-i18n="step2_badge">자동 수행</div>
-            <h3 class="step-title" data-i18n="step2_title">사업 유형에 맞는 분석 구조를 설계합니다</h3>
-            <p class="step-desc" data-i18n="step2_desc">
-              답변을 바탕으로 사업의 유형과 핵심 쟁점을 파악하고, 가장 적합한 분석 프레임워크를 선택합니다. 신시장 진출, 신규 서비스, 수익성 개선, 규제 고위험 사업 등 사업의 성격에 따라 분석의 초점과 구조가 달라집니다.
-            </p>
-            <div class="step-visual">
-              <div class="framework-examples">
-                <div class="fw-item"><span class="fw-dot fw-dot-1"></span><span data-i18n="fw1">시장·고객·경쟁 구조</span></div>
-                <div class="fw-item"><span class="fw-dot fw-dot-2"></span><span data-i18n="fw2">수익·비용·단위 경제학</span></div>
-                <div class="fw-item"><span class="fw-dot fw-dot-3"></span><span data-i18n="fw3">규제·법률·운영 통제</span></div>
-                <div class="fw-item"><span class="fw-dot fw-dot-4"></span><span data-i18n="fw4">기술·자원·실행 역량</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="process-step fade-up" data-step="3">
-          <div class="step-marker">
-            <div class="step-number">03</div>
-            <div class="step-line"></div>
-          </div>
-          <div class="step-content">
-            <div class="step-badge" data-i18n="step3_badge">자동 수행</div>
-            <h3 class="step-title" data-i18n="step3_title">검증이 필요한 핵심 가설을 수립합니다</h3>
-            <p class="step-desc" data-i18n="step3_desc">
-              분석 구조를 바탕으로, 사업 성공에 가장 큰 영향을 미치는 핵심 가설을 도출합니다. 각 가설에는 <strong>"어떤 조건이 확인되면 이 가설이 틀렸다고 판단할 수 있는지"</strong>까지 명확하게 정의합니다. 이를 통해 분석이 원하는 결론으로 치우치지 않도록 합니다.
-            </p>
-            <div class="hypothesis-example">
-              <div class="hypo-card">
-                <div class="hypo-label" data-i18n="hypo_label">핵심 가설 예시</div>
-                <p class="hypo-text" data-i18n="hypo_text">"직접 자금 수탁을 배제한 정보 제공 모델이 초기 출시 방식으로 더 적합하다"</p>
-                <div class="hypo-meta">
-                  <span class="hypo-tag" data-i18n="hypo_tag1">검증 대상</span>
-                  <span class="hypo-tag hypo-tag-alt" data-i18n="hypo_tag2">반증 조건 포함</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 4 -->
-        <div class="process-step fade-up" data-step="4">
-          <div class="step-marker">
-            <div class="step-number">04</div>
-            <div class="step-line"></div>
-          </div>
-          <div class="step-content">
-            <div class="step-badge" data-i18n="step4_badge">자동 수행</div>
-            <h3 class="step-title" data-i18n="step4_title">관련 시장, 규제, 경쟁 정보를 직접 조사합니다</h3>
-            <p class="step-desc" data-i18n="step4_desc">
-              가설을 검증하기 위해 필요한 외부 정보를 직접 조사합니다. 법령·규제기관 자료, 기업 공시, 산업 통계, 시장 보고서 등 <strong>신뢰할 수 있는 출처</strong>를 우선하며, 모든 조사 결과에 출처와 기준일을 기록합니다.
-            </p>
-            <div class="source-priority">
-              <div class="source-item">
-                <div class="source-bar" style="--w: 100%"></div>
-                <span class="source-label" data-i18n="src1_label">법령·규제기관·정부 데이터</span>
-                <span class="source-tier" data-i18n="src1_tier">최우선</span>
-              </div>
-              <div class="source-item">
-                <div class="source-bar" style="--w: 85%"></div>
-                <span class="source-label" data-i18n="src2_label">기업 공시·공식 통계</span>
-                <span class="source-tier" data-i18n="src2_tier">높음</span>
-              </div>
-              <div class="source-item">
-                <div class="source-bar" style="--w: 70%"></div>
-                <span class="source-label" data-i18n="src3_label">학술 논문·산업 협회</span>
-                <span class="source-tier" data-i18n="src3_tier">보통</span>
-              </div>
-              <div class="source-item">
-                <div class="source-bar" style="--w: 55%"></div>
-                <span class="source-label" data-i18n="src4_label">신뢰도 높은 조사기관·언론</span>
-                <span class="source-tier" data-i18n="src4_tier">참고</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 5 -->
-        <div class="process-step fade-up" data-step="5">
-          <div class="step-marker">
-            <div class="step-number">05</div>
-            <div class="step-line"></div>
-          </div>
-          <div class="step-content">
-            <div class="step-badge" data-i18n="step5_badge">약 5~10분</div>
-            <h3 class="step-title" data-i18n="step5_title">꼭 필요한 것만 추가로 확인합니다</h3>
-            <p class="step-desc" data-i18n="step5_desc">
-              조사 결과를 반영하여, 아직 확인되지 않은 핵심 쟁점에 대해서만 추가 질문을 드립니다. 외부에서 확인 가능한 정보는 직접 조사하고, <strong>사업 당사자만 알 수 있는 정보만</strong> 여쭤봅니다. 각 질문에는 왜 이 정보가 필요한지 함께 안내합니다.
-            </p>
-            <div class="followup-features">
-              <div class="ff-item">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M16.7 5L7.5 14.2L3.3 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span data-i18n="ff1">한 번에 하나씩, 구체적인 질문</span>
-              </div>
-              <div class="ff-item">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M16.7 5L7.5 14.2L3.3 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span data-i18n="ff2">"모름" 또는 "자료 없음" 선택 가능</span>
-              </div>
-              <div class="ff-item">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M16.7 5L7.5 14.2L3.3 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span data-i18n="ff3">질문 이유와 맥락을 함께 안내</span>
-              </div>
-              <div class="ff-item">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M16.7 5L7.5 14.2L3.3 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span data-i18n="ff4">이전 답변 수정 언제든 가능</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 6 -->
-        <div class="process-step fade-up" data-step="6">
-          <div class="step-marker">
-            <div class="step-number">06</div>
-            <div class="step-line-end"></div>
-          </div>
-          <div class="step-content">
-            <div class="step-badge step-badge-final" data-i18n="step6_badge">최종 결과</div>
-            <h3 class="step-title" data-i18n="step6_title">전략 컨설팅 보고서가 완성됩니다</h3>
-            <p class="step-desc" data-i18n="step6_desc">
-              충분한 근거가 확보되면, 보고서 준비 상태를 확인한 뒤 최종 컨설팅 보고서를 생성합니다. 미확인 사항이 남아 있더라도 이를 명확하게 표시하여, 보고서의 결론이 어디까지 확인된 것이고 어디부터가 가정인지 투명하게 전달합니다.
-            </p>
+      <div class="copy-wrap">
+        <div class="copy-block">
+          <div class="section-tag"><span class="tag-dot"></span><span>04 · 10 CORE AXES</span></div>
+          <div class="hero-metric">10개 축</div>
+          <h2 class="slide-h2">사업의 모든 측면을 빈틈없이</h2>
+          <p class="slide-sub">고객 수요·가치 제안·시장 경쟁·수익 경제성·운영 역량·법률 규제·위험 의존성까지 10가지 핵심 축으로 누락 없는 진단을 수행합니다.</p>
+          <div class="action-row">
+            <button type="button" class="detail-trigger" data-detail-id="axes">분석 축 전체 보기 +</button>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ─── 분석 역량 ─── -->
-  <section class="analysis-section section-dark" id="analysis">
-    <div class="container">
-      <div class="section-header fade-up">
-        <span class="section-label" data-i18n="analysis_label">ANALYSIS CAPABILITIES</span>
-        <h2 class="section-title" data-i18n="analysis_title">
-          사업의 <span class="gradient-text">모든 측면</span>을<br />빠짐없이 분석합니다
-        </h2>
-        <p class="section-desc" data-i18n="analysis_desc">
-          어떤 분석 프레임워크를 사용하든, 아래 10가지 핵심 분석 축을 기준으로<br />누락된 관점이 없는지 체계적으로 점검합니다.
-        </p>
-      </div>
-
-      <div class="axes-grid">
-        <div class="axis-card fade-up" data-axis="1">
-          <div class="axis-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-          <h4 data-i18n="axis1_title">고객 수요</h4><p data-i18n="axis1_desc">목표 고객이 실제로 이 서비스를 필요로 하는가, 지불 의사가 있는가</p>
+    <!-- 06. 피라미드 실행 보고서 (Left) -->
+    <section class="story-section" id="report-pyramid" data-align="left" data-section-name="피라미드 보고서" style="--metric-color: var(--accent-night);">
+      <div class="layer-stack">
+        <div class="plane z-scene">
+          <img src="images/keynote/sec07_reports_stack_bg.webp?v=2" alt="정돈된 책상 위에 놓인 전략 컨설팅 보고서 검토 장면" loading="lazy" decoding="async" />
         </div>
-        <div class="axis-card fade-up" data-axis="2">
-          <div class="axis-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
-          <h4 data-i18n="axis2_title">가치 제안</h4><p data-i18n="axis2_desc">경쟁 대안 대비 고객에게 제공하는 차별화된 가치는 무엇인가</p>
-        </div>
-        <div class="axis-card fade-up" data-axis="3">
-          <div class="axis-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-          <h4 data-i18n="axis3_title">시장 경쟁</h4><p data-i18n="axis3_desc">현재 시장 구조, 경쟁 강도, 진입 장벽은 어떠한가</p>
-        </div>
-        <div class="axis-card fade-up" data-axis="4">
-          <div class="axis-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-          <h4 data-i18n="axis4_title">수익 경제성</h4><p data-i18n="axis4_desc">수익 모델은 지속 가능한가, 단위 경제학이 성립하는가</p>
-        </div>
-        <div class="axis-card fade-up" data-axis="5">
-          <div class="axis-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-          <h4 data-i18n="axis5_title">운영 역량</h4><p data-i18n="axis5_desc">서비스를 안정적으로 제공할 운영 체계와 프로세스가 준비되어 있는가</p>
-        </div>
-        <div class="axis-card fade-up" data-axis="6">
-          <div class="axis-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div>
-          <h4 data-i18n="axis6_title">기술·데이터</h4><p data-i18n="axis6_desc">필요한 기술 역량과 데이터 인프라가 확보 가능한가</p>
-        </div>
-        <div class="axis-card fade-up" data-axis="7">
-          <div class="axis-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-          <h4 data-i18n="axis7_title">법률·규제</h4><p data-i18n="axis7_desc">관련 법규, 인허가, 규제 요건을 충족할 수 있는가</p>
-        </div>
-        <div class="axis-card fade-up" data-axis="8">
-          <div class="axis-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-          <h4 data-i18n="axis8_title">실행 자원</h4><p data-i18n="axis8_desc">인력, 예산, 파트너십 등 실행에 필요한 자원이 충분한가</p>
-        </div>
-        <div class="axis-card fade-up" data-axis="9">
-          <div class="axis-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-          <h4 data-i18n="axis9_title">위험·의존성</h4><p data-i18n="axis9_desc">사업 실패를 유발할 수 있는 핵심 위험과 외부 의존 요소는 무엇인가</p>
-        </div>
-        <div class="axis-card fade-up" data-axis="10">
-          <div class="axis-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-          <h4 data-i18n="axis10_title">성공 지표</h4><p data-i18n="axis10_desc">성공과 실패를 판단할 명확한 기준과 측정 방법이 있는가</p>
+        <div class="plane z-near">
+          <img src="images/keynote/sec07_fg.webp" alt="" loading="lazy" decoding="async" />
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ─── 보고서 구성 ─── -->
-  <section class="report-section section-dark" id="report">
-    <div class="container">
-      <div class="report-layout">
-        <div class="report-info fade-up">
-          <span class="section-label" data-i18n="report_label">CONSULTING REPORT</span>
-          <h2 class="section-title" data-i18n="report_title">
-            결론부터 시작하고<br /><span class="gradient-text">근거로 뒷받침</span>하는<br />보고서
-          </h2>
-          <p class="report-philosophy" data-i18n="report_philosophy">
-            LaunchBox의 보고서는 McKinsey의 <strong>피라미드 구조 방식</strong>으로 작성됩니다. 가장 중요한 결론을 먼저 제시하고, 그 결론을 지지하는 근거를 단계적으로 펼칩니다. 모든 근거에는 출처가 명시되며, 확인된 사실과 전략적 추론을 명확히 구분합니다.
-          </p>
-          <div class="pyramid-3d" style="margin: 40px auto; max-width: 500px; perspective: 800px;">
-            <div class="pyramid-level pyramid-l1-3d">
-              <div class="pyramid-level-inner">
-                <span class="pyramid-label" data-i18n="pyramid_l1">핵심 결론</span>
-              </div>
-            </div>
-            <div class="pyramid-level pyramid-l2-3d">
-              <div class="pyramid-level-inner">
-                <span class="pyramid-label" data-i18n="pyramid_l2">독립된 3대 근거</span>
-              </div>
-            </div>
-            <div class="pyramid-level pyramid-l3-3d">
-              <div class="pyramid-level-inner">
-                <span class="pyramid-label" data-i18n="pyramid_l3">사실 · 외부 근거 · 데이터 · 계산</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="report-sections fade-up delay-1">
-          <div class="report-card"><div class="rc-num">01</div><div class="rc-body"><h4 data-i18n="rc01_title">핵심 결론</h4><p data-i18n="rc01_desc">지금 내려야 할 가장 중요한 판단 한 문장</p></div></div>
-          <div class="report-card"><div class="rc-num">02</div><div class="rc-body"><h4 data-i18n="rc02_title">상황·복잡성·핵심 질문·권고</h4><p data-i18n="rc02_desc">현재 상황, 왜 어려운지, 무엇을 결정해야 하는지, 어떻게 하면 되는지</p></div></div>
-          <div class="report-card"><div class="rc-num">03</div><div class="rc-body"><h4 data-i18n="rc03_title">핵심 권고안</h4><p data-i18n="rc03_desc">최종 결론에 따른 구체적이고 실행 가능한 전략 권고</p></div></div>
-          <div class="report-card"><div class="rc-num">04</div><div class="rc-body"><h4 data-i18n="rc04_title">시장·고객·경쟁 분석</h4><p data-i18n="rc04_desc">검증된 데이터 기반의 시장 환경과 기회 분석</p></div></div>
-          <div class="report-card"><div class="rc-num">05</div><div class="rc-body"><h4 data-i18n="rc05_title">수익 구조와 실행 가능성</h4><p data-i18n="rc05_desc">수익 모델의 지속 가능성과 경제성 검증</p></div></div>
-          <div class="report-card"><div class="rc-num">06</div><div class="rc-body"><h4 data-i18n="rc06_title">위험 분석</h4><p data-i18n="rc06_desc">법률, 규제, 운영, 기술 측면의 잠재적 위험 요소</p></div></div>
-          <div class="report-card"><div class="rc-num">07</div><div class="rc-body"><h4 data-i18n="rc07_title">검증된 가설과 반박된 가설</h4><p data-i18n="rc07_desc">어떤 가정이 확인되었고, 어떤 가정이 틀렸는지</p></div></div>
-          <div class="report-card"><div class="rc-num">08</div><div class="rc-body"><h4 data-i18n="rc08_title">30·60·90일 실행 계획</h4><p data-i18n="rc08_desc">즉시 실행할 수 있는 단계별 행동 계획과 중단 조건</p></div></div>
-          <div class="report-card"><div class="rc-num">09</div><div class="rc-body"><h4 data-i18n="rc09_title">미확인 사항과 제한사항</h4><p data-i18n="rc09_desc">무엇이 아직 확인되지 않았는지 투명하게 공개</p></div></div>
-          <div class="report-card"><div class="rc-num">10</div><div class="rc-body"><h4 data-i18n="rc10_title">출처 및 근거 부록</h4><p data-i18n="rc10_desc">모든 분석의 근거가 된 자료와 출처 목록</p></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── 활용 사례 ─── -->
-  <section class="cases-section section-dark" id="cases">
-    <div class="container">
-      <div class="section-header fade-up">
-        <span class="section-label" data-i18n="cases_label">USE CASES</span>
-        <h2 class="section-title" data-i18n="cases_title">
-          다양한 사업에<br /><span class="gradient-text">맞춤 분석</span>을 제공합니다
-        </h2>
-      </div>
-
-      <div class="cases-grid">
-        <div class="case-card fade-up">
-          <div class="case-tag" data-i18n="case1_tag">신시장 진출</div>
-          <h3 data-i18n="case1_title">해외 시장 진출을 검토 중인 사업</h3>
-          <p data-i18n="case1_desc">새로운 국가나 지역에 진출할 때 필요한 시장 구조, 규제 환경, 경쟁 상황, 현지 고객 수요를 체계적으로 분석합니다.</p>
-          <div class="case-focus">
-            <span data-i18n="case1_f1">시장·고객·경쟁</span>
-            <span data-i18n="case1_f2">규제·인허가</span>
-            <span data-i18n="case1_f3">현지화 전략</span>
-          </div>
-        </div>
-        <div class="case-card fade-up delay-1">
-          <div class="case-tag" data-i18n="case2_tag">신규 서비스</div>
-          <h3 data-i18n="case2_title">새로운 제품이나 서비스를 준비 중인 사업</h3>
-          <p data-i18n="case2_desc">아이디어 단계부터 출시까지, 고객 문제의 실재성, 시장 규모, 대체재와의 차별점, 수익 모델의 지속 가능성을 검증합니다.</p>
-          <div class="case-focus">
-            <span data-i18n="case2_f1">고객 문제 검증</span>
-            <span data-i18n="case2_f2">시장 규모</span>
-            <span data-i18n="case2_f3">수익 모델</span>
-          </div>
-        </div>
-        <div class="case-card fade-up delay-2">
-          <div class="case-tag" data-i18n="case3_tag">수익성 개선</div>
-          <h3 data-i18n="case3_title">매출은 있지만 수익성이 낮은 사업</h3>
-          <p data-i18n="case3_desc">수익과 비용의 구조를 분해하고, 객단가·고정비·변동비·회전율 등 핵심 레버를 찾아 개선 가능성을 분석합니다.</p>
-          <div class="case-focus">
-            <span data-i18n="case3_f1">원가 구조 분석</span>
-            <span data-i18n="case3_f2">단위 경제학</span>
-            <span data-i18n="case3_f3">가격 전략</span>
-          </div>
-        </div>
-        <div class="case-card fade-up delay-3">
-          <div class="case-tag" data-i18n="case4_tag">규제 고위험</div>
-          <h3 data-i18n="case4_title">금융, 가상자산, 의료 등 규제가 중요한 사업</h3>
-          <p data-i18n="case4_desc">관련 법령, 규제기관 요건, 인허가 절차, 금지 행위를 우선 파악하고, 합법적으로 사업을 운영할 수 있는 구조를 분석합니다.</p>
-          <div class="case-focus">
-            <span data-i18n="case4_f1">규제 분석</span>
-            <span data-i18n="case4_f2">인허가 요건</span>
-            <span data-i18n="case4_f3">운영 통제</span>
-          </div>
-        </div>
-        <div class="case-card fade-up delay-4">
-          <div class="case-tag" data-i18n="case5_tag">투자·M&A</div>
-          <h3 data-i18n="case5_title">투자 유치 및 인수합병을 준비 중인 사업</h3>
-          <p data-i18n="case5_desc">기업 가치 평가(밸류에이션) 리스크, 재무·비재무적 실사 관점, 피투자사/대상 기업의 성장 동력과 구조적 위협 요소를 검증합니다.</p>
-          <div class="case-focus">
-            <span data-i18n="case5_f1">밸류에이션 검증</span>
-            <span data-i18n="case5_f2">실사 관점</span>
-            <span data-i18n="case5_f3">M&A 시너지</span>
-          </div>
-        </div>
-        <div class="case-card fade-up delay-5">
-          <div class="case-tag" data-i18n="case6_tag">사업 피벗</div>
-          <h3 data-i18n="case6_title">기존 사업 모델 재편 및 피벗을 고민 중인 사업</h3>
-          <p data-i18n="case6_desc">기존 자원과 핵심 역량을 바탕으로 새로운 성장 엔진을 발굴하고, 시행착오와 리스크를 최소화하는 단계별 사업 전환 전략을 분석합니다.</p>
-          <div class="case-focus">
-            <span data-i18n="case6_f1">역량 재배치</span>
-            <span data-i18n="case6_f2">신성장 동력</span>
-            <span data-i18n="case6_f3">리스크 최소화</span>
+      <div class="copy-wrap">
+        <div class="copy-block">
+          <div class="section-tag"><span class="tag-dot"></span><span>05 · PYRAMID REPORT</span></div>
+          <div class="hero-metric">10개 챕터</div>
+          <h2 class="slide-h2">결론부터 시작하는 피라미드 보고서</h2>
+          <p class="slide-sub">McKinsey 피라미드 구조로 핵심 판단을 먼저 제시하고, 출처가 명시된 사실과 전략적 추론을 명확히 구분해 담아냅니다.</p>
+          <div class="action-row">
+            <button type="button" class="detail-trigger" data-detail-id="4">보고서 목차 보기 +</button>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ─── 요금 안내 ─── -->
-  <section class="pricing-section section-dark" id="pricing">
-    <div class="container">
-      <div class="section-header fade-up">
-        <span class="section-label" data-i18n="pricing_label">PRICING</span>
-        <h2 class="section-title" data-i18n="pricing_title">
-          구독 부담 없이,<br /><span class="gradient-text">필요할 때만 투명하게</span> 결제하세요
-        </h2>
-        <p class="section-desc" data-i18n="pricing_desc">
-          컨설팅 1건당 <strong>20P</strong>가 차감되는 포인트 과금 방식입니다.<br />월 구독이나 자동 결제 없이, 검증이 필요한 사업 아이디어만큼만 합리적으로 이용하세요.
-        </p>
-      </div>
-
-      <div class="pricing-grid">
-        <!-- 1. 첫 진단 웰컴 특가 -->
-        <div class="pricing-card fade-up">
-          <div class="pricing-card-top">
-            <span class="pricing-badge" data-i18n="p1_badge">1계정 1회 한정</span>
-            <h3 data-i18n="p1_name">첫 진단 웰컴 특가</h3>
-            <p class="pricing-points" data-i18n="p1_points">20P · 컨설팅 1건</p>
-          </div>
-          <div class="pricing-price-box">
-            <span class="pricing-list-price" data-i18n="p1_list">59,000원</span>
-            <div class="pricing-sale-row">
-              <strong class="pricing-sale-price" data-i18n="p1_price">19,900원</strong>
-              <span class="pricing-discount" data-i18n="p1_discount">66% OFF</span>
-            </div>
-            <p class="pricing-per-unit" data-i18n="p1_unit">건당 19,900원 · 첫 체험 한정</p>
-          </div>
-          <p class="pricing-target" data-i18n="p1_desc">처음 이용하는 예비·초기 창업자를 위한 1회 한정 체험가입니다.</p>
-          <a href="https://app.hillstone.cc" class="btn btn-ghost pricing-cta" data-i18n="pricing_cta_start">시작하기</a>
+    <!-- 06. 다양한 사업 맞춤 활용 사례 (Right) -->
+    <section class="story-section" id="use-cases" data-align="right" data-section-name="활용 사례" style="--metric-color: var(--accent-day);">
+      <div class="layer-stack">
+        <div class="plane z-scene">
+          <img src="images/keynote/sec06_usecases_bg.webp" alt="다양한 사업 전략을 기획하고 검증하는 팀 워크숍" loading="lazy" decoding="async" />
         </div>
-
-        <!-- 2. 스탠다드 1회권 -->
-        <div class="pricing-card fade-up delay-1">
-          <div class="pricing-card-top">
-            <span class="pricing-badge" data-i18n="p2_badge">단건 표준</span>
-            <h3 data-i18n="p2_name">스탠다드 1회권</h3>
-            <p class="pricing-points" data-i18n="p2_points">20P · 컨설팅 1건</p>
-          </div>
-          <div class="pricing-price-box">
-            <span class="pricing-list-price" data-i18n="p2_list">59,000원</span>
-            <div class="pricing-sale-row">
-              <strong class="pricing-sale-price" data-i18n="p2_price">39,000원</strong>
-              <span class="pricing-discount" data-i18n="p2_discount">34% OFF</span>
-            </div>
-            <p class="pricing-per-unit" data-i18n="p2_unit">건당 39,000원 · 런칭 할인가</p>
-          </div>
-          <p class="pricing-target" data-i18n="p2_desc">단일 사업 아이디어를 즉시 정밀 검증하고 리포트를 받을 때 적합합니다.</p>
-          <a href="https://app.hillstone.cc" class="btn btn-ghost pricing-cta" data-i18n="pricing_cta_start">시작하기</a>
-        </div>
-
-        <!-- 3. 피벗·비교 3회권 (추천) -->
-        <div class="pricing-card pricing-card-featured fade-up delay-2">
-          <div class="pricing-card-top">
-            <span class="pricing-badge pricing-badge-featured" data-i18n="p3_badge">BEST · 가장 많이 선택</span>
-            <h3 data-i18n="p3_name">피벗·비교 3회권</h3>
-            <p class="pricing-points" data-i18n="p3_points">60P · 컨설팅 3건</p>
-          </div>
-          <div class="pricing-price-box">
-            <span class="pricing-list-price" data-i18n="p3_list">177,000원</span>
-            <div class="pricing-sale-row">
-              <strong class="pricing-sale-price" data-i18n="p3_price">89,000원</strong>
-              <span class="pricing-discount" data-i18n="p3_discount">50% OFF</span>
-            </div>
-            <p class="pricing-per-unit" data-i18n="p3_unit">건당 약 29,660원 · 유효기간 90일</p>
-          </div>
-          <p class="pricing-target" data-i18n="p3_desc">후보 아이템 3개를 비교하거나 가격·타깃 피벗 시나리오를 반복 검증할 때 추천합니다.</p>
-          <a href="https://app.hillstone.cc" class="btn btn-primary pricing-cta" data-i18n="pricing_cta_featured">3회권으로 시작하기</a>
-        </div>
-
-        <!-- 4. 프로·팀 10회권 -->
-        <div class="pricing-card fade-up delay-3">
-          <div class="pricing-card-top">
-            <span class="pricing-badge" data-i18n="p4_badge">전문가 · 기업팀</span>
-            <h3 data-i18n="p4_name">프로·팀 10회권</h3>
-            <p class="pricing-points" data-i18n="p4_points">200P · 컨설팅 10건</p>
-          </div>
-          <div class="pricing-price-box">
-            <span class="pricing-list-price" data-i18n="p4_list">590,000원</span>
-            <div class="pricing-sale-row">
-              <strong class="pricing-sale-price" data-i18n="p4_price">249,000원</strong>
-              <span class="pricing-discount" data-i18n="p4_discount">58% OFF</span>
-            </div>
-            <p class="pricing-per-unit" data-i18n="p4_unit">건당 24,900원 · 유효기간 180일</p>
-          </div>
-          <p class="pricing-target" data-i18n="p4_desc">컨설턴트·액셀러레이터·기업 신사업팀의 다건 사업성 사전 진단에 최적화되어 있습니다.</p>
-          <a href="https://app.hillstone.cc" class="btn btn-ghost pricing-cta" data-i18n="pricing_cta_start">시작하기</a>
+        <div class="plane z-near">
+          <img src="images/keynote/sec05_fg.webp" alt="" loading="lazy" decoding="async" />
         </div>
       </div>
-
-      <!-- 공통 포함 내역 및 안심 정책 -->
-      <div class="pricing-includes fade-up">
-        <div class="pricing-includes-col">
-          <h4 data-i18n="pricing_inc_title">모든 컨설팅 1건(20P)에 공통 포함</h4>
-          <ul class="pricing-includes-list">
-            <li data-i18n="pricing_inc_1">16개 업종 맞춤형 정밀 인터뷰 및 가설·이슈 트리 설계</li>
-            <li data-i18n="pricing_inc_2">실시간 공개 시장·경쟁·규제 리서치 및 출처 교차 검증</li>
-            <li data-i18n="pricing_inc_3">현금·실질 손익분기(BEP), 피크 운영 여력, 12개월 현금흐름 분석</li>
-            <li data-i18n="pricing_inc_4">종합 판정(Go / Pivot / Hold) 및 실행 로드맵 전략 보고서 PDF 완본</li>
-          </ul>
-        </div>
-        <div class="pricing-includes-col pricing-policy-col">
-          <h4 data-i18n="pricing_pol_title">투명한 이용 및 기관 바우처 안내</h4>
-          <ul class="pricing-includes-list">
-            <li data-i18n="pricing_pol_1">월 자동결제·구독 약정 없음 — 충전한 포인트로 필요한 건만 사용</li>
-            <li data-i18n="pricing_pol_2">시스템 오류로 보고서가 정상 생성되지 않으면 차감 포인트 100% 자동 복구</li>
-            <li data-i18n="pricing_pol_3">대학 창업지원단·보육센터·기관 단체 바우처(50건 이상)는 별도 견적으로 제공합니다.</li>
-          </ul>
-          <a href="contact.html" class="pricing-enterprise-link" data-i18n="pricing_enterprise_cta">기관·기업 단체 바우처 문의하기 →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── 보안 및 아이디어 기밀 보호 ─── -->
-  <section class="security-section section-dark" id="security">
-    <div class="container">
-      <div class="section-header fade-up">
-        <span class="section-label" data-i18n="sec_label">SECURITY &amp; CONFIDENTIALITY</span>
-        <h2 class="section-title" data-i18n="sec_title">
-          대표님의 미공개 사업 아이디어,<br /><span class="gradient-text">오직 대표님만의 기밀</span>로 남습니다
-        </h2>
-        <p class="section-desc" data-i18n="sec_desc">
-          창업 아이템과 원가·수익 구조를 외부에 입력하는 것이 조심스러우신가요?<br />힐스톤은 데이터 무학습 격리와 암호화 설계를 통해 입력하신 모든 사업 정보의 기밀성과 독점적 권리를 철저히 보호합니다.
-        </p>
-      </div>
-
-      <div class="security-grid">
-        <div class="security-card fade-up">
-          <div class="security-badge" data-i18n="sec_c1_badge">01 · ZERO TRAINING</div>
-          <h3 data-i18n="sec_c1_title">AI 모델 학습 절대 미사용</h3>
-          <p data-i18n="sec_c1_desc">입력하신 사업 아이템, 원가, 전략 데이터는 외부 공개 AI 모델의 학습 데이터로 절대 사용되지 않습니다. 다른 사용자의 분석이나 추천 결과에 대표님의 아이디어가 노출될 가능성을 원천 차단합니다.</p>
-        </div>
-
-        <div class="security-card fade-up delay-1">
-          <div class="security-badge" data-i18n="sec_c2_badge">02 · ENCRYPTION &amp; ANONYMIZED SEARCH</div>
-          <h3 data-i18n="sec_c2_title">전 구간 암호화 및 익명 리서치</h3>
-          <p data-i18n="sec_c2_desc">모든 데이터는 전송 구간(SSL/TLS)과 저장 시 암호화로 보호됩니다. 실시간 시장·경쟁사 조사를 수행할 때도 고유 상호와 민감 수치를 제외한 일반 산업 키워드로만 안전하게 검색합니다.</p>
-        </div>
-
-        <div class="security-card fade-up delay-2">
-          <div class="security-badge" data-i18n="sec_c3_badge">03 · STRICT ISOLATION &amp; IP RIGHTS</div>
-          <h3 data-i18n="sec_c3_title">내부 열람 차단 및 권리 100% 귀속</h3>
-          <p data-i18n="sec_c3_desc">계정별 접근 통제(RLS)로 타인 및 운영진의 임의 열람을 차단하며, 오직 고객의 기술지원 요청 시에만 제한적으로 확인합니다. 입력한 아이디어와 생성된 보고서의 모든 지식재산권은 100% 고객에게 귀속됩니다.</p>
-        </div>
-
-        <div class="security-card fade-up delay-3">
-          <div class="security-badge" data-i18n="sec_c4_badge">04 · DATA SOVEREIGNTY &amp; PURGE</div>
-          <h3 data-i18n="sec_c4_title">즉시 영구 파기 및 보관 통제</h3>
-          <p data-i18n="sec_c4_desc">보고서 PDF를 내려받은 뒤 서버에 기록을 남기고 싶지 않다면 언제든 삭제·영구 파기를 요청 및 실행할 수 있습니다. 파기 시 입력한 답변과 분석 데이터는 복구 불가능한 방식으로 완전 삭제됩니다.</p>
-        </div>
-      </div>
-
-      <div class="security-faq-wrap fade-up">
-        <div class="security-faq-item open">
-          <button type="button" class="security-faq-btn" aria-expanded="true">
-            <span data-i18n="sec_faq1_q">Q. 아직 공개되지 않은 창업 아이디어인데, 입력한 내용이 AI에 학습되어 다른 사람에게 노출되지 않나요?</span>
-            <span class="security-faq-icon" aria-hidden="true">−</span>
-          </button>
-          <div class="security-faq-panel">
-            <p data-i18n="sec_faq1_a">절대 노출되지 않습니다. LaunchBox(운영사 Hillstone Partners)는 입력 데이터를 모델 재학습에 사용하지 않는 기업 전용 보안 API(Zero-Training Policy)만을 사용하며, 사용자 간 데이터는 완전히 격리되어 처리됩니다. 대표님이 입력하신 아이디어가 타인의 보고서나 외부 AI 답변에 활용되지 않습니다.</p>
-          </div>
-        </div>
-
-        <div class="security-faq-item">
-          <button type="button" class="security-faq-btn" aria-expanded="false">
-            <span data-i18n="sec_faq2_q">Q. 힐스톤 내부 직원이나 운영진이 제 사업계획 내용을 임의로 볼 수 있나요?</span>
-            <span class="security-faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="security-faq-panel">
-            <p data-i18n="sec_faq2_a">계정별 행 단위 격리(RLS) 및 최소 권한 원칙에 따라 타인과 내부 직원의 임의 열람은 엄격히 제한됩니다. 오직 고객 본인이 오류 복구 등 기술지원을 위해 명시적으로 요청·동의한 경우에 한해서만 제한적으로 점검이 이루어집니다.</p>
-          </div>
-        </div>
-
-        <div class="security-faq-item">
-          <button type="button" class="security-faq-btn" aria-expanded="false">
-            <span data-i18n="sec_faq3_q">Q. 컨설팅 보고서를 받은 뒤 서버에서 제 사업 정보를 완전히 지울 수 있나요?</span>
-            <span class="security-faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="security-faq-panel">
-            <p data-i18n="sec_faq3_a">네. 완성된 보고서를 PDF로 저장하신 뒤 세션 삭제 또는 파기 요청을 진행하시면 입력하신 질문 답변과 분석 데이터는 복구 불가능한 방법으로 지체 없이 영구 삭제됩니다.</p>
-          </div>
-        </div>
-
-        <div class="security-faq-item">
-          <button type="button" class="security-faq-btn" aria-expanded="false">
-            <span data-i18n="sec_faq4_q">Q. 입력한 사업 구상과 생성된 전략 보고서의 지식재산권은 누구에게 있나요?</span>
-            <span class="security-faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="security-faq-panel">
-            <p data-i18n="sec_faq4_a">100% 대표님(이용자)에게 있습니다. 힐스톤은 고객이 입력한 모든 사업 정보와 최종 생성된 보고서에 대해 어떠한 권리도 주장하지 않으며, 외부 제3자에게 데이터를 판매하거나 공유하지 않습니다.</p>
+      <div class="copy-wrap">
+        <div class="copy-block">
+          <div class="section-tag"><span class="tag-dot"></span><span>06 · USE CASES</span></div>
+          <div class="hero-metric">6가지 유형</div>
+          <h2 class="slide-h2">다양한 사업에 맞춤 분석을 제공합니다</h2>
+          <p class="slide-sub">신시장 진출, 신규 서비스, 수익성 개선, 규제 고위험, 투자·M&amp;A, 사업 피벗까지 사업 단계와 의사결정 목적에 맞춰 분석 초점을 다르게 설계합니다.</p>
+          <div class="action-row">
+            <button type="button" class="detail-trigger" data-detail-id="usecases">6가지 활용 사례 보기 +</button>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ─── CTA ─── -->
-  <section class="cta-section section-dark" id="cta">
-    <div class="cta-glow"></div>
-    <div class="cta-wrapper">
-      <div class="container">
-        <div class="cta-content fade-up">
-          <h2 class="cta-title" data-i18n="cta_title">
-            사업의 핵심 질문에 대한<br /><span class="gradient-text">구조화된 답</span>을 받아보세요
-          </h2>
-          <p class="cta-desc" data-i18n="cta_desc">
-            기본 4개 포함 최대 28개 항목을 확인하고, 답변에 따라 추가 검증 질문이 이어집니다.
-          </p>
-          <a href="https://app.hillstone.cc" class="btn btn-primary btn-xl">
-            <span data-i18n="cta_btn">컨설팅 요청하기</span>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <!-- 07. 첫 진단 웰컴 특가 (Left) -->
+    <section class="story-section" id="pricing" data-align="left" data-section-name="웰컴 특가" style="--metric-color: var(--accent-night);">
+      <div class="layer-stack">
+        <div class="plane z-scene">
+          <img src="images/keynote/sec08_bg.webp" alt="초기 창업자 노트북 워크스페이스" loading="lazy" decoding="async" />
+        </div>
+        <div class="plane z-near">
+          <img src="images/keynote/sec08_fg.webp" alt="" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div class="copy-wrap">
+        <div class="copy-block">
+          <div class="section-tag"><span class="tag-dot"></span><span>07 · WELCOME OFFER</span></div>
+          <div class="hero-metric">19,900원</div>
+          <h2 class="slide-h2">구독 없이, 첫 진단 66% 할인</h2>
+          <p class="slide-sub">컨설팅 1건당 20P가 차감되는 투명한 포인트 과금 방식입니다. 정가 59,000원의 정밀 전략 검증을 첫 1회 한정 19,900원으로 시작하세요.</p>
+          <div class="action-row">
+            <a href="https://app.hillstone.cc" class="btn-pill-primary">웰컴 특가로 시작하기 →</a>
+            <button type="button" class="detail-trigger" data-detail-id="5">전체 요금표 보기 +</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. 보안 · 기밀 보호 & 최종 CTA (Center) -->
+    <section class="story-section" id="security" data-align="center" data-section-name="보안 · 시작하기" style="--metric-color: var(--accent-day);">
+      <div class="layer-stack">
+        <div class="plane z-scene">
+          <img src="images/keynote/sec10_bg.webp" alt="견고한 보안 볼트 아키텍처" loading="lazy" decoding="async" />
+        </div>
+        <div class="plane z-near">
+          <img src="images/keynote/sec10_fg.webp" alt="" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div class="copy-wrap">
+        <div class="copy-block">
+          <div class="section-tag"><span class="tag-dot"></span><span>08 · SECURITY &amp; CONFIDENTIALITY</span></div>
+          <div class="hero-metric">100%</div>
+          <h2 class="slide-h2">대표님의 미공개 사업 아이디어,<br />오직 대표님만의 기밀로 남습니다</h2>
+          <p class="slide-sub">창업 아이템과 원가·수익 구조를 외부에 입력하는 것이 조심스러우신가요? LaunchBox는 데이터 무학습 격리와 암호화 설계를 통해 입력하신 모든 사업 정보의 기밀성과 독점적 권리를 철저히 보호합니다.</p>
+          <div class="action-row">
+            <a href="https://app.hillstone.cc" class="btn-pill-primary">컨설팅 요청하기 →</a>
+            <button type="button" class="detail-trigger" data-detail-id="6">4대 보안 원칙 보기 +</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 공식 푸터 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#hero" class="nav-brand">
+            <img src="/images/launchbox-symbol-dark.svg?v=3" width="24" height="24" alt="" />
+            <span>LaunchBox</span>
           </a>
-          <div class="disclaimer-card fade-up" style="max-width: 580px; margin: 40px auto 0; flex-direction: column; align-items: center; text-align: center;">
-            <div class="disclaimer-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            </div>
-            <div class="disclaimer-text" style="text-align: center;">
-              <h4 data-i18n="disclaimer_title">알려 드립니다</h4>
-              <p data-i18n="disclaimer_desc">
-                LaunchBox AI 컨설팅은 의사결정에 도움을 드리는 분석 보조 도구입니다. 법률, 의료, 투자 영역의 확정적인 전문 자문을 대체하지 않으며, 중요한 결정에는 반드시 해당 분야 전문가의 검토를 받으시기를 권합니다.
-              </p>
-            </div>
-          </div>
+          <p>LaunchBox AI 컨설팅은 의사결정에 도움을 드리는 분석 보조 도구입니다. 법률, 의료, 투자 영역의 확정적인 전문 자문을 대체하지 않으며, 중요한 결정에는 반드시 해당 분야 전문가의 검토를 받으시기를 권합니다.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── 푸터 ─── -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <div class="footer-logo">
-            <span class="launchbox-lockup launchbox-lockup--footer"><img src="/images/launchbox-symbol-dark.svg" width="32" height="32" alt="" /><span>LaunchBox</span></span>
-          </div>
-          <p class="footer-tagline" data-i18n="footer_tagline">데이터 기반 전략 컨설팅</p>
-        </div>
-        <div class="footer-links">
+        <div class="footer-cols">
           <div class="footer-col">
-            <h5 data-i18n="footer_service">서비스</h5>
-            <a href="#process"  data-i18n="footer_process">진행 방식</a>
-            <a href="#analysis" data-i18n="footer_analysis">분석 역량</a>
-            <a href="#report"   data-i18n="footer_report">보고서</a>
-            <a href="#cases"    data-i18n="footer_cases">활용 사례</a>
-            <a href="#pricing"  data-i18n="footer_pricing">요금 안내</a>
-            <a href="#security" data-i18n="footer_security">보안 및 기밀 보호</a>
+            <h4>서비스</h4>
+            <a href="#method">방법론</a>
+            <a href="#process">진행 방식</a>
+            <a href="#report">분석 · 보고서</a>
+            <a href="#pricing">요금 안내</a>
+            <a href="#security">보안 및 기밀 보호</a>
           </div>
           <div class="footer-col">
-            <h5 data-i18n="footer_support">지원</h5>
-            <a href="faq.html"     data-i18n="footer_faq">자주 묻는 질문</a>
-            <a href="terms.html"   data-i18n="footer_terms">이용 약관</a>
-            <a href="privacy.html" data-i18n="footer_privacy">개인정보 처리방침</a>
-            <a href="contact.html" data-i18n="footer_contact">문의하기</a>
+            <h4>지원</h4>
+            <a href="faq.html">자주 묻는 질문</a>
+            <a href="terms.html">이용 약관</a>
+            <a href="privacy.html">개인정보 처리방침</a>
+            <a href="contact.html">문의하기 (contact@hillstone.cc)</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <p data-i18n="footer_copyright">&copy; 2026 Hillstone Partners. All rights reserved.</p>
+        <span>© 2026 Hillstone Partners. All rights reserved.</span>
+        <span>launchbox.hillstone.cc</span>
       </div>
     </div>
   </footer>
 
-  <!-- ─── 데스크톱 최적화 안내 모달 ─── -->
-  <div class="desktop-modal-backdrop" id="desktopModal" aria-hidden="true">
-    <div class="desktop-modal-dialog">
-      <div class="desktop-modal-icon">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-          <line x1="8" y1="21" x2="16" y2="21"/>
-          <line x1="12" y1="17" x2="12" y2="21"/>
-        </svg>
-      </div>
-      <div class="desktop-modal-badge" data-i18n="desktop_modal_badge">기기 최적화 안내</div>
-      <h3 class="desktop-modal-title" data-i18n="desktop_modal_title">본 서비스는 데스크톱(PC)에 최적화되어 있습니다</h3>
-      <p class="desktop-modal-desc" data-i18n="desktop_modal_desc">
-        LaunchBox의 심층 AI 전략 컨설팅 및 보고서는 <strong>데스크톱(PC) 환경에 최적화</strong>되어 있습니다.<br />모바일 환경에서는 일부 분석 차트 열람 및 입력이 제한될 수 있으므로, 원활한 진단을 위해 가급적 PC 접속을 권장합니다.
-      </p>
-      <div class="desktop-modal-actions">
-        <button type="button" class="btn btn-ghost desktop-modal-cancel" id="desktopModalCancel" data-i18n="desktop_modal_cancel">취소</button>
-        <button type="button" class="btn btn-primary desktop-modal-confirm" id="desktopModalConfirm" data-i18n="desktop_modal_confirm">계속 진행하기</button>
-      </div>
-    </div>
-  </div>
+  <!-- 적응형 세부 내용 사이드바 -->
+  <div id="sidebar-backdrop"></div>
+  <aside id="detail-sidebar" class="side-right" aria-label="세부 내용"></aside>
 
-  <script src="lang.js?v=215"></script>
-  <script src="script.js?v=211"></script>
+  <script>
+    (() => {
+      const DETAILS = {
+        "why": {
+          kicker: "WHY LAUNCHBOX",
+          title: "사업 결정 앞에서 이런 고민을 하고 계신가요?",
+          summary: "감이 아닌 검증된 진단 알고리즘과 글로벌 전략 컨설팅 프레임워크로, 실행 전 가장 중요한 의사결정을 구조화합니다.",
+          whyCards: [
+            {
+              title: "\"시장에 가능성이 있는 건 알겠는데, 어디서부터 시작해야 할지 모르겠습니다\"",
+              desc: "좋은 아이디어가 있지만 실행 가능성을 체계적으로 검증할 방법이 없어 감에 의존하게 됩니다."
+            },
+            {
+              title: "\"전문 컨설팅은 수천만 원이 넘고, 일반 자문은 너무 피상적입니다\"",
+              desc: "깊이 있는 분석이 필요하지만, 대형 컨설팅펌의 비용은 감당하기 어렵습니다."
+            },
+            {
+              title: "\"AI에게 물어봐도 일반 검색 결과에서 벗어나지 못하고, 매번 똑같은 답만 합니다\"",
+              desc: "단순 리서치나 데이터 검색 결과물이 아니라 검증된 진단 알고리즘을 통한 결과물이 필요합니다."
+            }
+          ],
+          source: "근거: LaunchBox 공식 서비스 소개 · launchbox.hillstone.cc"
+        },
+        "mbb": {
+          kicker: "GLOBAL CONSULTING FRAMEWORK",
+          title: "세계 최고 컨설팅펌의 검증된 방법론을 그대로 적용합니다",
+          summary: "50년 이상 글로벌 기업들의 전략적 의사결정을 이끌어 온 3대 컨설팅펌의 핵심 방법론을 AI로 구현하여 모든 비즈니스 검증에 적용합니다.",
+          mbbCards: [
+            {
+              logo: "images/keynote/wall-mckinsey.svg",
+              logoAlt: "McKinsey & Company",
+              logoHeight: 24,
+              subtitle: "가설 기반 문제 해결",
+              dotColor: "#e11d48",
+              items: [
+                { name: "MECE 분석", desc: "상호 배타적이고 전체를 포괄하는 분류로 문제를 빠짐없이 분해합니다" },
+                { name: "가설 주도 접근", desc: "핵심 가설을 먼저 세우고, 데이터와 근거로 체계적으로 검증합니다" },
+                { name: "피라미드 원칙", desc: "결론을 먼저 제시하고 근거로 뒷받침하는 구조화된 커뮤니케이션" },
+                { name: "이슈 트리", desc: "복잡한 문제를 검증 가능한 하위 질문으로 체계적으로 분해합니다" }
+              ]
+            },
+            {
+              logo: "images/keynote/wall-bcg.svg",
+              logoAlt: "BCG",
+              logoHeight: 24,
+              subtitle: "전략 프레임워크 설계",
+              dotColor: "#e2e8f0",
+              items: [
+                { name: "맞춤 프레임워크 선택", desc: "사업 유형과 결정 상황에 따라 최적의 분석 프레임워크를 조합합니다" },
+                { name: "경쟁 포지셔닝 분석", desc: "시장 내 경쟁 구조와 차별화 기회를 체계적으로 평가합니다" },
+                { name: "성장 전략 수립", desc: "시장 매력도와 역량을 교차 분석하여 성장 경로를 설계합니다" },
+                { name: "시나리오 플래닝", desc: "다양한 가정 하의 시나리오를 비교하여 최적 전략을 도출합니다" }
+              ]
+            },
+            {
+              logo: "images/keynote/wall-bain.svg",
+              logoAlt: "BAIN & COMPANY",
+              logoHeight: 20,
+              subtitle: "실행 중심 권고",
+              dotColor: "#f59e0b",
+              items: [
+                { name: "결과 지향적 권고", desc: "분석에서 그치지 않고, 즉시 실행 가능한 구체적 행동 계획을 제시합니다" },
+                { name: "단위 경제학 분석", desc: "매출·비용·마진을 단위별로 분해하여 수익 구조의 본질을 파악합니다" },
+                { name: "고객 중심 전략", desc: "고객의 실제 행동과 구매 결정 과정을 기반으로 전략을 수립합니다" },
+                { name: "KPI와 중단 조건", desc: "성과를 측정할 지표와 철수 기준을 명확히 설정합니다" }
+              ]
+            }
+          ]
+        },
+        "2": {
+          kicker: "02 · LOCALIZED DATA",
+          title: "국가별·사업별 맞춤 최적화",
+          summary: "동일한 프레임워크라도 국가의 규제 환경, 시장 구조, 산업 특성에 따라 적용 방식이 달라야 합니다. Hillstone Partners의 지난 10여년간 1,000개 이상의 국내 기업 컨설팅 데이터를 바탕으로 대한민국의 법률·규제·시장 상황에 맞게 커스터마이즈된 분석을 제공합니다.",
+          bullets: [
+            "창업진흥원 대학투자 표준모델 개발",
+            "경기과학기술진흥원, 대전경제진흥원, KAIA(국토교통과학기술진흥원), 대구창조경제 혁신센터, 서강대학교, 동국대학교, 대구 C-LAB, 벤처 스타트업 캐스팅페어 창업기업 심사",
+            "중소기업기술혁신대전 ITS2019, ITS2020, 아시아경제TV 블록배틀 방송, Huobi-웨이키체인 해커톤, 숭실대학교 Innovation Day 블록체인 공모전 심사",
+            "창업진흥원 예비창업자 투자교육, 과기정통부 블록체인 교육, 서울대학교 디지털경제와 DAO, SADI 기초학과 창업지원과정, 중국 상해 복단대학교 국제컨퍼런스 창업 강의"
+          ],
+          source: "근거: Hillstone Partners 누적 국내 기업 컨설팅 · 심사 · 교육 실적"
+        },
+        "3": {
+          kicker: "HOW IT WORKS",
+          title: "대화에서 시작하여 전략 보고서로 완성됩니다",
+          summary: "복잡한 사업 분석을 6단계의 체계적인 과정으로 진행합니다. 각 단계에서 확보된 정보와 근거가 다음 단계의 분석을 더 정확하게 만듭니다.",
+          steps: [
+            {
+              num: "01",
+              badge: "약 10분",
+              title: "사업에 대해 이야기해 주세요",
+              desc: "기본 질문 4개를 통해 사업의 전체 그림을 파악합니다. 어떤 문제를 해결하려는지, 누구를 위한 것인지, 어떤 환경에서 운영되는지 — 사업을 이해하기 위한 가장 중요한 정보부터 하나씩 여쭤봅니다.",
+              chips: [
+                "사업 목적과 해결할 문제",
+                "제품·서비스의 핵심",
+                "목표 고객",
+                "시장과 지역 범위",
+                "현재 진행 단계",
+                "수익 구조",
+                "보유 자원과 제약",
+                "성공 기준과 위험 요소"
+              ]
+            },
+            {
+              num: "02",
+              badge: "자동 수행",
+              title: "사업 유형에 맞는 분석 구조를 설계합니다",
+              desc: "답변을 바탕으로 사업의 유형과 핵심 쟁점을 파악하고, 가장 적합한 분석 프레임워크를 선택합니다. 신시장 진출, 신규 서비스, 수익성 개선, 규제 고위험 사업 등 사업의 성격에 따라 분석의 초점과 구조가 달라집니다.",
+              dots: [
+                "시장·고객·경쟁 구조",
+                "수익·비용·단위 경제학",
+                "규제·법률·운영 통제",
+                "기술·자원·실행 역량"
+              ]
+            },
+            {
+              num: "03",
+              badge: "자동 수행",
+              title: "검증이 필요한 핵심 가설을 수립합니다",
+              desc: "분석 구조를 바탕으로, 사업 성공에 가장 큰 영향을 미치는 핵심 가설을 도출합니다. 각 가설에는 <strong>\"어떤 조건이 확인되면 이 가설이 틀렸다고 판단할 수 있는지\"</strong>까지 명확하게 정의합니다. 이를 통해 분석이 원하는 결론으로 치우치지 않도록 합니다.",
+              quote: {
+                label: "핵심 가설 예시",
+                text: "\"직접 자금 수탁을 배제한 정보 제공 모델이 초기 출시 방식으로 더 적합하다\"",
+                tags: [
+                  { text: "검증 대상", accent: false },
+                  { text: "반증 조건 포함", accent: true }
+                ]
+              }
+            },
+            {
+              num: "04",
+              badge: "자동 수행",
+              title: "관련 시장, 규제, 경쟁 정보를 직접 조사합니다",
+              desc: "가설을 검증하기 위해 필요한 외부 정보를 직접 조사합니다. 법령·규제기관 자료, 기업 공시, 산업 통계, 시장 보고서 등 <strong>신뢰할 수 있는 출처</strong>를 우선하며, 모든 조사 결과에 출처와 기준일을 기록합니다.",
+              stepBars: [
+                { label: "법령·규제기관·정부 데이터", rank: "최우선", pct: 100 },
+                { label: "기업 공시·공식 통계", rank: "높음", pct: 85 },
+                { label: "학술 논문·산업 협회", rank: "보통", pct: 70 },
+                { label: "신뢰도 높은 조사기관·언론", rank: "참고", pct: 55 }
+              ]
+            },
+            {
+              num: "05",
+              badge: "약 5~10분",
+              title: "꼭 필요한 것만 추가로 확인합니다",
+              desc: "조사 결과를 반영하여, 아직 확인되지 않은 핵심 쟁점에 대해서만 추가 질문을 드립니다. 외부에서 확인 가능한 정보는 직접 조사하고, <strong>사업 당사자만 알 수 있는 정보만</strong> 여쭤봅니다. 각 질문에는 왜 이 정보가 필요한지 함께 안내합니다.",
+              checks: [
+                "한 번에 하나씩, 구체적인 질문",
+                "\"모름\" 또는 \"자료 없음\" 선택 가능",
+                "질문 이유와 맥락을 함께 안내",
+                "이전 답변 수정 언제든 가능"
+              ]
+            },
+            {
+              num: "06",
+              badge: "최종 결과",
+              title: "전략 컨설팅 보고서가 완성됩니다",
+              desc: "충분한 근거가 확보되면, 보고서 준비 상태를 확인한 뒤 최종 컨설팅 보고서를 생성합니다. 미확인 사항이 남아 있더라도 이를 명확하게 표시하여, 보고서의 결론이 어디까지 확인된 것이고 어디부터가 가정인지 투명하게 전달합니다."
+            }
+          ]
+        },
+        "axes": {
+          kicker: "ANALYSIS CAPABILITIES",
+          title: "사업의 모든 측면을 빠짐없이 분석합니다",
+          summary: "어떤 분석 프레임워크를 사용하든, 아래 10가지 핵심 분석 축을 기준으로 누락된 관점이 없는지 체계적으로 점검합니다.",
+          axesCards: [
+            {
+              icon: '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+              title: "고객 수요",
+              desc: "목표 고객이 실제로 이 서비스를 필요로 하는가, 지불 의사가 있는가"
+            },
+            {
+              icon: '<svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+              title: "가치 제안",
+              desc: "경쟁 대안 대비 고객에게 제공하는 차별화된 가치는 무엇인가"
+            },
+            {
+              icon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+              title: "시장 경쟁",
+              desc: "현재 시장 구조, 경쟁 강도, 진입 장벽은 어떠한가"
+            },
+            {
+              icon: '<svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+              title: "수익 경제성",
+              desc: "수익 모델은 지속 가능한가, 단위 경제학이 성립하는가"
+            },
+            {
+              icon: '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+              title: "운영 역량",
+              desc: "서비스를 안정적으로 제공할 운영 체계와 프로세스가 준비되어 있는가"
+            },
+            {
+              icon: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>',
+              title: "기술·데이터",
+              desc: "필요한 기술 역량과 데이터 인프라가 확보 가능한가"
+            },
+            {
+              icon: '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+              title: "법률·규제",
+              desc: "관련 법규, 인허가, 규제 요건을 충족할 수 있는가"
+            },
+            {
+              icon: '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+              title: "실행 자원",
+              desc: "인력, 예산, 파트너십 등 실행에 필요한 자원이 충분한가"
+            },
+            {
+              icon: '<svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+              title: "위험·의존성",
+              desc: "사업 실패를 유발할 수 있는 핵심 위험과 외부 의존 요소는 무엇인가"
+            },
+            {
+              icon: '<svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+              title: "성공 지표",
+              desc: "성공과 실패를 판단할 명확한 기준과 측정 방법이 있는가"
+            }
+          ]
+        },
+        "4": {
+          kicker: "CONSULTING REPORT · 10 CHAPTERS",
+          title: "최종 전략 보고서 10대 구성 목차",
+          summary: "핵심 결론에서 출발해 시장·수익·위험 검증, 30·60·90일 실행 로드맵, 미확인 사항과 출처 부록까지 의사결정에 필요한 모든 근거를 10개 챕터로 구조화합니다.",
+          chapters: [
+            { num: "01", title: "핵심 결론", desc: "지금 내려야 할 가장 중요한 판단 한 문장" },
+            { num: "02", title: "상황·복잡성·핵심 질문·권고", desc: "현재 상황, 왜 어려운지, 무엇을 결정해야 하는지, 어떻게 하면 되는지" },
+            { num: "03", title: "핵심 권고안", desc: "최종 결론에 따른 구체적이고 실행 가능한 전략 권고" },
+            { num: "04", title: "시장·고객·경쟁 분석", desc: "검증된 데이터 기반의 시장 환경과 기회 분석" },
+            { num: "05", title: "수익 구조와 실행 가능성", desc: "수익 모델의 지속 가능성과 경제성 검증" },
+            { num: "06", title: "위험 분석", desc: "법률, 규제, 운영, 기술 측면의 잠재적 위험 요소" },
+            { num: "07", title: "검증된 가설과 반박된 가설", desc: "어떤 가정이 확인되었고, 어떤 가정이 틀렸는지" },
+            { num: "08", title: "30·60·90일 실행 계획", desc: "즉시 실행할 수 있는 단계별 행동 계획과 중단 조건" },
+            { num: "09", title: "미확인 사항과 제한사항", desc: "무엇이 아직 확인되지 않았는지 투명하게 공개" },
+            { num: "10", title: "출처 및 근거 부록", desc: "모든 분석의 근거가 된 자료와 출처 목록" }
+          ]
+        },
+        "usecases": {
+          kicker: "USE CASES · 6 SCENARIOS",
+          title: "사업 단계별 맞춤 검증 시나리오",
+          summary: "각 사업 유형에서 가장 먼저 확인해야 할 핵심 쟁점과 검증 관점을 6가지 대표 시나리오로 정리했습니다.",
+          useCases: [
+            {
+              badge: "신시장 진출",
+              title: "해외 시장 진출을 검토 중인 사업",
+              desc: "새로운 국가나 지역에 진출할 때 필요한 시장 구조, 규제 환경, 경쟁 상황, 현지 고객 수요를 체계적으로 분석합니다.",
+              chips: ["시장·고객·경쟁", "규제·인허가", "현지화 전략"]
+            },
+            {
+              badge: "신규 서비스",
+              title: "새로운 제품이나 서비스를 준비 중인 사업",
+              desc: "아이디어 단계부터 출시까지, 고객 문제의 실재성, 시장 규모, 대체재와의 차별점, 수익 모델의 지속 가능성을 검증합니다.",
+              chips: ["고객 문제 검증", "시장 규모", "수익 모델"]
+            },
+            {
+              badge: "수익성 개선",
+              title: "매출은 있지만 수익성이 낮은 사업",
+              desc: "수익과 비용의 구조를 분해하고, 객단가·고정비·변동비·회전율 등 핵심 레버를 찾아 개선 가능성을 분석합니다.",
+              chips: ["원가 구조 분석", "단위 경제학", "가격 전략"]
+            },
+            {
+              badge: "규제 고위험",
+              title: "금융, 가상자산, 의료 등 규제가 중요한 사업",
+              desc: "관련 법령, 규제기관 요건, 인허가 절차, 금지 행위를 우선 파악하고, 합법적으로 사업을 운영할 수 있는 구조를 분석합니다.",
+              chips: ["규제 분석", "인허가 요건", "운영 통제"]
+            },
+            {
+              badge: "투자·M&A",
+              title: "투자 유치 및 인수합병을 준비 중인 사업",
+              desc: "기업 가치 평가(밸류에이션) 리스크, 재무·비재무적 실사 관점, 피투자사/대상 기업의 성장 동력과 구조적 위협 요소를 검증합니다.",
+              chips: ["밸류에이션 검증", "실사 관점", "M&A 시너지"]
+            },
+            {
+              badge: "사업 피벗",
+              title: "기존 사업 모델 재편 및 피벗을 고민 중인 사업",
+              desc: "기존 자원과 핵심 역량을 바탕으로 새로운 성장 엔진을 발굴하고, 시행착오와 리스크를 최소화하는 단계별 사업 전환 전략을 분석합니다.",
+              chips: ["역량 재배치", "신성장 동력", "리스크 최소화"]
+            }
+          ]
+        },
+        "5": {
+          kicker: "TRANSPARENT PRICING",
+          title: "전체 요금 안내 (컨설팅 1건 = 20P)",
+          summary: "월 자동결제나 구독 약정 없이 필요한 만큼만 충전해 사용합니다.",
+          pricingPlans: [
+            {
+              badge: "1계정 1회 한정",
+              name: "첫 진단 웰컴 특가",
+              points: "20P · 컨설팅 1건",
+              origPrice: "59,000원",
+              price: "19,900원",
+              off: "66% OFF",
+              meta: "건당 19,900원 · 첫 체험 한정",
+              desc: "처음 이용하는 예비·초기 창업자를 위한 1회 한정 체험가입니다.",
+              ctaText: "시작하기",
+              best: false
+            },
+            {
+              badge: "단건 표준",
+              name: "스탠다드 1회권",
+              points: "20P · 컨설팅 1건",
+              origPrice: "59,000원",
+              price: "39,000원",
+              off: "34% OFF",
+              meta: "건당 39,000원 · 런칭 할인가",
+              desc: "단일 사업 아이디어를 즉시 정밀 검증하고 리포트를 받을 때 적합합니다.",
+              ctaText: "시작하기",
+              best: false
+            },
+            {
+              badge: "BEST · 가장 많이 선택",
+              name: "피벗·비교 3회권",
+              points: "60P · 컨설팅 3건",
+              origPrice: "177,000원",
+              price: "89,000원",
+              off: "50% OFF",
+              meta: "건당 약 29,660원 · 유효기간 90일",
+              desc: "후보 아이템 3개를 비교하거나 가격·타깃 피벗 시나리오를 반복 검증할 때 추천합니다.",
+              ctaText: "3회권으로 시작하기",
+              best: true
+            },
+            {
+              badge: "전문가 · 기업팀",
+              name: "프로·팀 10회권",
+              points: "200P · 컨설팅 10건",
+              origPrice: "590,000원",
+              price: "249,000원",
+              off: "58% OFF",
+              meta: "건당 24,900원 · 유효기간 180일",
+              desc: "컨설턴트·액셀러레이터·기업 신사업팀의 다건 사업성 사전 진단에 최적화되어 있습니다.",
+              ctaText: "시작하기",
+              best: false
+            }
+          ],
+          pricingNotes: {
+            includedTitle: "모든 컨설팅 1건(20P)에 공통 포함",
+            included: [
+              "16개 업종 맞춤형 정밀 인터뷰 및 가설·이슈 트리 설계",
+              "실시간 공개 시장·경쟁·규제 리서치 및 출처 교차 검증",
+              "현금·실질 손익분기(BEP), 피크 운영 여력, 12개월 현금흐름 분석",
+              "종합 판정(Go / Pivot / Hold) 및 실행 로드맵 전략 보고서 PDF 완본"
+            ],
+            policyTitle: "투명한 이용 및 기관 바우처 안내",
+            policy: [
+              "월 자동결제·구독 약정 없음 — 충전한 포인트로 필요한 건만 사용",
+              "시스템 오류로 보고서가 정상 생성되지 않으면 차감 포인트 100% 자동 복구",
+              "대학 창업지원단·보육센터·기관 단체 바우처(50건 이상)는 별도 견적으로 제공합니다."
+            ],
+            voucherLabel: "기관·기업 단체 바우처 문의하기 →",
+            voucherHref: "contact.html"
+          }
+        },
+        "6": {
+          kicker: "SECURITY & CONFIDENTIALITY",
+          title: "미공개 사업 정보를 지키는 4대 보안 원칙",
+          summary: "입력 데이터의 무학습 격리부터 전 구간 암호화, 접근 통제, 즉시 영구 파기까지 4단계 보안 원칙으로 기밀을 보호합니다.",
+          securityCards: [
+            {
+              kicker: "01 · ZERO TRAINING",
+              title: "AI 모델 학습 절대 미사용",
+              desc: "입력하신 사업 아이템, 원가, 전략 데이터는 외부 공개 AI 모델의 학습 데이터로 절대 사용되지 않습니다. 다른 사용자의 분석이나 추천 결과에 대표님의 아이디어가 노출될 가능성을 원천 차단합니다."
+            },
+            {
+              kicker: "02 · ENCRYPTION & ANONYMIZED SEARCH",
+              title: "전 구간 암호화 및 익명 리서치",
+              desc: "모든 데이터는 전송 구간(SSL/TLS)과 저장 시 암호화로 보호됩니다. 실시간 시장·경쟁사 조사를 수행할 때도 고유 상호와 민감 수치를 제외한 일반 산업 키워드로만 안전하게 검색합니다."
+            },
+            {
+              kicker: "03 · STRICT ISOLATION & IP RIGHTS",
+              title: "내부 열람 차단 및 권리 100% 귀속",
+              desc: "계정별 접근 통제(RLS)로 타인 및 운영진의 임의 열람을 차단하며, 오직 고객의 기술지원 요청 시에만 제한적으로 확인합니다. 입력한 아이디어와 생성된 보고서의 모든 지식재산권은 100% 고객에게 귀속됩니다."
+            },
+            {
+              kicker: "04 · DATA SOVEREIGNTY & PURGE",
+              title: "즉시 영구 파기 및 보관 통제",
+              desc: "보고서 PDF를 내려받은 뒤 서버에 기록을 남기고 싶지 않다면 언제든 삭제·영구 파기를 요청 및 실행할 수 있습니다. 파기 시 입력한 답변과 분석 데이터는 복구 불가능한 방식으로 완전 삭제됩니다."
+            }
+          ],
+          securityFaqs: [
+            {
+              q: "Q. 아직 공개되지 않은 창업 아이디어인데, 입력한 내용이 AI에 학습되어 다른 사람에게 노출되지 않나요?",
+              a: "절대 노출되지 않습니다. LaunchBox(운영사 Hillstone Partners)는 입력 데이터를 모델 재학습에 사용하지 않는 기업 전용 보안 API(Zero-Training Policy)만을 사용하며, 사용자 간 데이터는 완전히 격리되어 처리됩니다. 대표님이 입력하신 아이디어가 타인의 보고서나 외부 AI 답변에 활용되지 않습니다."
+            },
+            {
+              q: "Q. 힐스톤 내부 직원이나 운영진이 제 사업계획 내용을 임의로 볼 수 있나요?",
+              a: "계정별 행 단위 격리(RLS) 및 최소 권한 원칙에 따라 타인과 내부 직원의 임의 열람은 엄격히 제한됩니다. 오직 고객 본인이 오류 복구 등 기술지원을 위해 명시적으로 요청·동의한 경우에 한해서만 제한적으로 점검이 이루어집니다."
+            },
+            {
+              q: "Q. 컨설팅 보고서를 받은 뒤 서버에서 제 사업 정보를 완전히 지울 수 있나요?",
+              a: "네. 완성된 보고서를 PDF로 저장하신 뒤 세션 삭제 또는 파기 요청을 진행하시면 입력하신 질문 답변과 분석 데이터는 복구 불가능한 방법으로 지체 없이 영구 삭제됩니다."
+            },
+            {
+              q: "Q. 입력한 사업 구상과 생성된 전략 보고서의 지식재산권은 누구에게 있나요?",
+              a: "100% 대표님(이용자)에게 있습니다. 힐스톤은 고객이 입력한 모든 사업 정보와 최종 생성된 보고서에 대해 어떠한 권리도 주장하지 않으며, 외부 제3자에게 데이터를 판매하거나 공유하지 않습니다."
+            }
+          ]
+        }
+      };
+
+      const sections = Array.from(document.querySelectorAll('.story-section'));
+      const dotWrap = document.getElementById('section-dots');
+      const sidebar = document.getElementById('detail-sidebar');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+
+      let activeSection = sections[0];
+      let rafId = 0;
+      let targetPx = 0;
+      let targetPy = 0;
+
+      // 우측 도트 생성
+      dotWrap.innerHTML = '';
+      sections.forEach((sec, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 's-dot' + (idx === 0 ? ' active' : '');
+        btn.title = sec.dataset.sectionName || (idx + 1) + '번 섹션';
+        btn.setAttribute('aria-label', (sec.dataset.sectionName || (idx + 1) + '번 섹션') + '으로 이동');
+        btn.addEventListener('click', () => {
+          sec.scrollIntoView({ behavior: 'smooth' });
+        });
+        dotWrap.appendChild(btn);
+      });
+
+      const dots = Array.from(dotWrap.querySelectorAll('.s-dot'));
+
+      // 현재 뷰포트 섹션 감지
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const idx = sections.indexOf(entry.target);
+              if (idx >= 0) {
+                activeSection = entry.target;
+                dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+              }
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+
+      // 데스크톱 전용 2.5D 마우스 패럴랙스 (rAF 1회 -> CSS 변수 --px, --py)
+      const isDesktopPointer = () => window.matchMedia('(min-width: 861px) and (pointer: fine)').matches;
+      window.addEventListener('mousemove', (e) => {
+        if (!isDesktopPointer() || !activeSection) return;
+        targetPx = (e.clientX / window.innerWidth) * 2 - 1;
+        targetPy = (e.clientY / window.innerHeight) * 2 - 1;
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(() => {
+            if (activeSection) {
+              activeSection.style.setProperty('--px', targetPx.toFixed(4));
+              activeSection.style.setProperty('--py', targetPy.toFixed(4));
+            }
+            rafId = 0;
+          });
+        }
+      });
+
+      // 반대편 적응형 사이드바
+      function openSidebar(detailId, sourceSection) {
+        const data = DETAILS[String(detailId)];
+        if (!data) return;
+        const align = sourceSection?.dataset.align || 'left';
+        const sideClass = align === 'right' ? 'side-left' : 'side-right';
+
+        let html = '<div class="sb-head"><div><div class="sb-kicker">' + data.kicker + '</div><h3 class="sb-title">' + data.title + '</h3></div><button type="button" class="sb-close" id="sb-close-btn" aria-label="닫기">×</button></div>';
+        html += '<p class="sb-summary">' + data.summary + '</p>';
+        if (data.whyCards && data.whyCards.length) {
+          html += '<div class="sb-why-cards">' + data.whyCards.map((c) =>
+            '<div class="sb-why-card"><h4>' + c.title + '</h4><p>' + c.desc + '</p></div>'
+          ).join('') + '</div>';
+        }
+        if (data.mbbCards && data.mbbCards.length) {
+          html += '<div class="sb-mbb-cards">' + data.mbbCards.map((card) =>
+            '<div class="sb-mbb-card">'
+            + '<div class="sb-mbb-head">'
+            + '<img class="sb-mbb-logo" src="' + card.logo + '" alt="' + card.logoAlt + '" style="height:' + card.logoHeight + 'px" decoding="async" />'
+            + '<div class="sb-mbb-sub">' + card.subtitle + '</div>'
+            + '</div>'
+            + '<ul class="sb-mbb-list">' + card.items.map((it) =>
+              '<li class="sb-mbb-item"><span class="sb-mbb-dot" style="background:' + card.dotColor + '"></span><strong>' + it.name + '</strong><p>' + it.desc + '</p></li>'
+            ).join('') + '</ul>'
+            + '</div>'
+          ).join('') + '</div>';
+        }
+        if (data.steps && data.steps.length) {
+          html += '<div class="sb-steps">' + data.steps.map((st) => {
+            let extra = '';
+            if (st.chips && st.chips.length) {
+              extra += '<div class="sb-step-chips">' + st.chips.map((c) => '<span>' + c + '</span>').join('') + '</div>';
+            }
+            if (st.dots && st.dots.length) {
+              extra += '<ul class="sb-step-dots">' + st.dots.map((d) => '<li>' + d + '</li>').join('') + '</ul>';
+            }
+            if (st.quote) {
+              extra += '<div class="sb-step-quote"><div class="sb-step-quote-label">' + st.quote.label + '</div><div class="sb-step-quote-text">' + st.quote.text + '</div><div class="sb-step-quote-tags">' + st.quote.tags.map((t) => '<span class="' + (t.accent ? 'accent' : '') + '">' + t.text + '</span>').join('') + '</div></div>';
+            }
+            if (st.stepBars && st.stepBars.length) {
+              extra += '<div class="sb-step-bars">' + st.stepBars.map((b) =>
+                '<div class="sb-step-bar-row"><div class="sb-step-bar-track"><div class="sb-step-bar-fill" style="width:' + b.pct + '%"></div></div><span class="sb-step-bar-label">' + b.label + '</span><span class="sb-step-bar-rank">' + b.rank + '</span></div>'
+              ).join('') + '</div>';
+            }
+            if (st.checks && st.checks.length) {
+              extra += '<ul class="sb-step-checks">' + st.checks.map((ck) => '<li>' + ck + '</li>').join('') + '</ul>';
+            }
+            return '<div class="sb-step"><div class="sb-step-num">' + st.num + '</div><div class="sb-step-badge">' + st.badge + '</div><h4 class="sb-step-title">' + st.title + '</h4><p class="sb-step-desc">' + st.desc + '</p>' + extra + '</div>';
+          }).join('') + '</div>';
+        }
+        if (data.axesCards && data.axesCards.length) {
+          html += '<div class="sb-axes-grid">' + data.axesCards.map((ax) =>
+            '<div class="sb-axis-card"><div class="sb-axis-icon">' + ax.icon + '</div><h4>' + ax.title + '</h4><p>' + ax.desc + '</p></div>'
+          ).join('') + '</div>';
+        }
+        if (data.chapters && data.chapters.length) {
+          html += '<div class="sb-chapters">' + data.chapters.map((ch) =>
+            '<div class="sb-chapter"><div class="sb-chapter-num">' + ch.num + '</div><div class="sb-chapter-body"><h4>' + ch.title + '</h4><p>' + ch.desc + '</p></div></div>'
+          ).join('') + '</div>';
+        }
+        if (data.useCases && data.useCases.length) {
+          html += '<div class="sb-usecases">' + data.useCases.map((u) =>
+            '<div class="sb-usecase-card"><div class="sb-usecase-badge">' + u.badge + '</div><h4>' + u.title + '</h4><p>' + u.desc + '</p><div class="sb-usecase-chips">' + u.chips.map((c) => '<span>' + c + '</span>').join('') + '</div></div>'
+          ).join('') + '</div>';
+        }
+        if (data.pricingPlans && data.pricingPlans.length) {
+          html += '<div class="sb-pricing-grid">' + data.pricingPlans.map((p) =>
+            '<div class="sb-plan-card' + (p.best ? ' is-best' : '') + '">'
+            + '<span class="sb-plan-badge">' + p.badge + '</span>'
+            + '<div class="sb-plan-name">' + p.name + '</div>'
+            + '<div class="sb-plan-points">' + p.points + '</div>'
+            + '<div class="sb-plan-orig">' + p.origPrice + '</div>'
+            + '<div class="sb-plan-price">' + p.price + '</div>'
+            + '<span class="sb-plan-off">' + p.off + '</span>'
+            + '<div class="sb-plan-meta">' + p.meta + '</div>'
+            + '<p class="sb-plan-desc">' + p.desc + '</p>'
+            + '<a href="https://app.hillstone.cc" class="sb-plan-cta">' + p.ctaText + '</a>'
+            + '</div>'
+          ).join('') + '</div>';
+        }
+        if (data.pricingNotes) {
+          const pn = data.pricingNotes;
+          html += '<div class="sb-pricing-notes">'
+            + '<div class="sb-pricing-note-col"><h5>' + pn.includedTitle + '</h5><ul>' + pn.included.map((i) => '<li>' + i + '</li>').join('') + '</ul></div>'
+            + '<div class="sb-pricing-note-col"><h5>' + pn.policyTitle + '</h5><ul>' + pn.policy.map((i) => '<li>' + i + '</li>').join('') + '</ul>'
+            + '<a href="' + pn.voucherHref + '" class="sb-voucher-link">' + pn.voucherLabel + '</a></div>'
+            + '</div>';
+        }
+        if (data.securityCards && data.securityCards.length) {
+          html += '<div class="sb-sec-cards">' + data.securityCards.map((sc) =>
+            '<div class="sb-sec-card"><div class="sb-sec-kicker">' + sc.kicker + '</div><h4>' + sc.title + '</h4><p>' + sc.desc + '</p></div>'
+          ).join('') + '</div>';
+        }
+        if (data.securityFaqs && data.securityFaqs.length) {
+          html += '<div class="sb-faq-wrap"><div class="sb-faq-heading">SECURITY Q&amp;A</div>' + data.securityFaqs.map((fq, idx) =>
+            '<div class="sb-faq-item' + (idx === 0 ? ' open' : '') + '">'
+            + '<button type="button" class="sb-faq-btn" aria-expanded="' + (idx === 0 ? 'true' : 'false') + '">'
+            + '<span>' + fq.q + '</span>'
+            + '<span class="sb-faq-icon" aria-hidden="true">' + (idx === 0 ? '−' : '+') + '</span>'
+            + '</button>'
+            + '<div class="sb-faq-panel"><p>' + fq.a + '</p></div>'
+            + '</div>'
+          ).join('') + '</div>';
+        }
+        if (data.kpis && data.kpis.length) {
+          html += '<div class="sb-kpis">' + data.kpis.map((k) =>
+            '<div class="sb-kpi"><div class="sb-kpi-label">' + k.label + '</div><div class="sb-kpi-val">' + k.value + '</div><div class="sb-kpi-note">' + k.note + '</div></div>'
+          ).join('') + '</div>';
+        }
+        if (data.bars && data.bars.length) {
+          html += '<div class="sb-chart"><div class="sb-chart-title">' + data.chartTitle + '</div>' + data.bars.map((b) =>
+            '<div class="sb-bar-row"><div class="sb-bar-meta"><span>' + b.label + '</span><strong>' + b.value + '</strong></div><div class="sb-bar-track"><div class="sb-bar-fill" style="width:' + b.pct + '%"></div></div></div>'
+          ).join('') + '</div>';
+        }
+        if (data.bullets && data.bullets.length) {
+          html += '<ul class="sb-bullets">' + data.bullets.map((item) => '<li>' + item + '</li>').join('') + '</ul>';
+        }
+        if (data.source) {
+          html += '<div class="sb-source">' + data.source + '</div>';
+        }
+        sidebar.innerHTML = html;
+
+        document.getElementById('sb-close-btn')?.addEventListener('click', closeSidebar);
+        sidebar.querySelectorAll('.sb-faq-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = btn.closest('.sb-faq-item');
+            const isOpen = item.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            const icon = btn.querySelector('.sb-faq-icon');
+            if (icon) icon.textContent = isOpen ? '−' : '+';
+          });
+        });
+
+        sidebar.classList.add('no-transition');
+        sidebar.classList.remove('open', 'side-left', 'side-right');
+        sidebar.classList.add(sideClass);
+        void sidebar.offsetWidth;
+        sidebar.classList.remove('no-transition');
+        sidebar.classList.add('open');
+        sidebarBackdrop.classList.add('open');
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove('open');
+        sidebarBackdrop.classList.remove('open');
+      }
+
+      document.querySelectorAll('.detail-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openSidebar(btn.dataset.detailId, btn.closest('.story-section'));
+        });
+      });
+      sidebarBackdrop.addEventListener('click', closeSidebar);
+
+      // 모바일 메뉴 토글
+      mobileMenuBtn?.addEventListener('click', () => {
+        const open = mobileDrawer.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      mobileDrawer?.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSidebar();
+          mobileDrawer?.classList.remove('open');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
