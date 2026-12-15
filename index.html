@@ -119,6 +119,37 @@
     .nav-cta:hover { background: var(--brand-red-hover); }
     .nav-cta:active { transform: scale(0.95); }
 
+    /* 언어 전환 토글 (KO / EN) */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 9999px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.64);
+      font-family: var(--font-num);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .lang-btn:hover { color: #ffffff; }
+    .lang-btn.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
     .nav-hamburger {
       display: none;
       width: 38px;
@@ -1502,6 +1533,10 @@
         <a href="#security">보안</a>
       </div>
       <div class="nav-right">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="ko" aria-pressed="true">KO</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
         <a href="https://app.hillstone.cc" class="nav-cta">컨설팅 요청하기</a>
         <button type="button" class="nav-hamburger" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -2239,9 +2274,13 @@
       });
 
       // 반대편 적응형 사이드바
+      let currentSidebarReq = null;
       function openSidebar(detailId, sourceSection) {
-        const data = DETAILS[String(detailId)];
+        const key = String(detailId);
+        const useEn = window.LAUNCHBOX_LANG === 'en' && window.LAUNCHBOX_EN_DETAILS && window.LAUNCHBOX_EN_DETAILS[key];
+        const data = useEn ? window.LAUNCHBOX_EN_DETAILS[key] : DETAILS[key];
         if (!data) return;
+        currentSidebarReq = { detailId: key, sourceSection };
         const align = sourceSection?.dataset.align || 'left';
         const sideClass = align === 'right' ? 'side-left' : 'side-right';
 
@@ -2381,9 +2420,15 @@
       }
 
       function closeSidebar() {
+        currentSidebarReq = null;
         sidebar.classList.remove('open');
         sidebarBackdrop.classList.remove('open');
       }
+      window.__launchboxReopenSidebar = () => {
+        if (currentSidebarReq && sidebar.classList.contains('open')) {
+          openSidebar(currentSidebarReq.detailId, currentSidebarReq.sourceSection);
+        }
+      };
 
       document.querySelectorAll('.detail-trigger').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2412,5 +2457,6 @@
       });
     })();
   </script>
+  <script src="i18n.js?v=1"></script>
 </body>
 </html>
