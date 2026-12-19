@@ -2,14 +2,14 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/images/launchbox-symbol.svg?v=3" />
+  <link rel="icon" type="image/svg+xml" href="/images/greenlight-symbol.svg?v=1" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LaunchBox — AI 사업성 검증 · 전략 컨설팅</title>
-  <meta name="description" content="LaunchBox는 사업성을 검증하고 실행 전략을 설계하는 AI 컨설팅 서비스입니다." />
-  <meta property="og:title" content="LaunchBox — AI 사업성 검증 · 전략 컨설팅" />
-  <meta property="og:description" content="LaunchBox는 사업성을 검증하고 실행 전략을 설계하는 AI 컨설팅 서비스입니다." />
+  <title>GreenLight — AI 사업성 검증 · 전략 컨설팅</title>
+  <meta name="description" content="GreenLight는 사업성을 검증하고 실행 전략을 설계하는 AI 컨설팅 서비스입니다." />
+  <meta property="og:title" content="GreenLight — AI 사업성 검증 · 전략 컨설팅" />
+  <meta property="og:description" content="GreenLight는 사업성을 검증하고 실행 전략을 설계하는 AI 컨설팅 서비스입니다." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://launchbox.hillstone.cc/" />
+  <meta property="og:url" content="https://greenlight.hillstone.cc/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -24,6 +24,9 @@
       --accent-day: #fbbf24;
       --accent-night: #ff7a8a;
       --accent-final: #fde047;
+      --signal-red: #ff5a6e;
+      --signal-yellow: #fbbf24;
+      --signal-green: #34d399;
       --ui-bg: rgba(14, 9, 13, 0.74);
       --ui-border: rgba(255, 255, 255, 0.16);
     }
@@ -81,7 +84,7 @@
       color: #ffffff;
       white-space: nowrap;
     }
-    .nav-brand img { width: 24px; height: 24px; display: block; }
+    .nav-brand img { width: 38px; height: 22px; display: block; }
 
     .nav-links {
       display: flex;
@@ -1522,8 +1525,8 @@
   <nav class="site-nav" aria-label="메인 메뉴">
     <div class="nav-inner">
       <a href="#hero" class="nav-brand">
-        <img src="/images/launchbox-symbol-dark.svg?v=3" width="24" height="24" alt="" />
-        <span>LaunchBox</span>
+        <img src="/images/greenlight-symbol-dark.svg?v=1" width="38" height="22" alt="" />
+        <span>GreenLight</span>
       </a>
       <div class="nav-links">
         <a href="#method">방법론</a>
@@ -1564,7 +1567,7 @@
     <section class="story-section is-cover" id="hero" data-align="center" data-section-name="시작">
       <div class="layer-stack">
         <div class="plane z-scene">
-          <img src="images/keynote/sec01_bg.webp" alt="LaunchBox 서울 스카이라인 아트리움" fetchpriority="high" decoding="async" />
+          <img src="images/keynote/sec01_bg.webp" alt="GreenLight 서울 스카이라인 아트리움" fetchpriority="high" decoding="async" />
         </div>
         <div class="plane z-near">
           <img src="images/keynote/sec01_fg.webp" alt="" fetchpriority="high" decoding="async" />
@@ -1572,12 +1575,12 @@
       </div>
       <div class="cover-inner">
         <div class="cover-kicker">AI BUSINESS VALIDATION · STRATEGY CONSULTING</div>
-        <h1 class="cover-wordmark">LaunchBox</h1>
+        <h1 class="cover-wordmark">GreenLight</h1>
         <p class="cover-subtitle">사업성을 검증하는 AI 전략 컨설팅</p>
         <p class="cover-desc">글로벌 Top 3 컨설팅펌(McKinsey · BCG · Bain)의 핵심 방법론과 국내 1,000개 이상 기업 검증 데이터를 결합해, 사업 실행 전 냉정한 진단과 실행 로드맵을 제공합니다.</p>
         <div class="hero-cta-row">
           <a href="https://app.hillstone.cc" class="btn-pill-primary">컨설팅 요청하기 →</a>
-          <button type="button" class="btn-pill-ghost detail-trigger" data-detail-id="why">왜 LaunchBox인가요? +</button>
+          <button type="button" class="btn-pill-ghost detail-trigger" data-detail-id="why">왜 GreenLight인가요? +</button>
         </div>
         <div class="cover-meta">
           <span>McKinsey · BCG · Bain</span>
@@ -1589,7 +1592,7 @@
     </section>
 
     <!-- 02. 글로벌 3대 펌 프레임워크 (Left · 다크 슬레이트 벽면 MBB 로고) -->
-    <section class="story-section" id="method" data-align="left" data-section-name="MBB 프레임워크" style="--metric-color: var(--accent-night);">
+    <section class="story-section" id="method" data-align="left" data-section-name="MBB 프레임워크" style="--metric-color: var(--signal-red);">
       <div class="layer-stack">
         <div class="plane z-scene">
           <img src="images/keynote/sec03_mbb_wall_bg.webp?v=3" alt="McKinsey, BCG, Bain 로고가 각인된 다크 슬레이트 보드룸 벽면 배경" loading="lazy" decoding="async" />
@@ -1612,7 +1615,7 @@
     </section>
 
     <!-- 03. 국내 기업 검증 데이터 (Right) -->
-    <section class="story-section" id="method-data" data-align="right" data-section-name="국내 데이터" style="--metric-color: var(--accent-day);">
+    <section class="story-section" id="method-data" data-align="right" data-section-name="국내 데이터" style="--metric-color: var(--signal-red);">
       <div class="layer-stack">
         <div class="plane z-scene">
           <img src="images/keynote/sec02_bg.webp" alt="현대적 기업 오피스 빌딩군" loading="lazy" decoding="async" />
@@ -1635,10 +1638,10 @@
     </section>
 
     <!-- 04. 6단계 검증 프로세스 (Day · Left) -->
-    <section class="story-section" id="process" data-align="left" data-section-name="6단계 프로세스" style="--metric-color: var(--accent-night);">
+    <section class="story-section" id="process" data-align="left" data-section-name="6단계 프로세스" style="--metric-color: var(--signal-yellow);">
       <div class="layer-stack">
         <div class="plane z-scene">
-          <img src="images/keynote/sec04_consultants_bg.webp?v=3" alt="LaunchBox AI 전략 컨설턴트 6인 인터뷰 패널" loading="lazy" decoding="async" />
+          <img src="images/keynote/sec04_consultants_bg.webp?v=3" alt="GreenLight AI 전략 컨설턴트 6인 인터뷰 패널" loading="lazy" decoding="async" />
         </div>
         <div class="plane z-near">
           <img src="images/keynote/sec04_fg.webp" alt="" loading="lazy" decoding="async" />
@@ -1658,7 +1661,7 @@
     </section>
 
     <!-- 05. 10대 핵심 분석 축 (Right) -->
-    <section class="story-section" id="report" data-align="right" data-section-name="10대 분석 축" style="--metric-color: var(--accent-day);">
+    <section class="story-section" id="report" data-align="right" data-section-name="10대 분석 축" style="--metric-color: var(--signal-yellow);">
       <div class="layer-stack">
         <div class="plane z-scene">
           <img src="images/keynote/s3_night_bg.webp" alt="미니멀 다크 아키텍처 전략 공간" loading="lazy" decoding="async" />
@@ -1681,7 +1684,7 @@
     </section>
 
     <!-- 06. 피라미드 실행 보고서 (Left) -->
-    <section class="story-section" id="report-pyramid" data-align="left" data-section-name="피라미드 보고서" style="--metric-color: var(--accent-night);">
+    <section class="story-section" id="report-pyramid" data-align="left" data-section-name="피라미드 보고서" style="--metric-color: var(--signal-green);">
       <div class="layer-stack">
         <div class="plane z-scene">
           <img src="images/keynote/sec07_reports_stack_bg.webp?v=2" alt="정돈된 책상 위에 놓인 전략 컨설팅 보고서 검토 장면" loading="lazy" decoding="async" />
@@ -1704,7 +1707,7 @@
     </section>
 
     <!-- 06. 다양한 사업 맞춤 활용 사례 (Right) -->
-    <section class="story-section" id="use-cases" data-align="right" data-section-name="활용 사례" style="--metric-color: var(--accent-day);">
+    <section class="story-section" id="use-cases" data-align="right" data-section-name="활용 사례" style="--metric-color: var(--signal-green);">
       <div class="layer-stack">
         <div class="plane z-scene">
           <img src="images/keynote/sec06_usecases_bg.webp" alt="다양한 사업 전략을 기획하고 검증하는 팀 워크숍" loading="lazy" decoding="async" />
@@ -1727,7 +1730,7 @@
     </section>
 
     <!-- 07. 첫 진단 웰컴 특가 (Left) -->
-    <section class="story-section" id="pricing" data-align="left" data-section-name="웰컴 특가" style="--metric-color: var(--accent-night);">
+    <section class="story-section" id="pricing" data-align="left" data-section-name="웰컴 특가" style="--metric-color: var(--signal-green);">
       <div class="layer-stack">
         <div class="plane z-scene">
           <img src="images/keynote/sec08_bg.webp" alt="초기 창업자 노트북 워크스페이스" loading="lazy" decoding="async" />
@@ -1751,7 +1754,7 @@
     </section>
 
     <!-- 08. 보안 · 기밀 보호 & 최종 CTA (Center) -->
-    <section class="story-section" id="security" data-align="center" data-section-name="보안 · 시작하기" style="--metric-color: var(--accent-day);">
+    <section class="story-section" id="security" data-align="center" data-section-name="보안 · 시작하기" style="--metric-color: var(--signal-yellow);">
       <div class="layer-stack">
         <div class="plane z-scene">
           <img src="images/keynote/sec10_bg.webp" alt="견고한 보안 볼트 아키텍처" loading="lazy" decoding="async" />
@@ -1765,7 +1768,7 @@
           <div class="section-tag"><span class="tag-dot"></span><span>08 · SECURITY &amp; CONFIDENTIALITY</span></div>
           <div class="hero-metric">100%</div>
           <h2 class="slide-h2">대표님의 미공개 사업 아이디어,<br />오직 대표님만의 기밀로 남습니다</h2>
-          <p class="slide-sub">창업 아이템과 원가·수익 구조를 외부에 입력하는 것이 조심스러우신가요? LaunchBox는 데이터 무학습 격리와 암호화 설계를 통해 입력하신 모든 사업 정보의 기밀성과 독점적 권리를 철저히 보호합니다.</p>
+          <p class="slide-sub">창업 아이템과 원가·수익 구조를 외부에 입력하는 것이 조심스러우신가요? GreenLight는 데이터 무학습 격리와 암호화 설계를 통해 입력하신 모든 사업 정보의 기밀성과 독점적 권리를 철저히 보호합니다.</p>
           <div class="action-row">
             <a href="https://app.hillstone.cc" class="btn-pill-primary">컨설팅 요청하기 →</a>
             <button type="button" class="detail-trigger" data-detail-id="6">4대 보안 원칙 보기 +</button>
@@ -1781,10 +1784,10 @@
       <div class="footer-top">
         <div class="footer-brand-col">
           <a href="#hero" class="nav-brand">
-            <img src="/images/launchbox-symbol-dark.svg?v=3" width="24" height="24" alt="" />
-            <span>LaunchBox</span>
+            <img src="/images/greenlight-symbol-dark.svg?v=1" width="38" height="22" alt="" />
+            <span>GreenLight</span>
           </a>
-          <p>LaunchBox AI 컨설팅은 의사결정에 도움을 드리는 분석 보조 도구입니다. 법률, 의료, 투자 영역의 확정적인 전문 자문을 대체하지 않으며, 중요한 결정에는 반드시 해당 분야 전문가의 검토를 받으시기를 권합니다.</p>
+          <p>GreenLight AI 컨설팅은 의사결정에 도움을 드리는 분석 보조 도구입니다. 법률, 의료, 투자 영역의 확정적인 전문 자문을 대체하지 않으며, 중요한 결정에는 반드시 해당 분야 전문가의 검토를 받으시기를 권합니다.</p>
         </div>
         <div class="footer-cols">
           <div class="footer-col">
@@ -1806,7 +1809,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 Hillstone Partners. All rights reserved.</span>
-        <span>launchbox.hillstone.cc</span>
+        <span>greenlight.hillstone.cc</span>
       </div>
     </div>
   </footer>
@@ -1819,7 +1822,7 @@
     (() => {
       const DETAILS = {
         "why": {
-          kicker: "WHY LAUNCHBOX",
+          kicker: "WHY GREENLIGHT",
           title: "사업 결정 앞에서 이런 고민을 하고 계신가요?",
           summary: "감이 아닌 검증된 진단 알고리즘과 글로벌 전략 컨설팅 프레임워크로, 실행 전 가장 중요한 의사결정을 구조화합니다.",
           whyCards: [
@@ -1836,7 +1839,7 @@
               desc: "단순 리서치나 데이터 검색 결과물이 아니라 검증된 진단 알고리즘을 통한 결과물이 필요합니다."
             }
           ],
-          source: "근거: LaunchBox 공식 서비스 소개 · launchbox.hillstone.cc"
+          source: "근거: GreenLight 공식 서비스 소개 · greenlight.hillstone.cc"
         },
         "mbb": {
           kicker: "GLOBAL CONSULTING FRAMEWORK",
@@ -2193,7 +2196,7 @@
           securityFaqs: [
             {
               q: "Q. 아직 공개되지 않은 창업 아이디어인데, 입력한 내용이 AI에 학습되어 다른 사람에게 노출되지 않나요?",
-              a: "절대 노출되지 않습니다. LaunchBox(운영사 Hillstone Partners)는 입력 데이터를 모델 재학습에 사용하지 않는 기업 전용 보안 API(Zero-Training Policy)만을 사용하며, 사용자 간 데이터는 완전히 격리되어 처리됩니다. 대표님이 입력하신 아이디어가 타인의 보고서나 외부 AI 답변에 활용되지 않습니다."
+              a: "절대 노출되지 않습니다. GreenLight(운영사 Hillstone Partners)는 입력 데이터를 모델 재학습에 사용하지 않는 기업 전용 보안 API(Zero-Training Policy)만을 사용하며, 사용자 간 데이터는 완전히 격리되어 처리됩니다. 대표님이 입력하신 아이디어가 타인의 보고서나 외부 AI 답변에 활용되지 않습니다."
             },
             {
               q: "Q. 힐스톤 내부 직원이나 운영진이 제 사업계획 내용을 임의로 볼 수 있나요?",
@@ -2277,8 +2280,8 @@
       let currentSidebarReq = null;
       function openSidebar(detailId, sourceSection) {
         const key = String(detailId);
-        const useEn = window.LAUNCHBOX_LANG === 'en' && window.LAUNCHBOX_EN_DETAILS && window.LAUNCHBOX_EN_DETAILS[key];
-        const data = useEn ? window.LAUNCHBOX_EN_DETAILS[key] : DETAILS[key];
+        const useEn = window.GREENLIGHT_LANG === 'en' && window.GREENLIGHT_EN_DETAILS && window.GREENLIGHT_EN_DETAILS[key];
+        const data = useEn ? window.GREENLIGHT_EN_DETAILS[key] : DETAILS[key];
         if (!data) return;
         currentSidebarReq = { detailId: key, sourceSection };
         const align = sourceSection?.dataset.align || 'left';

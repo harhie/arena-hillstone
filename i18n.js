@@ -1,8 +1,8 @@
-/* LaunchBox Bilingual (KO / EN) Controller */
+/* GreenLight Bilingual (KO / EN) Controller */
 (() => {
   const EN_DETAILS = {
     "why": {
-      kicker: "WHY LAUNCHBOX",
+      kicker: "WHY GREENLIGHT",
       title: "Facing these tough business decisions?",
       summary: "Structure your most critical pre-launch decisions with proven diagnostic algorithms and global strategy consulting frameworks — not guesswork.",
       whyCards: [
@@ -19,7 +19,7 @@
           desc: "You need an outcome driven by verified diagnostic algorithms, not simple web summaries."
         }
       ],
-      source: "Source: LaunchBox Official Service Overview · launchbox.hillstone.cc"
+      source: "Source: GreenLight Official Service Overview · greenlight.hillstone.cc"
     },
     "mbb": {
       kicker: "GLOBAL CONSULTING FRAMEWORK",
@@ -70,7 +70,7 @@
     "2": {
       kicker: "02 · LOCALIZED DATA",
       title: "Localized Optimization by Market & Industry",
-      summary: "Even the same strategic framework must be applied differently depending on local regulation, market structure, and industry dynamics. Built on Hillstone Partners' 10+ years of consulting data across 1,000+ Korean companies, LaunchBox delivers customized analysis tailored to local laws, regulations, and market realities.",
+      summary: "Even the same strategic framework must be applied differently depending on local regulation, market structure, and industry dynamics. Built on Hillstone Partners' 10+ years of consulting data across 1,000+ Korean companies, GreenLight delivers customized analysis tailored to local laws, regulations, and market realities.",
       bullets: [
         "Developed the Standard University Investment Evaluation Model for KISED (Korea Institute of Startup & Entrepreneurship Development)",
         "Startup evaluation & judging for Gyeonggi Business & Science Accelerator, Daejeon Business Agency, KAIA, Daegu CCEI, Sogang Univ., Dongguk Univ., Daegu C-LAB, and Venture Startup Casting Fair",
@@ -104,7 +104,7 @@
           num: "02",
           badge: "Automated",
           title: "Design a tailored analytical structure",
-          desc: "Based on your answers, LaunchBox identifies your business type and critical issues to select the optimal analytical framework — adapting focus across market entry, new services, margin improvement, or regulated industries.",
+          desc: "Based on your answers, GreenLight identifies your business type and critical issues to select the optimal analytical framework — adapting focus across market entry, new services, margin improvement, or regulated industries.",
           dots: [
             "Market, Customer & Competition",
             "Revenue, Cost & Unit Economics",
@@ -130,7 +130,7 @@
           num: "04",
           badge: "Automated",
           title: "Research market, regulation & competitors",
-          desc: "LaunchBox directly researches external data required to test each hypothesis — prioritizing <strong>authoritative sources</strong> such as statutes, regulatory filings, and official statistics, with citations and dates recorded.",
+          desc: "GreenLight directly researches external data required to test each hypothesis — prioritizing <strong>authoritative sources</strong> such as statutes, regulatory filings, and official statistics, with citations and dates recorded.",
           stepBars: [
             { label: "Laws, Regulators & Gov. Data", rank: "Highest", pct: 100 },
             { label: "Corporate Filings & Official Stats", rank: "High", pct: 85 },
@@ -161,7 +161,7 @@
     "axes": {
       kicker: "ANALYSIS CAPABILITIES",
       title: "Every dimension of your business, covered",
-      summary: "Regardless of which strategic framework is applied, LaunchBox systematically checks these 10 core axes to ensure zero blind spots.",
+      summary: "Regardless of which strategic framework is applied, GreenLight systematically checks these 10 core axes to ensure zero blind spots.",
       axesCards: [
         {
           icon: '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
@@ -235,7 +235,7 @@
     "usecases": {
       kicker: "USE CASES · 6 SCENARIOS",
       title: "Tailored Validation Scenarios by Stage",
-      summary: "Six representative business scenarios showing the primary issues and analytical lenses LaunchBox prioritizes for each decision type.",
+      summary: "Six representative business scenarios showing the primary issues and analytical lenses GreenLight prioritizes for each decision type.",
       useCases: [
         {
           badge: "Market Entry",
@@ -376,7 +376,7 @@
       securityFaqs: [
         {
           q: "Q. My startup idea is confidential. Could my inputs train AI models and leak to others?",
-          a: "Never. LaunchBox (operated by Hillstone Partners) exclusively uses enterprise Zero-Training APIs that never use customer inputs for model training, with strict tenant isolation so your ideas never surface in anyone else's outputs."
+          a: "Never. GreenLight (operated by Hillstone Partners) exclusively uses enterprise Zero-Training APIs that never use customer inputs for model training, with strict tenant isolation so your ideas never surface in anyone else's outputs."
         },
         {
           q: "Q. Can Hillstone staff or operators view my business plan without permission?",
@@ -394,7 +394,7 @@
     }
   };
 
-  window.LAUNCHBOX_EN_DETAILS = EN_DETAILS;
+  window.GREENLIGHT_EN_DETAILS = EN_DETAILS;
 
   // 셀렉터별 영문 텍스트 매핑
   const EN_UI = [
@@ -417,7 +417,7 @@
     { sel: '#hero .cover-subtitle', text: 'AI Strategy Consulting for Business Validation' },
     { sel: '#hero .cover-desc', text: 'Combining core frameworks from the global Top 3 consulting firms (McKinsey · BCG · Bain) with 1,000+ verified enterprise cases to deliver objective diagnostics and an actionable roadmap.' },
     { sel: '#hero .btn-pill-primary', text: 'Start Consulting →' },
-    { sel: '#hero .detail-trigger', text: 'Why LaunchBox? +' },
+    { sel: '#hero .detail-trigger', text: 'Why GreenLight? +' },
     { sel: '#hero .cover-meta span:nth-child(2)', text: '16-Industry Tailored Validation' },
     { sel: '#hero .cover-meta span:nth-child(3)', text: 'Zero-Training · End-to-End Encryption' },
     { sel: '#hero .scroll-cue', text: 'Scroll down to explore ↓' },
@@ -468,12 +468,12 @@
     // 08 Security
     { sel: '#security .hero-metric', text: '100%' },
     { sel: '#security .slide-h2', html: 'Your Undisclosed Business Idea,<br />Strictly Confidential to You' },
-    { sel: '#security .slide-sub', text: 'Cautious about sharing your startup concept and unit economics? LaunchBox protects your confidentiality and exclusive IP rights through zero-training isolation and end-to-end encryption.' },
+    { sel: '#security .slide-sub', text: 'Cautious about sharing your startup concept and unit economics? GreenLight protects your confidentiality and exclusive IP rights through zero-training isolation and end-to-end encryption.' },
     { sel: '#security .btn-pill-primary', text: 'Start Consulting →' },
     { sel: '#security .detail-trigger', text: '4 Security Principles & FAQ +' },
 
     // Footer
-    { sel: '.footer-brand-col p', text: 'LaunchBox AI Consulting is an analytical decision-support tool. It does not replace definitive professional advice in legal, medical, or investment domains; please consult licensed specialists for critical decisions.' },
+    { sel: '.footer-brand-col p', text: 'GreenLight AI Consulting is an analytical decision-support tool. It does not replace definitive professional advice in legal, medical, or investment domains; please consult licensed specialists for critical decisions.' },
     { sel: '.footer-cols .footer-col:nth-child(1) h4', text: 'Service' },
     { sel: '.footer-cols .footer-col:nth-child(1) a[href="#method"]', text: 'Methodology' },
     { sel: '.footer-cols .footer-col:nth-child(1) a[href="#process"]', text: 'How It Works' },
@@ -504,7 +504,7 @@
     desc: document.querySelector('meta[name="description"]')?.getAttribute('content') || ''
   };
   const EN_META = {
-    title: 'LaunchBox — AI Business Validation & Strategy Consulting',
+    title: 'GreenLight — AI Business Validation & Strategy Consulting',
     desc: 'Combining McKinsey, BCG, and Bain strategic frameworks with 1,000+ verified enterprise cases for rigorous AI business validation.'
   };
 
@@ -526,7 +526,7 @@
 
   function applyLang(lang, updateUrl) {
     const isEn = lang === 'en';
-    window.LAUNCHBOX_LANG = isEn ? 'en' : 'ko';
+    window.GREENLIGHT_LANG = isEn ? 'en' : 'ko';
     document.documentElement.lang = isEn ? 'en' : 'ko';
     document.title = isEn ? EN_META.title : KO_META.title;
     const descMeta = document.querySelector('meta[name="description"]');
@@ -557,13 +557,13 @@
 
     // 토글 버튼 상태 업데이트
     document.querySelectorAll('.lang-btn').forEach((btn) => {
-      const active = btn.dataset.lang === window.LAUNCHBOX_LANG;
+      const active = btn.dataset.lang === window.GREENLIGHT_LANG;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
     try {
-      localStorage.setItem('launchbox_lang', window.LAUNCHBOX_LANG);
+      localStorage.setItem('launchbox_lang', window.GREENLIGHT_LANG);
     } catch (_) {}
 
     if (updateUrl && window.history?.replaceState) {

@@ -1,0 +1,8 @@
+<svg viewBox="0 0 132 76" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GreenLight Symbol Dark">
+  <rect x="4" y="10" width="124" height="56" rx="28" fill="#232327" stroke="rgba(255,255,255,0.22)" stroke-width="3"/>
+  <circle cx="34" cy="38" r="11" fill="#B8263E" opacity="0.88"/>
+  <circle cx="66" cy="38" r="11" fill="#D99B00" opacity="0.92"/>
+  <circle cx="98" cy="38" r="16.5" fill="#22C55E" opacity="0.28"/>
+  <circle cx="98" cy="38" r="12" fill="#166534"/>
+  <circle cx="98" cy="38" r="6" fill="#22C55E"/>
+</svg>
