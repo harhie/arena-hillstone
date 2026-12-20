@@ -607,6 +607,91 @@
     }
     #detail-sidebar.open { transform: translate3d(0, 0, 0); }
 
+    /* 사이드바 섹션별 신호등 컬러 동기화 (Red / Yellow / Green) */
+    #detail-sidebar {
+      --sb-accent: #ff5a6e;
+      --sb-accent-dark: #9e1b32;
+      --sb-accent-soft: rgba(255, 90, 110, 0.14);
+      --sb-accent-border: rgba(255, 90, 110, 0.36);
+      --sb-btn-text: #ffffff;
+    }
+    #detail-sidebar[data-signal="yellow"] {
+      --sb-accent: #fbbf24;
+      --sb-accent-dark: #b45309;
+      --sb-accent-soft: rgba(251, 191, 36, 0.14);
+      --sb-accent-border: rgba(251, 191, 36, 0.38);
+      --sb-btn-text: #111114;
+    }
+    #detail-sidebar[data-signal="green"] {
+      --sb-accent: #34d399;
+      --sb-accent-dark: #166534;
+      --sb-accent-soft: rgba(52, 211, 153, 0.14);
+      --sb-accent-border: rgba(52, 211, 153, 0.38);
+      --sb-btn-text: #ffffff;
+    }
+    #detail-sidebar .sb-kicker,
+    #detail-sidebar .sb-kpi-val,
+    #detail-sidebar .sb-bullets li::before,
+    #detail-sidebar .sb-step-badge,
+    #detail-sidebar .sb-step-quote-label,
+    #detail-sidebar .sb-step-bar-rank,
+    #detail-sidebar .sb-step-checks li::before,
+    #detail-sidebar .sb-axis-icon,
+    #detail-sidebar .sb-chapter-num,
+    #detail-sidebar .sb-usecase-badge,
+    #detail-sidebar .sb-plan-price,
+    #detail-sidebar .sb-plan-off,
+    #detail-sidebar .sb-voucher-link,
+    #detail-sidebar .sb-sec-kicker,
+    #detail-sidebar .sb-faq-heading,
+    #detail-sidebar .sb-faq-icon,
+    #detail-sidebar .sb-pricing-note-col h5 {
+      color: var(--sb-accent) !important;
+    }
+    #detail-sidebar .sb-bar-fill,
+    #detail-sidebar .sb-step-bar-fill {
+      background: linear-gradient(90deg, var(--sb-accent-dark), var(--sb-accent)) !important;
+    }
+    #detail-sidebar .sb-step-num {
+      background: var(--sb-accent-dark) !important;
+      border-color: var(--sb-accent) !important;
+      color: #ffffff !important;
+    }
+    #detail-sidebar .sb-step-badge,
+    #detail-sidebar .sb-step-quote-tags span.accent,
+    #detail-sidebar .sb-axis-icon,
+    #detail-sidebar .sb-chapter-num,
+    #detail-sidebar .sb-usecase-badge,
+    #detail-sidebar .sb-plan-badge,
+    #detail-sidebar .sb-plan-off {
+      background: var(--sb-accent-soft) !important;
+      border-color: var(--sb-accent-border) !important;
+    }
+    #detail-sidebar .sb-step-quote-tags span.accent,
+    #detail-sidebar .sb-plan-badge {
+      color: var(--sb-accent) !important;
+    }
+    #detail-sidebar .sb-step-quote,
+    #detail-sidebar .sb-plan-card.is-best {
+      border-color: var(--sb-accent-border) !important;
+      background: linear-gradient(180deg, var(--sb-accent-soft) 0%, rgba(16, 18, 26, 0.72) 100%) !important;
+    }
+    #detail-sidebar .sb-plan-cta {
+      background: var(--sb-accent-dark) !important;
+      border-color: var(--sb-accent-border) !important;
+      color: #ffffff !important;
+    }
+    #detail-sidebar .sb-mbb-dot,
+    #detail-sidebar .sb-step-dots li::before {
+      background: var(--sb-accent) !important;
+    }
+    #detail-sidebar .sb-sec-card {
+      border-top-color: var(--sb-accent) !important;
+    }
+    #detail-sidebar .sb-why-card {
+      border-left-color: var(--sb-accent) !important;
+    }
+
     .sb-head {
       display: flex;
       align-items: flex-start;
@@ -2284,6 +2369,18 @@
         const data = useEn ? window.GREENLIGHT_EN_DETAILS[key] : DETAILS[key];
         if (!data) return;
         currentSidebarReq = { detailId: key, sourceSection };
+        const DETAIL_SIGNALS = {
+          why: 'red',
+          mbb: 'red',
+          '2': 'red',
+          '3': 'yellow',
+          axes: 'yellow',
+          '4': 'green',
+          usecases: 'green',
+          '5': 'green',
+          '6': 'yellow'
+        };
+        sidebar.setAttribute('data-signal', DETAIL_SIGNALS[key] || 'red');
         const align = sourceSection?.dataset.align || 'left';
         const sideClass = align === 'right' ? 'side-left' : 'side-right';
 
