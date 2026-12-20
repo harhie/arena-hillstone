@@ -1,6 +1,6 @@
-.launchbox-lockup{display:inline-flex;align-items:center;gap:9px;color:#fff;white-space:nowrap;font-weight:700;font-size:20px;letter-spacing:-.035em;line-height:1;text-decoration:none}
-.launchbox-lockup .w-green{font-weight:700;color:#fff}
-.launchbox-lockup .w-light{font-weight:400;color:#a1a1a6}
+.launchbox-lockup{display:inline-flex;align-items:center;gap:9px;color:#fff;white-space:nowrap;font-family:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.025em;line-height:1;text-decoration:none}
+.launchbox-lockup .w-green{font-family:inherit;font-weight:700;color:#fff}
+.launchbox-lockup .w-light{font-family:inherit;font-weight:400;color:#a1a1a6}
 .launchbox-lockup img{height:24px !important;width:42px !important;flex:none}
 .launchbox-lockup--footer{font-size:24px}
 .launchbox-lockup--footer img{height:28px !important;width:49px !important}
