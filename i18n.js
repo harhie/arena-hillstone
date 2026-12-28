@@ -80,81 +80,33 @@
       source: "Source: Hillstone Partners Track Record in Consulting, Evaluation & Education"
     },
     "3": {
-      kicker: "HOW IT WORKS",
-      title: "From Conversation to Strategy Report",
-      summary: "Complex business analysis is structured into 6 systematic steps. Verified facts and evidence gathered at each stage sharpen the accuracy of the next.",
-      steps: [
+      "kicker": "03 · HOW IT WORKS",
+      "title": "From an idea to measured results",
+      "summary": "One free snapshot per new account. You approve the full diagnosis and each reassessment separately.",
+      "steps": [
         {
-          num: "01",
-          badge: "Approx. 10 min",
-          title: "Tell us about your business",
-          desc: "Through 4 core questions, we capture the full picture of your business — what problem you solve, who your customers are, and the environment you operate in.",
-          chips: [
-            "Purpose & Problem",
-            "Core Product / Service",
-            "Target Customers",
-            "Market & Geography",
-            "Current Stage",
-            "Revenue Model",
-            "Resources & Constraints",
-            "Success Criteria & Risks"
-          ]
+          "num": "01",
+          "badge": "STEP 1 · Free · 0P",
+          "title": "See your market in about a minute",
+          "desc": "Answer four questions about your industry, location, customers and offer. In about 15 seconds, see reference prices, key risks and 2–3 competitors with sources where available."
         },
         {
-          num: "02",
-          badge: "Automated",
-          title: "Design a tailored analytical structure",
-          desc: "Based on your answers, GreenLight identifies your business type and critical issues to select the optimal analytical framework — adapting focus across market entry, new services, margin improvement, or regulated industries.",
-          dots: [
-            "Market, Customer & Competition",
-            "Revenue, Cost & Unit Economics",
-            "Regulation, Legal & Operational Control",
-            "Technology, Resources & Execution"
-          ]
+          "num": "02",
+          "badge": "STEP 2–3 · 20P",
+          "title": "Test your prices and costs",
+          "desc": "Only approval unlocks the diagnosis for 20P. AI Smart Pre-fill suggests values for 22 core questions. The number varies by industry and your answers."
         },
         {
-          num: "03",
-          badge: "Automated",
-          title: "Formulate testable core hypotheses",
-          desc: "We derive the key hypotheses that most impact business success. Each hypothesis explicitly defines <strong>\"what evidence would disprove this hypothesis\"</strong> to eliminate confirmation bias.",
-          quote: {
-            label: "Example Core Hypothesis",
-            text: "\"An information-only model without direct fund custody is better suited for initial launch.\"",
-            tags: [
-              { text: "Under Test", accent: false },
-              { text: "Falsification Criteria Included", accent: true }
-            ]
-          }
+          "num": "03",
+          "badge": "STEP 4 · 38–44 pages",
+          "title": "Choose your first field test",
+          "desc": "Download HTML or PDF for a four-color verdict, three scenarios, competitor complaints (VOC), an opening offer and responses to objections."
         },
         {
-          num: "04",
-          badge: "Automated",
-          title: "Research market, regulation & competitors",
-          desc: "GreenLight directly researches external data required to test each hypothesis — prioritizing <strong>authoritative sources</strong> such as statutes, regulatory filings, and official statistics, with citations and dates recorded.",
-          stepBars: [
-            { label: "Laws, Regulators & Gov. Data", rank: "Highest", pct: 100 },
-            { label: "Corporate Filings & Official Stats", rank: "High", pct: 85 },
-            { label: "Academic Papers & Trade Assoc.", rank: "Medium", pct: 70 },
-            { label: "Reputable Research & Press", rank: "Ref.", pct: 55 }
-          ]
-        },
-        {
-          num: "05",
-          badge: "Approx. 5–10 min",
-          title: "Confirm only what matters most",
-          desc: "Incorporating research findings, we ask follow-up questions strictly on unresolved key issues. Anything verifiable externally is researched for you — we only ask <strong>information only the founder knows</strong>, along with why it matters.",
-          checks: [
-            "Specific questions, one at a time",
-            "\"Unknown\" or \"No data\" options supported",
-            "Clear context on why each question is asked",
-            "Edit any previous answer at any time"
-          ]
-        },
-        {
-          num: "06",
-          badge: "Final Output",
-          title: "Your strategy consulting report is complete",
-          desc: "Once sufficient evidence is gathered, we verify report readiness and generate your final consulting report. Any remaining unverified items are transparently flagged so you know exactly what is confirmed fact versus assumption."
+          "num": "04",
+          "badge": "FOLLOW-UP · 5P",
+          "title": "Compare actual results to the plan",
+          "desc": "Submit measured outcomes to see if they warrant VERIFIED GREEN or which conditions still need work."
         }
       ]
     },
@@ -216,69 +168,93 @@
       ]
     },
     "4": {
-      kicker: "CONSULTING REPORT · 10 CHAPTERS",
-      title: "10-Chapter Executive Report Structure",
-      summary: "From the governing verdict to market, unit economics, risk validation, a 30·60·90-day roadmap, open gaps, and full citations — structured across 10 chapters.",
-      chapters: [
-        { num: "01", title: "Executive Verdict", desc: "The single most important decision to make right now" },
-        { num: "02", title: "SCQA Framing", desc: "Situation, Complication, Key Question, and Answer" },
-        { num: "03", title: "Core Recommendations", desc: "Concrete, actionable strategic prescriptions aligned with the verdict" },
-        { num: "04", title: "Market, Customer & Competition", desc: "Evidence-based analysis of market dynamics and positioning" },
-        { num: "05", title: "Unit Economics & Feasibility", desc: "Sustainability of the revenue model and cash-flow validation" },
-        { num: "06", title: "Risk Analysis", desc: "Legal, regulatory, operational, and technical risk factors" },
-        { num: "07", title: "Verified vs. Refuted Hypotheses", desc: "Which assumptions held up and which were disproven" },
-        { num: "08", title: "30·60·90-Day Action Plan", desc: "Phased execution roadmap with explicit stop/pivot criteria" },
-        { num: "09", title: "Unverified Items & Limitations", desc: "Transparent disclosure of remaining data gaps" },
-        { num: "10", title: "Sources & Evidence Appendix", desc: "Complete list of references and data citations used" }
+      "kicker": "05 · PYRAMID REPORT",
+      "title": "7 parts + appendix · 38–44 pages",
+      "summary": "Read the verdict and evidence first, then test the assumptions. Length and details vary by industry and available evidence.",
+      "chapters": [
+        {
+          "num": "01",
+          "title": "Executive verdict",
+          "desc": "Four colors and three paths to better results"
+        },
+        {
+          "num": "02",
+          "title": "Current position",
+          "desc": "Optimism warning and three stress scenarios"
+        },
+        {
+          "num": "03",
+          "title": "Strategy",
+          "desc": "Opening offer, objection scripts and sourced competitor complaints (VOC)"
+        },
+        {
+          "num": "04",
+          "title": "Action plan",
+          "desc": "A field test and metrics to measure"
+        },
+        {
+          "num": "05",
+          "title": "Closing assessment",
+          "desc": "Economics and feasibility"
+        },
+        {
+          "num": "06",
+          "title": "Required checks",
+          "desc": "Industry requirements and supporting evidence"
+        },
+        {
+          "num": "07",
+          "title": "Next steps",
+          "desc": "Actions and criteria for reassessment"
+        },
+        {
+          "num": "+",
+          "title": "Appendix",
+          "desc": "Citations and sources reviewed"
+        }
       ]
     },
     "usecases": {
-      kicker: "USE CASES · 6 SCENARIOS",
-      title: "Tailored Validation Scenarios by Stage",
-      summary: "Six representative business scenarios showing the primary issues and analytical lenses GreenLight prioritizes for each decision type.",
-      useCases: [
+      "kicker": "06 · USE CASES",
+      "title": "Three ways to assess viability",
+      "summary": "The numbers that matter depend on how you operate and what you aim to achieve.",
+      "useCases": [
         {
-          badge: "Market Entry",
-          title: "Expanding into a new country or market",
-          desc: "Systematically analyzes market structure, regulatory barriers, competition, and local customer demand before entry.",
-          chips: ["Market & Competition", "Licensing & Regs", "Localization"]
+          "badge": "01 · Physical stores",
+          "title": "Can you handle the rush?",
+          "desc": "Check hourly capacity, waste and fixed costs to see how many sales you need to break even.",
+          "chips": [
+            "Peak orders",
+            "Waste",
+            "Rent"
+          ]
         },
         {
-          badge: "New Venture",
-          title: "Preparing a new product or service launch",
-          desc: "Validates real customer pain, market sizing, differentiation against substitutes, and revenue sustainability from idea to launch.",
-          chips: ["Problem Validation", "Market Sizing", "Revenue Model"]
+          "badge": "02 · Web & SaaS",
+          "title": "Does growth improve your margin?",
+          "desc": "Compare churn and per-account API costs to see how quickly acquisition costs can be recovered.",
+          "chips": [
+            "Churn",
+            "API costs",
+            "Acquisition costs"
+          ]
         },
         {
-          badge: "Profitability",
-          title: "Generating revenue with weak margins",
-          desc: "Decomposes revenue and cost structure to pinpoint key levers — pricing, fixed/variable costs, and turnover.",
-          chips: ["Cost Structure", "Unit Economics", "Pricing Strategy"]
-        },
-        {
-          badge: "High-Regulation",
-          title: "Finance, digital assets, healthcare & regulated fields",
-          desc: "Prioritizes applicable statutes, regulator requirements, licensing paths, and prohibited practices to design a compliant operating model.",
-          chips: ["Regulatory Review", "Licensing", "Compliance Control"]
-        },
-        {
-          badge: "Investment & M&A",
-          title: "Preparing for fundraising or acquisitions",
-          desc: "Evaluates valuation risks, financial and non-financial diligence angles, growth drivers, and structural vulnerabilities.",
-          chips: ["Valuation Check", "Due Diligence", "M&A Synergy"]
-        },
-        {
-          badge: "Business Pivot",
-          title: "Restructuring or pivoting an existing model",
-          desc: "Identifies new growth engines from existing capabilities and designs a phased transition plan that minimizes execution risk.",
-          chips: ["Capability Shift", "New Growth Engine", "Risk Minimization"]
+          "badge": "03 · Nonprofits & public organizations",
+          "title": "Can the program continue?",
+          "desc": "Track four outcomes instead of revenue: signed partnerships, funding including grants, recurring donors and beneficiary participation or completion.",
+          "chips": [
+            "Partnerships",
+            "Grants & donors",
+            "Participation"
+          ]
         }
       ]
     },
     "5": {
       kicker: "TRANSPARENT PRICING",
-      title: "All Plans (1 Consulting = 20P)",
-      summary: "Pay only for what you need — no monthly subscriptions or auto-renewals.",
+      title: "Free snapshot · 20P diagnosis · 5P reassessment",
+      summary: "Your first market snapshot is free. There is no subscription or automatic renewal.",
       pricingPlans: [
         {
           badge: "1-Time Welcome",
@@ -311,7 +287,7 @@
           origPrice: "KRW 177,000",
           price: "KRW 89,000",
           off: "50% OFF",
-          meta: "Approx. KRW 29,660 / case · 90 days",
+          meta: "Approx. KRW 29,667 / case · 90 days",
           desc: "Recommended for comparing 3 candidate ideas or iterating on pricing and pivot scenarios.",
           ctaText: "Start with 3-Pack",
           best: true
@@ -335,60 +311,60 @@
           "16-industry tailored diagnostic interview & issue-tree design",
           "Real-time public market, competitor & regulatory research with citations",
           "Cash & operating break-even (BEP), peak capacity, and 12-month cash flow",
-          "Executive verdict (Go / Pivot / Hold) & full PDF strategy report"
+          "RED / ORANGE / AMBER / GREEN verdict, three turnaround options and an HTML/PDF report"
         ],
-        policyTitle: "Transparent Policy & Institutional Vouchers",
+        policyTitle: "Follow-up & point policy",
         policy: [
-          "No recurring subscriptions — charge points and use only when needed",
-          "100% automatic point refund if a system error prevents report generation",
-          "Custom bulk vouchers (50+ cases) available for universities, incubators & enterprises."
+          "Second assessment using measured results: 5P per reassessment of an existing report",
+          "Packages are valid for 90 or 180 days as displayed at purchase. Unused purchases are fully refundable. Recovery from system errors is free.",
+          "Once delivery starts or is complete, refunds may be restricted subject to notice, consent and applicable law. Statutory rights for undelivered or defective content remain."
         ],
-        voucherLabel: "Inquire about Institutional Vouchers →",
-        voucherHref: "contact.html"
+        voucherLabel: "Refund & point policy →",
+        voucherHref: "https://app.hillstone.cc/legal/refund"
       }
     },
     "6": {
-      kicker: "SECURITY & CONFIDENTIALITY",
-      title: "4 Security Principles Protecting Your Ideas",
-      summary: "From zero-training isolation to end-to-end encryption, strict access control, and permanent deletion, we safeguard your undisclosed business data.",
-      securityCards: [
+      "kicker": "SECURITY & CONFIDENTIALITY",
+      "title": "Four ways to protect your information",
+      "summary": "Manage what you enter, who sees your report, how you share it and when to request deletion.",
+      "securityCards": [
         {
-          kicker: "01 · ZERO TRAINING",
-          title: "Never Used for AI Model Training",
-          desc: "Your business ideas, cost structures, and strategic inputs are never used to train external public AI models — eliminating any risk of leaking your concept into another user's results."
+          "kicker": "01 · INPUT",
+          "title": "Enter only what is needed",
+          "desc": "Use customer groups, volumes and prices instead of personal details. AI analysis and market research use information about your business and your answers."
         },
         {
-          kicker: "02 · ENCRYPTION & ANONYMIZED SEARCH",
-          title: "Encrypted Transit & Anonymized Research",
-          desc: "All data is protected in transit (SSL/TLS) and at rest. When running live market and competitor research, queries strip out your brand name and sensitive figures, using only generic industry keywords."
+          "kicker": "02 · ACCOUNT",
+          "title": "Manage your account and files",
+          "desc": "Sign in to resume saved answers in ongoing sessions. Sign out and check for downloaded files before leaving a shared computer."
         },
         {
-          kicker: "03 · STRICT ISOLATION & IP RIGHTS",
-          title: "Strict Access Control & 100% IP Ownership",
-          desc: "Row-level security (RLS) blocks arbitrary access by other users or staff; support review occurs only upon your explicit request. 100% of intellectual property rights to your inputs and reports belong to you."
+          "kicker": "03 · CONTROL",
+          "title": "Read-only access",
+          "desc": "Send the PIN separately from the report link. Revoke the link once you finish sharing."
         },
         {
-          kicker: "04 · DATA SOVEREIGNTY & PURGE",
-          title: "On-Demand Permanent Deletion",
-          desc: "If you prefer not to keep records on our servers after downloading your PDF report, you may delete or request permanent erasure at any time — irreversibly removing your session and analysis data."
+          "kicker": "04 · DATA",
+          "title": "Deletion and retention",
+          "desc": "Removing a session from the list does not permanently erase server records immediately. Use Contact for deletion requests."
         }
       ],
-      securityFaqs: [
+      "securityFaqs": [
         {
-          q: "Q. My startup idea is confidential. Could my inputs train AI models and leak to others?",
-          a: "Never. GreenLight (operated by Hillstone Partners) exclusively uses enterprise Zero-Training APIs that never use customer inputs for model training, with strict tenant isolation so your ideas never surface in anyone else's outputs."
+          "q": "Q. What information is used for analysis?",
+          "a": "AI processes your business information, answers and public research. Avoid entering personal data or trade secrets. Check the privacy policy for details."
         },
         {
-          q: "Q. Can Hillstone staff or operators view my business plan without permission?",
-          a: "Row-level security (RLS) and least-privilege controls strictly prevent arbitrary viewing by other users or staff. Limited inspection occurs only when you explicitly request and consent to technical support."
+          "q": "Q. How can I leave feedback?",
+          "a": "Rate the report with stars and optional tags. You do not need to submit your business idea again."
         },
         {
-          q: "Q. Can I completely erase my business data from the servers after receiving my report?",
-          a: "Yes. After saving your final PDF report, you can delete your session or request permanent erasure to irreversibly remove your answers and analysis data without delay."
+          "q": "Q. What happens when I revoke a link?",
+          "a": "The report can no longer be opened with that link. Revocation does not remove copies that recipients have already saved separately."
         },
         {
-          q: "Q. Who owns the intellectual property of my inputs and the generated strategy report?",
-          a: "100% belongs to you. Hillstone claims zero ownership over your business inputs or final reports, and never sells or shares your data with third parties."
+          "q": "Q. Who owns my inputs and how may I use the output?",
+          "a": "You retain rights to your input. See the terms for permitted uses in providing the service and restrictions such as resale of reports."
         }
       ]
     }
@@ -398,28 +374,52 @@
 
   // 셀렉터별 영문 텍스트 매핑
   const EN_UI = [
+    { sel: '#mobileDrawer a[href="#report-pyramid"]', text: 'Preview a sample report' },
+    { sel: '#mobileDrawer a[href="#use-cases"]', text: 'Industry examples' },
+    { sel: '#hero .trial-hint', text: 'First snapshot free · 0P · 4 questions · 15-second scan' },
+    { sel: '#hero .cover-meta span:first-child', text: '38–44 page strategy report' },
+    { sel: '#process li:nth-child(1) strong', text: 'STEP 1 · 0P' },
+    { sel: '#process li:nth-child(1) span', text: 'Answer four questions in about a minute. Review prices and 2–3 competitors in about 15 seconds where available.' },
+    { sel: '#process li:nth-child(2) span', text: 'Review 22 core questions with AI suggestions. The number varies by industry and your answers.' },
+    { sel: '#process li:nth-child(3) span', text: 'Get a four-color verdict, three scenarios, VOC and a playbook in 38–44 pages of HTML and PDF.' },
+    { sel: '#process li:nth-child(4) span', text: 'Enter field results to see whether your business qualifies for VERIFIED GREEN.' },
+    { sel: '#tab-02 span', text: 'Verdict' },
+    { sel: '#panel-02 span:first-of-type', text: 'Business verdict and three paths to improve earnings' },
+    { sel: '#panel-02 .sample-open', text: 'Enlarge ↗' },
+    { sel: '#tab-04 span', text: 'Stress test' },
+    { sel: '#panel-04 span:first-of-type', text: 'Optimism check under three scenarios' },
+    { sel: '#panel-04 .sample-open', text: 'Enlarge ↗' },
+    { sel: '#tab-12 span', text: 'Playbook' },
+    { sel: '#panel-12 span:first-of-type', text: 'First offer and responses to objections' },
+    { sel: '#panel-12 .sample-open', text: 'Enlarge ↗' },
+    { sel: '#tab-17 span', text: 'Competitor VOC' },
+    { sel: '#panel-17 span:first-of-type', text: 'Customer complaints and competitive openings' },
+    { sel: '#panel-17 .sample-open', text: 'Enlarge ↗' },
+    { sel: '.sample-note', text: 'Actual report output using fictional business and review data. Sample pages are in Korean.' },
+    { sel: '#pricing .trial-badge', text: 'Step 0: One free market snapshot per new account (₩0)' },
+    { sel: '.site-footer a[href="https://app.hillstone.cc/legal/refund"]', text: 'Refund & point policy' },
     { sel: '.nav-links a[href="#method"]', text: 'Methodology' },
     { sel: '.nav-links a[href="#process"]', text: 'How It Works' },
     { sel: '.nav-links a[href="#report"]', text: 'Analysis & Report' },
     { sel: '.nav-links a[href="#pricing"]', text: 'Pricing' },
     { sel: '.nav-links a[href="#security"]', text: 'Security' },
-    { sel: '.nav-cta', text: 'Start Consulting' },
+    { sel: '.nav-cta', text: 'Free trial' },
 
     { sel: '#mobileDrawer a[href="#method"]', text: 'Methodology (12 Frameworks · 1,000+ Data)' },
-    { sel: '#mobileDrawer a[href="#process"]', text: 'How It Works (6-Step Process)' },
-    { sel: '#mobileDrawer a[href="#report"]', text: 'Analysis & Report (10 Axes · 10 Chapters)' },
-    { sel: '#mobileDrawer a[href="#pricing"]', text: 'Pricing (From KRW 19,900 · 20P)' },
+    { sel: '#mobileDrawer a[href="#process"]', text: 'How it works (4 steps · free first snapshot)' },
+    { sel: '#mobileDrawer a[href="#report"]', text: 'Analysis & report (38–44 pages)' },
+    { sel: '#mobileDrawer a[href="#pricing"]', text: 'Pricing (0P · 20P · 5P)' },
     { sel: '#mobileDrawer a[href="#security"]', text: 'Security & Confidentiality' },
     { sel: '#mobileDrawer a[href="faq.html"]', text: 'FAQ' },
     { sel: '#mobileDrawer a[href="contact.html"]', text: 'Contact Us' },
 
     // Hero
     { sel: '#hero .cover-subtitle', text: 'AI Strategy Consulting for Business Validation' },
-    { sel: '#hero .cover-desc', text: 'Combining core frameworks from the global Top 3 consulting firms (McKinsey · BCG · Bain) with 1,000+ verified enterprise cases to deliver objective diagnostics and an actionable roadmap.' },
-    { sel: '#hero .btn-pill-primary', text: 'Start Consulting →' },
+    { sel: '#hero .cover-desc', text: 'Explore prices and competitors for free. A full diagnosis stress-tests optimistic assumptions and turns real competitor complaints (VOC) into a ready-to-use playbook.' },
+    { sel: '#hero .btn-pill-primary', text: 'Get your first market snapshot free →' },
     { sel: '#hero .detail-trigger', text: 'Why GreenLight? +' },
     { sel: '#hero .cover-meta span:nth-child(2)', text: '16-Industry Tailored Validation' },
-    { sel: '#hero .cover-meta span:nth-child(3)', text: 'Zero-Training · End-to-End Encryption' },
+    { sel: '#hero .cover-meta span:nth-child(3)', text: 'Read-only sharing with PIN' },
     { sel: '#hero .scroll-cue', text: 'Scroll down to explore ↓' },
 
     // 01 Method
@@ -435,10 +435,9 @@
     { sel: '#method-data .detail-trigger', text: 'View Track Record +' },
 
     // 03 How It Works
-    { sel: '#process .hero-metric', text: '6 Steps' },
-    { sel: '#process .slide-h2', text: 'From Conversation to Strategy Report' },
-    { sel: '#process .slide-sub', text: 'Start with 4 core questions (approx. 10 min), followed by tailored framework design, falsifiable hypotheses, live source research, targeted follow-ups, and your final report.' },
-    { sel: '#process .detail-trigger', text: 'View 6-Step Process +' },
+    { sel: '#process .hero-metric', text: '4 steps' },
+    { sel: '#process .slide-h2', text: 'From first question to reassessment' },
+    { sel: '#process .detail-trigger', text: 'See all 4 steps +' },
 
     // 04 10 Core Axes
     { sel: '#report .hero-metric', text: '10 Axes' },
@@ -447,29 +446,29 @@
     { sel: '#report .detail-trigger', text: 'View All 10 Axes +' },
 
     // 05 Pyramid Report
-    { sel: '#report-pyramid .hero-metric', text: '10 Chapters' },
-    { sel: '#report-pyramid .slide-h2', text: 'Conclusion-First Pyramid Report' },
-    { sel: '#report-pyramid .slide-sub', text: 'Structured with the McKinsey Pyramid Principle: leading with the core verdict while clearly separating cited facts from strategic inference.' },
-    { sel: '#report-pyramid .detail-trigger', text: 'View 10 Chapters +' },
+    { sel: '#report-pyramid .hero-metric', text: '38–44 pages' },
+    { sel: '#report-pyramid .slide-h2', text: 'See what you get' },
+    { sel: '#report-pyramid .slide-sub', text: 'Explore seven parts and an appendix. Start with the verdict (RED / ORANGE / AMBER / GREEN) and take a look at your first outreach message.' },
+    { sel: '#report-pyramid .detail-trigger', text: 'View the contents +' },
 
     // 06 Use Cases
-    { sel: '#use-cases .hero-metric', text: '6 Scenarios' },
-    { sel: '#use-cases .slide-h2', text: 'Tailored Analysis for Diverse Ventures' },
-    { sel: '#use-cases .slide-sub', text: 'Adapts analytical depth and focus across market entry, new launches, margin improvement, regulated sectors, investment/M&A, and business pivots.' },
-    { sel: '#use-cases .detail-trigger', text: 'Explore 6 Use Cases +' },
+    { sel: '#use-cases .hero-metric', text: '3 tracks' },
+    { sel: '#use-cases .slide-h2', text: 'Questions tailored to your industry' },
+    { sel: '#use-cases .slide-sub', text: 'Check peak demand and waste for physical stores, churn and API costs for SaaS, or four indicators covering grants, donors and program delivery for nonprofits and public organizations.' },
+    { sel: '#use-cases .detail-trigger', text: 'Compare all 3 tracks +' },
 
     // 07 Welcome Offer
     { sel: '#pricing .hero-metric', text: '₩19,900' },
-    { sel: '#pricing .slide-h2', text: 'No Subscription · 66% Off First Diagnosis' },
-    { sel: '#pricing .slide-sub', text: 'Transparent point-based pricing (20P per consulting). Start your first executive strategy validation at KRW 19,900 (regularly KRW 59,000).' },
-    { sel: '#pricing .btn-pill-primary', text: 'Start with Welcome Offer →' },
+    { sel: '#pricing .slide-h2', text: '20P for a full diagnosis · No subscription' },
+    { sel: '#pricing .slide-sub', text: 'Get a four-color verdict and three turnaround options for 20P. Compare your field results with the original report for 5P per reassessment.' },
+    { sel: '#pricing .btn-pill-primary', text: 'Start for free →' },
     { sel: '#pricing .detail-trigger', text: 'View Full Pricing +' },
 
     // 08 Security
     { sel: '#security .hero-metric', text: '100%' },
-    { sel: '#security .slide-h2', html: 'Your Undisclosed Business Idea,<br />Strictly Confidential to You' },
-    { sel: '#security .slide-sub', text: 'Cautious about sharing your startup concept and unit economics? GreenLight protects your confidentiality and exclusive IP rights through zero-training isolation and end-to-end encryption.' },
-    { sel: '#security .btn-pill-primary', text: 'Start Consulting →' },
+    { sel: '#security .slide-h2', html: 'Report sharing is<br />your decision' },
+    { sel: '#security .slide-sub', text: 'Create a read-only link when you want another opinion. Require a PIN and revoke access when the review is over.' },
+    { sel: '#security .btn-pill-primary', text: 'Try it free →' },
     { sel: '#security .detail-trigger', text: '4 Security Principles & FAQ +' },
 
     // Footer
@@ -491,7 +490,7 @@
     'hero': 'Home',
     'method': 'MBB Frameworks',
     'method-data': 'Verified Data',
-    'process': '6-Step Process',
+    'process': '4-Step Process',
     'report': '10 Core Axes',
     'report-pyramid': 'Pyramid Report',
     'use-cases': 'Use Cases',
@@ -505,7 +504,7 @@
   };
   const EN_META = {
     title: 'GreenLight — AI Business Validation & Strategy Consulting',
-    desc: 'Combining McKinsey, BCG, and Bain strategic frameworks with 1,000+ verified enterprise cases for rigorous AI business validation.'
+    desc: 'Start with one free market snapshot. Get three stress scenarios, competitor complaints, a playbook and reassessment using measured results.'
   };
 
   // 한국어 원본 스냅샷 저장
@@ -543,9 +542,20 @@
       }
     });
 
+    document.querySelectorAll('.sample-panel img').forEach(img => {
+      img.alt = img.nextElementSibling.textContent;
+    });
+    document.querySelector('.report-samples [role="tablist"]').ariaLabel = isEn ? 'Sample pages' : '보고서 미리보기';
+    const menu = document.querySelector('#mobileMenuBtn');
+    const open = menu.getAttribute('aria-expanded') === 'true';
+    menu.setAttribute('aria-label', isEn ? (open ? 'Close menu' : 'Open menu') : (open ? '메뉴 닫기' : '메뉴 열기'));
+    document.querySelector('.site-nav').setAttribute('aria-label', isEn ? 'Main menu' : '메인 메뉴');
+    document.querySelector('#mobileDrawer').setAttribute('aria-label', isEn ? 'Mobile menu' : '모바일 메뉴');
+    document.querySelectorAll('a[href^="faq.html"]').forEach(link => link.href = isEn ? 'faq.html?lang=en' : 'faq.html');
+
     // 우측 도트 라벨 동기화
     const sections = Array.from(document.querySelectorAll('.story-section'));
-    const dots = Array.from(document.querySelectorAll('#section-dots .dot-btn'));
+    const dots = Array.from(document.querySelectorAll('#section-dots .s-dot'));
     sections.forEach((sec, idx) => {
       const label = isEn ? (EN_SECTION_NAMES[sec.id] || koSectionNames[sec.id]) : koSectionNames[sec.id];
       sec.dataset.sectionName = label;

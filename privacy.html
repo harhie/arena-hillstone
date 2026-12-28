@@ -109,6 +109,8 @@
     footer a:hover { color: var(--text-sub); }
     .footer-links { display: flex; gap: 24px; }
   </style>
+  <link rel="stylesheet" href="/launch-readiness.css" />
+  <script defer src="/funnel.js"></script>
 </head>
 <body>
   <nav>
@@ -124,7 +126,7 @@
   <div class="doc-wrap">
     <div class="doc-badge">개인정보 처리방침</div>
     <h1 class="doc-title">개인정보 처리방침</h1>
-    <p class="doc-date">시행일: 2026년 1월 1일 &nbsp;|&nbsp; 최종 수정: 2026년 8월 1일</p>
+    <p class="doc-date">시행일: 2026년 1월 1일 &nbsp;|&nbsp; 개정안 작성: 2026년 12월 28일</p>
 
     <div class="doc-intro">
       힐스톤(이하 "회사")은 정보주체의 개인정보를 중요시하며, 「개인정보 보호법」, 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」 등 관련 법령을 준수합니다. 이 방침은 회사가 제공하는 GreenLight 서비스 이용과 관련하여 수집·이용·보관·파기하는 개인정보에 대한 처리 현황을 안내합니다.
@@ -142,6 +144,8 @@
           <tr><td>서비스 이용</td><td>입력 질문·데이터, 보고서 내용, 이용 이력</td><td>AI 컨설팅 서비스 제공</td></tr>
           <tr><td>결제</td><td>결제수단 정보(PG사 보관), 거래 내역</td><td>요금 결제 및 환불 처리</td></tr>
           <tr><td>자동 수집</td><td>IP 주소, 쿠키, 접속 로그, 기기 정보</td><td>서비스 보안 및 품질 개선</td></tr>
+          <tr><td>이용 흐름·만족도</td><td>화면·동작 코드, 가명 회의 식별값, 업종·단계·질문 번호·판정 코드, 선택한 별점·태그</td><td>이용 단계별 이탈과 만족도 분석(사업 아이디어·답변 원문 제외)</td></tr>
+          <tr><td>재판정 알림(선택 동의)</td><td>이메일, 보고서 정보, 수신 동의 및 해지 이력</td><td>실측 재판정 안내 메일 발송 및 수신 해지 처리</td></tr>
           <tr><td>문의</td><td>이름, 이메일, 문의 내용</td><td>고객 지원 및 민원 처리</td></tr>
         </tbody>
       </table>
@@ -189,7 +193,7 @@
         <li>법령의 규정에 의거하거나, 수사 목적으로 법령에 정해진 절차와 방법에 따라 수사기관의 요구가 있는 경우</li>
       </ul>
       <div class="highlight-box">
-        <strong>📌 중요:</strong> 이용자가 서비스에 입력한 사업 정보 및 데이터는 AI 학습에 활용되지 않으며, 제3자에게 제공되지 않습니다.
+        <strong>안내:</strong> 사업 정보 및 답변은 AI 분석과 보고서 생성을 위해 처리됩니다. 불필요한 개인정보와 영업비밀은 입력하지 마세요.
       </div>
     </div>
 
@@ -200,6 +204,7 @@
           <tr><th>수탁 업체</th><th>위탁 업무</th></tr>
         </thead>
         <tbody>
+          <tr><td>OpenAI</td><td>AI 분석 및 보고서 생성</td></tr>
           <tr><td>결제 대행사(PG사)</td><td>결제 처리 및 환불</td></tr>
           <tr><td>클라우드 서비스 제공자</td><td>서버 운영 및 데이터 보관</td></tr>
           <tr><td>이메일 발송 서비스</td><td>서비스 알림 및 공지 발송</td></tr>
@@ -272,10 +277,13 @@
   <footer>
     <span>© 2026 Hillstone Partners. All rights reserved.</span>
     <div class="footer-links">
+      <a href="https://app.hillstone.cc/legal/refund">환불·포인트 정책</a>
       <a href="faq.html">자주 묻는 질문</a>
       <a href="terms.html">이용 약관</a>
       <a href="contact.html">문의하기</a>
     </div>
+    <div data-business-info></div>
+    <script defer src="/business-info.js"></script>
   </footer>
 </body>
 </html>

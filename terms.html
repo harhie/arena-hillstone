@@ -89,6 +89,8 @@
     footer a:hover { color: var(--text-sub); }
     .footer-links { display: flex; gap: 24px; }
   </style>
+  <link rel="stylesheet" href="/launch-readiness.css" />
+  <script defer src="/funnel.js"></script>
 </head>
 <body>
   <nav>
@@ -104,7 +106,7 @@
   <div class="doc-wrap">
     <div class="doc-badge">이용 약관</div>
     <h1 class="doc-title">서비스 이용 약관</h1>
-    <p class="doc-date">시행일: 2026년 1월 1일 &nbsp;|&nbsp; 최종 수정: 2026년 8월 1일</p>
+    <p class="doc-date">시행일: 2026년 1월 1일 &nbsp;|&nbsp; 개정안 작성: 2026년 12월 28일</p>
 
     <div class="doc-section">
       <h2>제1조 (목적)</h2>
@@ -169,13 +171,13 @@
     </div>
 
     <div class="doc-section">
-      <h2>제7조 (결제 및 환불)</h2>
+      <h2 id="refund">제7조 (결제·포인트 및 환불)</h2>
       <ol>
-        <li>서비스 이용 요금은 서비스 내 안내 페이지에서 확인할 수 있습니다.</li>
-        <li>이용자는 회사가 정한 결제 방식으로 서비스 이용 요금을 납부해야 합니다.</li>
-        <li>결제 완료 후 서비스를 이용하지 않은 경우, 결제일로부터 7일 이내에 환불을 요청할 수 있습니다.</li>
-        <li>컨설팅 보고서가 생성된 이후에는 서비스 특성상 환불이 제한될 수 있습니다.</li>
-        <li>자세한 환불 정책은 별도의 환불 규정을 따릅니다.</li>
+        <li>신규 가입 계정의 첫 STEP 1 시장 스냅샷은 1회 무료(0P)입니다. 이용자가 포인트 사용을 승인하면 1차 정밀 진단은 건당 20P, 기존 보고서에 실측 결과를 반영한 2차 이후 재판정은 회당 5P가 차감됩니다.</li>
+        <li>결제 금액과 수단, 패키지별 포인트 유효기간(90일 또는 180일)은 구매 시 표시합니다.</li>
+        <li>미사용 유료 포인트는 전액 환불합니다. 정밀 진단과 실측 재판정 모두 디지털 콘텐츠 공급이 시작되거나 보고서 생성·제공이 완료된 경우, 사전 고지와 동의, 체험 제공 등 법정 요건을 갖춘 범위에서 환불이 제한될 수 있습니다.</li>
+        <li>미제공 부분, 하자 또는 표시·광고 및 계약 내용과 다른 서비스 등에 관한 이용자의 법령상 청약철회·환불 권리는 제한하지 않습니다. 동일 건의 시스템 오류 복구 시 추가 포인트가 차감되지 않습니다.</li>
+        <li>환불 절차는 <a href="https://app.hillstone.cc/legal/refund">환불·포인트 정책</a>에서 확인하고 <a href="mailto:contact@hillstone.cc">contact@hillstone.cc</a>로 요청할 수 있습니다.</li>
       </ol>
     </div>
 
@@ -219,10 +221,13 @@
   <footer>
     <span>© 2026 Hillstone Partners. All rights reserved.</span>
     <div class="footer-links">
+      <a href="https://app.hillstone.cc/legal/refund">환불·포인트 정책</a>
       <a href="faq.html">자주 묻는 질문</a>
       <a href="privacy.html">개인정보 처리방침</a>
       <a href="contact.html">문의하기</a>
     </div>
+    <div data-business-info></div>
+    <script defer src="/business-info.js"></script>
   </footer>
 </body>
 </html>

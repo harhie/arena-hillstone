@@ -1,0 +1,65 @@
+/* GreenLight · launch layout */
+:root { --header-height: 58px; }
+.site-nav { height: var(--header-height); }
+.mobile-drawer { top: var(--header-height); max-height: calc(100dvh - var(--header-height)); overflow-y: auto; }
+.mobile-drawer .lang-toggle { align-self: flex-start; }
+.mobile-drawer .lang-btn { padding: 11px 14px; }
+.nav-hamburger { flex-shrink: 0; }
+#security { padding-top: calc(var(--header-height, 58px) + 40px); scroll-margin-top: 64px; }
+#security .copy-wrap { padding-top: 0; }
+.trial-hint { margin-top: 14px; font-size: 14px; color: #fff; font-weight: 600; }
+.trial-badge { color: #9ff3cf; margin-bottom: 16px; font-weight: 700; font-size: 15px; }
+#pricing .hero-metric, #report-pyramid .hero-metric, #use-cases .hero-metric { font-size: clamp(42px,6.7vw,108px); }
+.launch-steps { list-style: none; margin: 12px 0 25px; }
+.launch-steps li { display: grid; grid-template-columns: 140px 1fr; gap: 13px; padding: 12px 0; border-top: 1px solid #ffffff30; line-height: 1.55; font-size: clamp(14px,1.1vw,17px); }
+.launch-steps strong { color: #ffe1a0; font-size: 13px; padding-top: 2px; }
+#report-pyramid .copy-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(20px,4vw,56px); }
+#report-pyramid .copy-block { max-width: none; }
+.report-samples { min-width: 0; border-radius: 20px; padding: 12px; background: #090f1bf2; border: 1px solid #ffffff40; box-shadow: 0 18px 56px #0004; }
+.report-samples [role="tablist"] { display: grid; grid-template-columns: repeat(4,1fr); gap: 5px; margin-bottom: 12px; }
+.report-samples [role="tab"] { font: 600 12px var(--font-num); letter-spacing: .02em; padding: 9px 3px; background: none; color: #b5bfcd; border: 1px solid transparent; border-radius: 9px; cursor: pointer; }
+.report-samples [role="tab"] span { display: block; margin-top: 3px; font: 700 13px var(--font-ko); letter-spacing: 0; }
+.report-samples [role="tab"][aria-selected=true] { border-color: #74eacb80; background: #144135; color: #aeffe1; }
+.report-samples [role="tab"]:hover { border-color: #fff6; }
+.sample-panel a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; font-size: 14px; line-height: 1.45; font-weight: 600; }
+.sample-panel img { grid-column: 1 / -1; width: 100%; height: auto; display: block; border-radius: 9px; }
+.sample-open { color: #9ff3cf; font-size: 13px; }
+.sample-note { margin-top: 6px; font-size: 12px; color: #c1c7cf; }
+footer [data-business-info] { width: 100%; line-height: 1.8; font-size: 13px; overflow-wrap: anywhere; color: #b4b7bf; }
+.site-footer [data-business-info]:not(:empty) { margin-top: 20px; }
+footer .footer-links { gap: 10px 18px; flex-wrap: wrap; }
+footer .footer-links a { color: #b4b7bf; }
+.vip-page .vip-ambient-glow { width: min(800px, 100%); }
+.vip-footer .footer-links { display: flex; justify-content: center; margin-bottom: 16px; }
+html:lang(en) #report-pyramid .hero-metric { font-size: clamp(34px, 5.3vw, 71px); }
+@media (min-width: 861px) and (max-width: 1024px) {
+  .nav-inner { gap: 10px; }
+  .nav-links { gap: 13px; }
+  .nav-links a { font-size: 12px; }
+}
+@media (min-width: 768px) { .mobile-drawer .lang-toggle { display: none; } }
+@media (max-width: 960px) {
+  #report-pyramid .copy-wrap { grid-template-columns: minmax(0,1fr); max-width: 690px; }
+  #report-pyramid .slide-sub { margin-bottom: 15px; }
+  .launch-steps li { grid-template-columns: 1fr; gap: 5px; }
+}
+@media (max-width: 767px) {
+  .nav-inner { justify-content: space-between; gap: 8px; overflow: hidden; }
+  .nav-right { gap: 8px; flex: none; }
+  .nav-right .lang-toggle { display: none; }
+  .nav-cta { padding: 9px 13px; font-size: 13px; }
+  .site-nav .nav-brand { font-size: clamp(15px,4.5vw,18px); gap: 6px; }
+  .site-nav .nav-brand img { width: 33px; height: auto; }
+  .cover-wordmark { font-size: clamp(40px,14vw,74px); }
+  .report-samples [role="tablist"] { grid-template-columns: repeat(2,1fr); }
+  .report-samples [role="tab"] { padding: 10px 2px; font-size: 11px; }
+  .report-samples [role="tab"] span { display: inline; font-size: 12px; }
+  .hero-cta-row .btn-pill-primary { padding-inline: 18px; font-size: 15px; }
+  .site-footer .footer-cols { gap: 22px; }
+  .doc-wrap table { display: block; overflow-x: auto; }
+  .doc-wrap td, .doc-wrap th { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .story-section .plane, .story-section .copy-block { transform: none !important; }
+}
