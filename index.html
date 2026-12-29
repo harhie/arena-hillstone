@@ -1841,8 +1841,8 @@
             </a>
           </div>
           <div class="sample-panel" role="tabpanel" aria-labelledby="tab-17" id="panel-17" hidden>
-            <a href="/assets/report-p17.png" target="_blank" rel="noopener">
-              <img src="/assets/report-p17.png" alt="경쟁사 고객 불만과 공략 포인트" loading="lazy" width="1600" height="900" />
+            <a href="/assets/report-p17.png?v=35" target="_blank" rel="noopener">
+              <img src="/assets/report-p17.png?v=35" alt="경쟁사 고객 불만과 공략 포인트" loading="lazy" width="1600" height="900" />
               <span>경쟁사 고객 불만과 공략 포인트</span><span class="sample-open">확대 ↗</span>
             </a>
           </div>
@@ -1956,6 +1956,12 @@
       </div>
       <div data-business-info></div>
       <script defer src="/business-info.js"></script>
+      <script>
+        for (const page of ['02','04','12','17']) {
+          const image = new Image();
+          image.src = '/assets/report-p'+page+'.png'+(page==='17'?'?v=35':'');
+        }
+      </script>
       <div class="footer-bottom">
         <span>© 2026 Hillstone Partners. All rights reserved.</span>
         <span>greenlight.hillstone.cc</span>
@@ -2284,6 +2290,8 @@
             ],
             policyTitle: "실측 재판정 및 포인트 정책",
             policy: [
+              "PSST 사업계획서 / 비영리 공모서 초안 변환 (.docx · .pdf): +15P · 같은 버전·양식 재다운로드 무료",
+              "기관·대학 40P 풀패키지 단체 바우처 · 전용 진행 현황 포털 제공",
               "실측 결과 2차 재판정: 5P (기존 보고서 기반, 재판정 1회당)",
               "패키지 유효기간은 구매 시 표시된 90일 또는 180일입니다. 미사용 시 전액 환불하며 시스템 오류 복구는 무료입니다.",
               "사전 고지·동의 등 법정 요건을 갖추고 공급을 시작하거나 완료한 보고서는 환불이 제한될 수 있습니다. 미제공 부분과 하자에 대한 법령상 권리는 보장됩니다."
