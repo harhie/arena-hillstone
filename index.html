@@ -29,23 +29,18 @@
       --font-ko: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       --font-brand: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
       --font-num: 'Space Grotesk', 'Noto Sans KR', sans-serif;
-      --brand-red: #8e1828;
-      --brand-red-hover: #a81d31;
-      --brand-rose: #ff7a8a;
-      --accent-day: #fbbf24;
-      --accent-night: #ff7a8a;
-      --accent-final: #fde047;
-      --signal-red: #ff5a6e;
-      --signal-yellow: #fbbf24;
-      --signal-green: #34d399;
-      --ui-bg: rgba(14, 9, 13, 0.74);
+      --brand-rose: var(--text-primary);
+      --accent-day: var(--signal-yellow);
+      --accent-night: var(--text-primary);
+      --accent-final: var(--text-primary);
+      --ui-bg: var(--bg-elevated);
       --ui-border: rgba(255, 255, 255, 0.16);
     }
 
     html {
       scroll-behavior: smooth;
-      background: #05070d;
-      color: #ffffff;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
       font-family: var(--font-ko);
       word-break: keep-all;
       overflow-wrap: break-word;
@@ -53,8 +48,8 @@
     }
 
     body {
-      background: #05070d;
-      color: #ffffff;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
       overflow-x: hidden;
       line-height: 1.5;
     }
@@ -92,12 +87,12 @@
       font-size: 18px;
       font-weight: 700;
       letter-spacing: -0.025em;
-      color: #ffffff;
+      color: var(--text-primary);
       white-space: nowrap;
     }
     .nav-brand img { width: 38px; height: 22px; display: block; }
-    .w-green { font-family: inherit; font-weight: 700; color: #ffffff; }
-    .w-light { font-family: inherit; font-weight: 400; color: #a1a1a6; }
+    .w-green { font-family: inherit; font-weight: 700; color: var(--text-primary); }
+    .w-light { font-family: inherit; font-weight: 400; color: var(--text-secondary); }
 
     .nav-links {
       display: flex;
@@ -112,7 +107,7 @@
       white-space: nowrap;
     }
     .nav-links a:hover,
-    .nav-links a.active { color: #ffffff; }
+    .nav-links a.active { color: var(--text-primary); }
 
     .nav-right {
       display: flex;
@@ -125,14 +120,14 @@
       justify-content: center;
       padding: 8px 18px;
       border-radius: 9999px;
-      background: var(--brand-red);
-      color: #ffffff;
+      background: var(--btn-primary-bg);
+      color: var(--text-primary);
       font-size: 13.5px;
       font-weight: 700;
       white-space: nowrap;
       transition: background-color 0.2s ease, transform 0.15s ease;
     }
-    .nav-cta:hover { background: var(--brand-red-hover); }
+    .nav-cta:hover { background: var(--btn-primary-hover); }
     .nav-cta:active { transform: scale(0.95); }
 
     /* 언어 전환 토글 (KO / EN) */
@@ -160,10 +155,10 @@
       cursor: pointer;
       transition: background 0.18s ease, color 0.18s ease;
     }
-    .lang-btn:hover { color: #ffffff; }
+    .lang-btn:hover { color: var(--text-primary); }
     .lang-btn.active {
       background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
+      color: var(--text-primary);
     }
 
     .nav-hamburger {
@@ -173,7 +168,7 @@
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(255, 255, 255, 0.06);
-      color: #ffffff;
+      color: var(--text-primary);
       align-items: center;
       justify-content: center;
       flex-direction: column;
@@ -184,7 +179,7 @@
       display: block;
       width: 18px;
       height: 2px;
-      background: #ffffff;
+      background: var(--text-primary);
       border-radius: 2px;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
@@ -239,7 +234,7 @@
     }
     .s-dot.active {
       height: 24px;
-      background: #ffffff;
+      background: var(--text-primary);
     }
 
     /* ─── 풀스크린 2.5D 시네마틱 섹션 (클릭 전환 없음, 모든 장 독립 노출) ─── */
@@ -250,7 +245,7 @@
       overflow: hidden;
       display: flex;
       align-items: center;
-      background: #080c16;
+      background: var(--bg-canvas);
       --px: 0;
       --py: 0;
     }
@@ -384,7 +379,7 @@
       font-weight: 700;
       line-height: 0.96;
       letter-spacing: -0.03em;
-      color: #ffffff;
+      color: var(--text-primary);
       text-shadow: 0 10px 36px rgba(5, 10, 22, 0.45);
       white-space: nowrap;
     }
@@ -419,15 +414,15 @@
       gap: 8px;
       padding: 14px 28px;
       border-radius: 9999px;
-      background: var(--brand-red);
-      color: #ffffff;
+      background: var(--btn-primary-bg);
+      color: var(--text-primary);
       font-size: 16px;
       font-weight: 700;
-      border: 1px solid rgba(255, 190, 200, 0.22);
+      border: 1px solid var(--bg-elevated);
       cursor: pointer;
       transition: background-color 0.2s ease, transform 0.15s ease;
     }
-    .btn-pill-primary:hover { background: var(--brand-red-hover); }
+    .btn-pill-primary:hover { background: var(--btn-primary-hover); }
     .btn-pill-primary:active { transform: scale(0.95); }
 
     .btn-pill-ghost {
@@ -439,7 +434,7 @@
       border-radius: 9999px;
       background: rgba(8, 12, 22, 0.52);
       border: 1px solid rgba(255, 255, 255, 0.36);
-      color: #ffffff;
+      color: var(--text-primary);
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
@@ -540,7 +535,7 @@
       font-weight: 900;
       line-height: 1.2;
       letter-spacing: -0.03em;
-      color: #ffffff;
+      color: var(--text-primary);
       text-wrap: balance;
       margin-bottom: 16px;
     }
@@ -569,7 +564,7 @@
       border-radius: 9999px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.34);
-      color: #ffffff;
+      color: var(--text-primary);
       font-family: var(--font-ko);
       font-size: 15px;
       font-weight: 700;
@@ -603,7 +598,7 @@
       background: rgba(11, 15, 26, 0.97);
       border-left: 1px solid rgba(255, 255, 255, 0.14);
       border-right: 1px solid rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      color: var(--text-primary);
       overflow-y: auto;
       padding: 32px clamp(20px, 4vw, 34px) 44px;
       transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
@@ -622,25 +617,25 @@
 
     /* 사이드바 섹션별 신호등 컬러 동기화 (Red / Yellow / Green) */
     #detail-sidebar {
-      --sb-accent: #ff5a6e;
-      --sb-accent-dark: #9e1b32;
-      --sb-accent-soft: rgba(255, 90, 110, 0.14);
-      --sb-accent-border: rgba(255, 90, 110, 0.36);
-      --sb-btn-text: #ffffff;
+      --sb-accent: var(--signal-red);
+      --sb-accent-dark: var(--signal-red-hover);
+      --sb-accent-soft: rgb(var(--red-tint) / 0.14);
+      --sb-accent-border: rgb(var(--red-tint) / 0.36);
+      --sb-btn-text: var(--text-primary);
     }
     #detail-sidebar[data-signal="yellow"] {
-      --sb-accent: #fbbf24;
-      --sb-accent-dark: #b45309;
-      --sb-accent-soft: rgba(251, 191, 36, 0.14);
-      --sb-accent-border: rgba(251, 191, 36, 0.38);
-      --sb-btn-text: #111114;
+      --sb-accent: var(--signal-yellow);
+      --sb-accent-dark: var(--signal-yellow-on-solid);
+      --sb-accent-soft: rgb(var(--yellow-tint) / 0.14);
+      --sb-accent-border: rgb(var(--yellow-tint) / 0.38);
+      --sb-btn-text: var(--bg-sidebar);
     }
     #detail-sidebar[data-signal="green"] {
-      --sb-accent: #34d399;
-      --sb-accent-dark: #166534;
+      --sb-accent: var(--signal-green);
+      --sb-accent-dark: var(--signal-green-hover);
       --sb-accent-soft: rgba(52, 211, 153, 0.14);
       --sb-accent-border: rgba(52, 211, 153, 0.38);
-      --sb-btn-text: #ffffff;
+      --sb-btn-text: var(--text-primary);
     }
     #detail-sidebar .sb-kicker,
     #detail-sidebar .sb-kpi-val,
@@ -668,7 +663,7 @@
     #detail-sidebar .sb-step-num {
       background: var(--sb-accent-dark) !important;
       border-color: var(--sb-accent) !important;
-      color: #ffffff !important;
+      color: var(--text-primary) !important;
     }
     #detail-sidebar .sb-step-badge,
     #detail-sidebar .sb-step-quote-tags span.accent,
@@ -692,7 +687,7 @@
     #detail-sidebar .sb-plan-cta {
       background: var(--sb-accent-dark) !important;
       border-color: var(--sb-accent-border) !important;
-      color: #ffffff !important;
+      color: var(--text-primary) !important;
     }
     #detail-sidebar .sb-mbb-dot,
     #detail-sidebar .sb-step-dots li::before {
@@ -728,7 +723,7 @@
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.24);
       background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
+      color: var(--text-primary);
       font-size: 20px;
       cursor: pointer;
     }
@@ -755,7 +750,7 @@
       font-family: var(--font-num);
       font-size: 23px;
       font-weight: 700;
-      color: #fbbf24;
+      color: var(--signal-yellow);
       margin-bottom: 4px;
     }
     .sb-kpi-note { font-size: 12px; color: rgba(255, 255, 255, 0.68); line-height: 1.45; }
@@ -780,7 +775,7 @@
     .sb-bar-fill {
       height: 100%;
       border-radius: 9999px;
-      background: linear-gradient(90deg, #8e1828, #ff7a8a);
+      background: linear-gradient(90deg, var(--btn-primary-bg), var(--text-primary));
     }
     .sb-bullets {
       list-style: none;
@@ -820,7 +815,7 @@
       font-size: 16px;
       font-weight: 800;
       line-height: 1.45;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 8px;
     }
     .sb-why-card p {
@@ -878,7 +873,7 @@
       display: block;
       font-size: 14.5px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 3px;
     }
     .sb-mbb-item p {
@@ -918,24 +913,24 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #a81d31, #721320);
-      border: 1px solid rgba(255, 122, 138, 0.45);
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--btn-primary-bg), var(--btn-primary-bg));
+      border: 1px solid var(--bg-elevated);
+      color: var(--text-primary);
       font-family: var(--font-num);
       font-size: 11.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(142, 24, 40, 0.45);
+      box-shadow: 0 4px 12px var(--bg-elevated);
     }
     .sb-step-badge {
       display: inline-block;
       padding: 3px 10px;
       border-radius: 9999px;
-      background: rgba(142, 24, 40, 0.32);
-      border: 1px solid rgba(255, 122, 138, 0.28);
-      color: #ff9aa6;
+      background: var(--bg-elevated);
+      border: 1px solid var(--bg-elevated);
+      color: var(--text-primary);
       font-size: 11.5px;
       font-weight: 700;
       margin-bottom: 10px;
@@ -944,7 +939,7 @@
       font-size: 16px;
       font-weight: 800;
       line-height: 1.4;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 8px;
     }
     .sb-step-desc {
@@ -953,7 +948,7 @@
       color: rgba(255, 255, 255, 0.76);
     }
     .sb-step-desc strong {
-      color: #ff9aa6;
+      color: var(--text-primary);
       font-weight: 700;
     }
     .sb-step-chips {
@@ -1003,14 +998,14 @@
     .sb-step-quote-label {
       font-size: 11.5px;
       font-weight: 700;
-      color: #ff9aa6;
+      color: var(--text-primary);
       margin-bottom: 6px;
     }
     .sb-step-quote-text {
       font-size: 13.5px;
       font-weight: 700;
       line-height: 1.5;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 10px;
     }
     .sb-step-quote-tags {
@@ -1027,8 +1022,8 @@
       color: rgba(255, 255, 255, 0.82);
     }
     .sb-step-quote-tags span.accent {
-      background: rgba(142, 24, 40, 0.35);
-      color: #ff9aa6;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
     }
     .sb-step-bars {
       display: flex;
@@ -1052,7 +1047,7 @@
     .sb-step-bar-fill {
       height: 100%;
       border-radius: 9999px;
-      background: linear-gradient(90deg, #8e1828, #ff7a8a);
+      background: linear-gradient(90deg, var(--btn-primary-bg), var(--text-primary));
     }
     .sb-step-bar-label {
       color: rgba(255, 255, 255, 0.86);
@@ -1060,7 +1055,7 @@
     .sb-step-bar-rank {
       font-size: 12px;
       font-weight: 700;
-      color: #ff9aa6;
+      color: var(--text-primary);
     }
     .sb-step-checks {
       list-style: none;
@@ -1080,7 +1075,7 @@
       position: absolute;
       left: 0;
       top: 0;
-      color: #4ade80;
+      color: var(--signal-green-text);
       font-weight: 800;
     }
     /* 04 10 CORE AXES 2열 카드 그리드 */
@@ -1100,15 +1095,15 @@
       gap: 10px;
     }
     .sb-axis-card:first-child {
-      border-color: rgba(255, 122, 138, 0.34);
+      border-color: var(--bg-elevated);
     }
     .sb-axis-icon {
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: rgba(142, 24, 40, 0.28);
-      border: 1px solid rgba(255, 122, 138, 0.25);
-      color: #ff9aa6;
+      background: var(--bg-elevated);
+      border: 1px solid var(--bg-elevated);
+      color: var(--text-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1125,7 +1120,7 @@
     .sb-axis-card h4 {
       font-size: 14.5px;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-primary);
     }
     .sb-axis-card p {
       font-size: 12.8px;
@@ -1156,9 +1151,9 @@
       width: 34px;
       height: 34px;
       border-radius: 9px;
-      background: linear-gradient(135deg, #a81d31, #781422);
-      border: 1px solid rgba(255, 122, 138, 0.35);
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--btn-primary-bg), var(--btn-primary-bg));
+      border: 1px solid var(--bg-elevated);
+      color: var(--text-primary);
       font-family: var(--font-num);
       font-size: 13px;
       font-weight: 700;
@@ -1169,7 +1164,7 @@
     .sb-chapter-body h4 {
       font-size: 15px;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 3px;
     }
     .sb-chapter-body p {
@@ -1194,9 +1189,9 @@
       display: inline-block;
       padding: 4px 11px;
       border-radius: 9999px;
-      background: rgba(142, 24, 40, 0.34);
-      border: 1px solid rgba(255, 122, 138, 0.28);
-      color: #ff9aa6;
+      background: var(--bg-elevated);
+      border: 1px solid var(--bg-elevated);
+      color: var(--text-primary);
       font-size: 11.5px;
       font-weight: 700;
       margin-bottom: 10px;
@@ -1205,7 +1200,7 @@
       font-size: 15.5px;
       font-weight: 800;
       line-height: 1.4;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 8px;
     }
     .sb-usecase-card p {
@@ -1243,29 +1238,29 @@
       flex-direction: column;
     }
     .sb-plan-card.is-best {
-      background: linear-gradient(180deg, rgba(142, 24, 40, 0.24) 0%, rgba(28, 12, 18, 0.65) 100%);
-      border-color: rgba(255, 122, 138, 0.48);
+      background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-elevated) 100%);
+      border-color: var(--bg-elevated);
     }
     .sb-plan-badge {
       align-self: flex-start;
       padding: 4px 10px;
       border-radius: 9999px;
-      background: rgba(142, 24, 40, 0.34);
-      border: 1px solid rgba(255, 122, 138, 0.28);
-      color: #ff9aa6;
+      background: var(--bg-elevated);
+      border: 1px solid var(--bg-elevated);
+      color: var(--text-primary);
       font-size: 11px;
       font-weight: 700;
       margin-bottom: 10px;
     }
     .sb-plan-card.is-best .sb-plan-badge {
-      background: #a81d31;
-      border-color: rgba(255, 160, 174, 0.45);
-      color: #ffffff;
+      background: var(--btn-primary-bg);
+      border-color: var(--bg-elevated);
+      color: var(--text-primary);
     }
     .sb-plan-name {
       font-size: 16px;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 3px;
     }
     .sb-plan-points {
@@ -1284,7 +1279,7 @@
       font-family: var(--font-num);
       font-size: 24px;
       font-weight: 800;
-      color: #ffccd3;
+      color: var(--text-primary);
       line-height: 1.2;
       margin: 2px 0 6px;
     }
@@ -1292,8 +1287,8 @@
       align-self: flex-start;
       padding: 2px 8px;
       border-radius: 6px;
-      background: rgba(168, 29, 49, 0.42);
-      color: #ff9aa6;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
       font-size: 11px;
       font-weight: 700;
       margin-bottom: 8px;
@@ -1331,12 +1326,12 @@
       border-color: rgba(255, 255, 255, 0.3);
     }
     .sb-plan-card.is-best .sb-plan-cta {
-      background: #8e1828;
-      border-color: rgba(255, 130, 148, 0.45);
-      color: #ffffff;
+      background: var(--btn-primary-bg);
+      border-color: var(--bg-elevated);
+      color: var(--text-primary);
     }
     .sb-plan-card.is-best .sb-plan-cta:hover {
-      background: #a81d31;
+      background: var(--btn-primary-bg);
     }
     .sb-pricing-notes {
       display: flex;
@@ -1351,7 +1346,7 @@
     .sb-pricing-note-col h5 {
       font-size: 13.5px;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 8px;
     }
     .sb-pricing-note-col ul {
@@ -1378,7 +1373,7 @@
       margin-top: 10px;
       font-size: 12.5px;
       font-weight: 700;
-      color: #ff9aa6;
+      color: var(--text-primary);
     }
     .sb-voucher-link:hover { text-decoration: underline; }
     @media (max-width: 520px) {
@@ -1396,20 +1391,20 @@
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 255, 255, 0.11);
-      border-top: 2px solid rgba(168, 29, 49, 0.72);
+      border-top: 2px solid var(--bg-elevated);
     }
     .sb-sec-kicker {
       font-family: var(--font-num);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: #ff9aa6;
+      color: var(--text-primary);
       margin-bottom: 8px;
     }
     .sb-sec-card h4 {
       font-size: 16px;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 8px;
     }
     .sb-sec-card p {
@@ -1429,7 +1424,7 @@
       font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: #ff9aa6;
+      color: var(--text-primary);
       margin-bottom: 12px;
     }
     .sb-faq-item {
@@ -1455,14 +1450,14 @@
     }
     .sb-faq-btn:hover,
     .sb-faq-item.open .sb-faq-btn {
-      color: #ff9aa6;
+      color: var(--text-primary);
     }
     .sb-faq-icon {
       flex-shrink: 0;
       font-size: 16px;
       font-weight: 700;
       line-height: 1.3;
-      color: #ff9aa6;
+      color: var(--text-primary);
     }
     .sb-faq-panel {
       display: none;
@@ -1483,7 +1478,7 @@
 
     /* ─── 공식 푸터 ─── */
     .site-footer {
-      background: #070a12;
+      background: var(--bg-canvas);
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       padding: 56px clamp(20px, 5vw, 60px) 40px;
       color: rgba(255, 255, 255, 0.72);
@@ -1515,7 +1510,7 @@
     .footer-col h4 {
       font-size: 13.5px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 12px;
     }
     .footer-col a {
@@ -1617,6 +1612,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tokens.css" />
   <link rel="stylesheet" href="/launch-readiness.css" />
   <script defer src="/funnel.js"></script>
 </head>
@@ -1745,7 +1741,7 @@
     </section>
 
     <!-- 04. 4단계 검증 프로세스 (Day · Left) -->
-    <section class="story-section" id="process" data-align="left" data-section-name="4단계 진행 방식" style="--metric-color: var(--signal-yellow);">
+    <section class="story-section" id="process" data-align="left" data-section-name="4단계 진행 방식" style="--metric-color: var(--signal-red);">
       <div class="layer-stack">
         <div class="plane z-scene">
           <img src="images/keynote/sec04_consultants_bg.webp?v=3" alt="GreenLight AI 전략 컨설턴트 6인 인터뷰 패널" loading="lazy" decoding="async" />
@@ -1762,7 +1758,7 @@
           <ol class="launch-steps">
             <li><strong>STEP 1 · 0P</strong><span>약 1분, 4문항을 입력하면 약 15초 뒤 참고 시세와 경쟁사 2~3곳을 확인합니다.</span></li>
             <li><strong>STEP 2~3 · 20P</strong><span>AI 참고 제안으로 핵심 22문항을 확인합니다. 업종과 답변에 따라 달라집니다.</span></li>
-            <li><strong>STEP 4</strong><span>4색 신호등과 3가지 시나리오, VOC, 실전 키트를 38~44장 HTML·PDF로 받습니다.</span></li>
+            <li><strong>STEP 4</strong><span>3색 신호등과 3가지 시나리오, VOC, 실전 키트를 38~44장 HTML·PDF로 받습니다.</span></li>
             <li><strong>FOLLOW-UP · 5P</strong><span>실측값으로 재판정하면 VERIFIED GREEN 승격 여부를 확인할 수 있습니다.</span></li>
           </ol>
           <div class="action-row">
@@ -1773,7 +1769,7 @@
     </section>
 
     <!-- 05. 10대 핵심 분석 축 (Right) -->
-    <section class="story-section" id="report" data-align="right" data-section-name="10대 분석 축" style="--metric-color: var(--signal-yellow);">
+    <section class="story-section" id="report" data-align="right" data-section-name="10대 분석 축" style="--metric-color: var(--signal-red);">
       <div class="layer-stack">
         <div class="plane z-scene">
           <img src="images/keynote/s3_night_bg.webp" alt="미니멀 다크 아키텍처 전략 공간" loading="lazy" decoding="async" />
@@ -1796,7 +1792,7 @@
     </section>
 
     <!-- 06. 피라미드 실행 보고서 (Left) -->
-    <section class="story-section" id="report-pyramid" data-align="left" data-section-name="피라미드 보고서" style="--metric-color: var(--signal-green);">
+    <section class="story-section" id="report-pyramid" data-align="left" data-section-name="피라미드 보고서" style="--metric-color: var(--signal-yellow);">
       <div class="layer-stack">
         <div class="plane z-scene">
           <img src="images/keynote/sec07_reports_stack_bg.webp?v=2" alt="정돈된 책상 위에 놓인 전략 컨설팅 보고서 검토 장면" loading="lazy" decoding="async" />
@@ -1810,7 +1806,7 @@
           <div class="section-tag"><span class="tag-dot"></span><span>05 · PYRAMID REPORT</span></div>
           <div class="hero-metric">38~44장</div>
           <h2 class="slide-h2">먼저 보고 결정하세요</h2>
-          <p class="slide-sub">7개 PART와 부록으로 구성한 실제 진단 예시입니다. 4색 신호등(RED / ORANGE / AMBER / GREEN) 판정부터 첫 고객에게 보낼 문안까지 살펴보세요.</p>
+          <p class="slide-sub">7개 PART와 부록으로 구성한 실제 진단 예시입니다. 3색 신호등(RED / YELLOW / GREEN) 판정부터 첫 고객에게 보낼 문안까지 살펴보세요.</p>
           <div class="action-row">
             <button type="button" class="detail-trigger" data-detail-id="4">보고서 목차 보기 +</button>
           </div>
@@ -1852,7 +1848,7 @@
     </section>
 
     <!-- 06. 다양한 사업 맞춤 활용 사례 (Right) -->
-    <section class="story-section" id="use-cases" data-align="right" data-section-name="활용 사례" style="--metric-color: var(--signal-green);">
+    <section class="story-section" id="use-cases" data-align="right" data-section-name="활용 사례" style="--metric-color: var(--signal-yellow);">
       <div class="layer-stack">
         <div class="plane z-scene">
           <img src="images/keynote/sec06_usecases_bg.webp" alt="다양한 사업 전략을 기획하고 검증하는 팀 워크숍" loading="lazy" decoding="async" />
@@ -1875,7 +1871,7 @@
     </section>
 
     <!-- 07. 첫 진단 웰컴 특가 (Left) -->
-    <section class="story-section" id="pricing" data-align="left" data-section-name="웰컴 특가" style="--metric-color: var(--signal-green);">
+    <section class="story-section" id="pricing" data-align="left" data-section-name="웰컴 특가" style="--metric-color: var(--signal-yellow);">
       <div class="layer-stack">
         <div class="plane z-scene">
           <img src="images/keynote/sec08_bg.webp" alt="초기 창업자 노트북 워크스페이스" loading="lazy" decoding="async" />
@@ -1890,7 +1886,7 @@
           <p class="trial-badge">Step 0: 신규 가입 최초 1회 무료 시장 스냅샷 (0원)</p>
           <div class="hero-metric">19,900원</div>
           <h2 class="slide-h2">첫 정밀 진단 20P · 구독 없이 한 번만</h2>
-          <p class="slide-sub">20P로 4색 신호등 판정과 손익 개선을 위한 턴어라운드 역산 3안을 받으세요. 기존 보고서에 실측 결과를 입력해 2차 재판정을 받으면 5P가 듭니다.</p>
+          <p class="slide-sub">20P로 3색 신호등 판정과 손익 개선을 위한 턴어라운드 역산 3안을 받으세요. 기존 보고서에 실측 결과를 입력해 2차 재판정을 받으면 5P가 듭니다.</p>
           <div class="action-row">
             <a href="https://app.hillstone.cc/consulting-intake?start=1" data-funnel-cta="pricing" class="btn-pill-primary">무료로 시작하기 →</a>
             <button type="button" class="detail-trigger" data-detail-id="5">전체 요금표 보기 +</button>
@@ -1900,7 +1896,7 @@
     </section>
 
     <!-- 08. 보안 · 기밀 보호 & 최종 CTA (Center) -->
-    <section class="story-section" id="security" data-align="center" data-section-name="보안 · 시작하기" style="--metric-color: var(--signal-yellow);">
+    <section class="story-section" id="security" data-align="center" data-section-name="보안 · 시작하기" style="--metric-color: var(--signal-green);">
       <div class="layer-stack">
         <div class="plane z-scene">
           <img src="images/keynote/sec10_bg.webp" alt="견고한 보안 볼트 아키텍처" loading="lazy" decoding="async" />
@@ -2006,7 +2002,7 @@
               logoAlt: "McKinsey & Company",
               logoHeight: 24,
               subtitle: "가설 기반 문제 해결",
-              dotColor: "#e11d48",
+              dotColor: "var(--signal-red)",
               items: [
                 { name: "MECE 분석", desc: "상호 배타적이고 전체를 포괄하는 분류로 문제를 빠짐없이 분해합니다" },
                 { name: "가설 주도 접근", desc: "핵심 가설을 먼저 세우고, 데이터와 근거로 체계적으로 검증합니다" },
@@ -2019,7 +2015,7 @@
               logoAlt: "BCG",
               logoHeight: 24,
               subtitle: "전략 프레임워크 설계",
-              dotColor: "#e2e8f0",
+              dotColor: "var(--text-primary)",
               items: [
                 { name: "맞춤 프레임워크 선택", desc: "사업 유형과 결정 상황에 따라 최적의 분석 프레임워크를 조합합니다" },
                 { name: "경쟁 포지셔닝 분석", desc: "시장 내 경쟁 구조와 차별화 기회를 체계적으로 평가합니다" },
@@ -2032,7 +2028,7 @@
               logoAlt: "BAIN & COMPANY",
               logoHeight: 20,
               subtitle: "실행 중심 권고",
-              dotColor: "#f59e0b",
+              dotColor: "var(--signal-yellow)",
               items: [
                 { name: "결과 지향적 권고", desc: "분석에서 그치지 않고, 즉시 실행 가능한 구체적 행동 계획을 제시합니다" },
                 { name: "단위 경제학 분석", desc: "매출·비용·마진을 단위별로 분해하여 수익 구조의 본질을 파악합니다" },
@@ -2075,7 +2071,7 @@
               "num": "03",
               "badge": "STEP 4 · 38~44장",
               "title": "보고서에서 첫 실험을 정하세요",
-              "desc": "4색 신호등, 3가지 손익 시나리오, 경쟁사 불만(VOC), 첫 제안 문안과 거절 대응을 확인하고 HTML·PDF로 저장하세요."
+              "desc": "3색 신호등, 3가지 손익 시나리오, 경쟁사 불만(VOC), 첫 제안 문안과 거절 대응을 확인하고 HTML·PDF로 저장하세요."
             },
             {
               "num": "04",
@@ -2150,7 +2146,7 @@
             {
               "num": "01",
               "title": "핵심 결론",
-              "desc": "4색 신호등과 손익 개선 역산 3안"
+              "desc": "3색 신호등과 손익 개선 역산 3안"
             },
             {
               "num": "02",
@@ -2286,7 +2282,7 @@
               "16개 업종 맞춤형 정밀 인터뷰 및 가설·이슈 트리 설계",
               "실시간 공개 시장·경쟁·규제 리서치 및 출처 교차 검증",
               "현금·실질 손익분기(BEP), 피크 운영 여력, 12개월 현금흐름 분석",
-              "4색 신호등(RED / ORANGE / AMBER / GREEN)과 턴어라운드 역산 3안, HTML·PDF 보고서"
+              "3색 신호등(RED / YELLOW / GREEN)과 턴어라운드 역산 3안, HTML·PDF 보고서"
             ],
             policyTitle: "실측 재판정 및 포인트 정책",
             policy: [

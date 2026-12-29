@@ -100,7 +100,7 @@
           "num": "03",
           "badge": "STEP 4 · 38–44 pages",
           "title": "Choose your first field test",
-          "desc": "Download HTML or PDF for a four-color verdict, three scenarios, competitor complaints (VOC), an opening offer and responses to objections."
+          "desc": "Download HTML or PDF for a three-color verdict, three scenarios, competitor complaints (VOC), an opening offer and responses to objections."
         },
         {
           "num": "04",
@@ -175,7 +175,7 @@
         {
           "num": "01",
           "title": "Executive verdict",
-          "desc": "Four colors and three paths to better results"
+          "desc": "Three colors and three paths to better results"
         },
         {
           "num": "02",
@@ -311,7 +311,7 @@
           "16-industry tailored diagnostic interview & issue-tree design",
           "Real-time public market, competitor & regulatory research with citations",
           "Cash & operating break-even (BEP), peak capacity, and 12-month cash flow",
-          "RED / ORANGE / AMBER / GREEN verdict, three turnaround options and an HTML/PDF report"
+          "RED / YELLOW / GREEN verdict, three turnaround options and an HTML/PDF report"
         ],
         policyTitle: "Follow-up & point policy",
         policy: [
@@ -381,7 +381,7 @@
     { sel: '#process li:nth-child(1) strong', text: 'STEP 1 · 0P' },
     { sel: '#process li:nth-child(1) span', text: 'Answer four questions in about a minute. Review prices and 2–3 competitors in about 15 seconds where available.' },
     { sel: '#process li:nth-child(2) span', text: 'Review 22 core questions with AI suggestions. The number varies by industry and your answers.' },
-    { sel: '#process li:nth-child(3) span', text: 'Get a four-color verdict, three scenarios, VOC and a playbook in 38–44 pages of HTML and PDF.' },
+    { sel: '#process li:nth-child(3) span', text: 'Get a three-color verdict, three scenarios, VOC and a playbook in 38–44 pages of HTML and PDF.' },
     { sel: '#process li:nth-child(4) span', text: 'Enter field results to see whether your business qualifies for VERIFIED GREEN.' },
     { sel: '#tab-02 span', text: 'Verdict' },
     { sel: '#panel-02 span:first-of-type', text: 'Business verdict and three paths to improve earnings' },
@@ -448,7 +448,7 @@
     // 05 Pyramid Report
     { sel: '#report-pyramid .hero-metric', text: '38–44 pages' },
     { sel: '#report-pyramid .slide-h2', text: 'See what you get' },
-    { sel: '#report-pyramid .slide-sub', text: 'Explore seven parts and an appendix. Start with the verdict (RED / ORANGE / AMBER / GREEN) and take a look at your first outreach message.' },
+    { sel: '#report-pyramid .slide-sub', text: 'Explore seven parts and an appendix. Start with the verdict (RED / YELLOW / GREEN) and take a look at your first outreach message.' },
     { sel: '#report-pyramid .detail-trigger', text: 'View the contents +' },
 
     // 06 Use Cases
@@ -460,7 +460,7 @@
     // 07 Welcome Offer
     { sel: '#pricing .hero-metric', text: '₩19,900' },
     { sel: '#pricing .slide-h2', text: '20P for a full diagnosis · No subscription' },
-    { sel: '#pricing .slide-sub', text: 'Get a four-color verdict and three turnaround options for 20P. Compare your field results with the original report for 5P per reassessment.' },
+    { sel: '#pricing .slide-sub', text: 'Get a three-color verdict and three turnaround options for 20P. Compare your field results with the original report for 5P per reassessment.' },
     { sel: '#pricing .btn-pill-primary', text: 'Start for free →' },
     { sel: '#pricing .detail-trigger', text: 'View Full Pricing +' },
 
