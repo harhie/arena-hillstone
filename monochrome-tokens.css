@@ -1,0 +1,127 @@
+/* 파일 위치: src/styles/monochrome-tokens.css */
+/* GreenLight v6.0 Architectural Monochrome 단일 디자인 토큰 (97% 모노톤 · 3% 톤다운 시그널) */
+
+:root {
+  /* 1. 다크 모노톤 캔버스 & 서피스 (랜딩 · 웹 앱 전역) */
+  --m-bg: #09090B;
+  --m-sidebar: #0C0C0F;
+  --m-surface: #121216;
+  --m-elevated: #18181D;
+  --m-hover: #1E1E25;
+  --m-backdrop: rgba(5, 5, 7, 0.78);
+
+  /* 2. 초미세 헤어라인 보더 & 포커스 */
+  --m-line: rgba(255, 255, 255, 0.08);
+  --m-line-strong: rgba(255, 255, 255, 0.16);
+  --m-line-focus: #E4E4E7;
+  --m-focus-ring: 0 0 0 2px rgba(244, 244, 245, 0.18);
+
+  /* 3. 다크 잉크 위계 */
+  --m-ink-1: #F4F4F5;
+  --m-ink-2: #A1A1AA;
+  --m-ink-3: #686872;
+  --m-ink-inv: #09090B;
+
+  /* 4. 3% 톤다운 에디토리얼 신호등 (다크 배경용 — 오직 도트·판정·핵심 수치에만 제한 사용) */
+  --m-sig-red: #B84A4A;
+  --m-sig-red-text: #D18080;
+  --m-sig-red-bg: rgba(184, 74, 74, 0.10);
+  --m-sig-red-border: rgba(184, 74, 74, 0.28);
+
+  --m-sig-yellow: #C2A358;
+  --m-sig-yellow-text: #D4BA78;
+  --m-sig-yellow-bg: rgba(194, 163, 88, 0.10);
+  --m-sig-yellow-border: rgba(194, 163, 88, 0.28);
+
+  --m-sig-green: #3F8460;
+  --m-sig-green-text: #7AA990;
+  --m-sig-green-bg: rgba(63, 132, 96, 0.10);
+  --m-sig-green-border: rgba(63, 132, 96, 0.28);
+
+  /* 5. 건축적 샤프 곡률 & 고정 치수 (캐쥬얼한 알약·큰 라운드 금지) */
+  --m-radius-xs: 4px;
+  --m-radius-sm: 5px;
+  --m-radius-md: 7px;
+  --m-radius-lg: 8px;
+  --m-sidebar-w: 260px;
+  --m-topbar-h: 56px;
+
+  /* 6. 타이포그래피 & 그림자 */
+  --m-font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --m-shadow-panel: 0 28px 72px -24px rgba(0, 0, 0, 0.85);
+  --m-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 공용 버튼 3단 위계 (전 화면 통일 — 컬러 버튼 전면 폐기) */
+.gl-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: var(--m-radius-sm);
+  border: 1px solid var(--m-ink-1);
+  background: var(--m-ink-1);
+  color: var(--m-ink-inv);
+  font-family: var(--m-font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+.gl-btn-primary:hover:not(:disabled) {
+  background: #FFFFFF;
+}
+.gl-btn-primary:disabled {
+  background: #1C1C22;
+  border-color: var(--m-line);
+  color: #52525B;
+  cursor: not-allowed;
+}
+
+.gl-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--m-radius-sm);
+  border: 1px solid var(--m-line-strong);
+  background: transparent;
+  color: #D4D4D8;
+  font-family: var(--m-font);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.gl-btn-secondary:hover:not(:disabled) {
+  background: var(--m-elevated);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--m-ink-1);
+}
+
+.gl-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--m-radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--m-ink-2);
+  font-family: var(--m-font);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.gl-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--m-ink-1);
+}
