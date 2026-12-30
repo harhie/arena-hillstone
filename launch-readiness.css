@@ -20,7 +20,6 @@
 .report-samples [role="tablist"] { display: grid; grid-template-columns: repeat(4,1fr); gap: 5px; margin-bottom: 12px; }
 .report-samples [role="tab"] { font: 600 12px var(--font-num); letter-spacing: .02em; padding: 9px 3px; background: none; color: var(--text-secondary); border: 1px solid transparent; border-radius: 9px; cursor: pointer; }
 .report-samples [role="tab"] span { display: block; margin-top: 3px; font: 700 13px var(--font-ko); letter-spacing: 0; }
-.report-samples [role="tab"][aria-selected=true] { border-color: color-mix(in srgb,var(--signal-green-text) 50%,transparent); background: var(--signal-green-text); color: var(--signal-green-text); }
 .report-samples [role="tab"]:hover { border-color: color-mix(in srgb,var(--text-primary) 40%,transparent); }
 .sample-panel a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; font-size: 14px; line-height: 1.45; font-weight: 600; }
 .sample-panel img { grid-column: 1 / -1; width: 100%; height: auto; display: block; border-radius: 9px; }

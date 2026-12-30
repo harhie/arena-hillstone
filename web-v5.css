@@ -1,0 +1,97 @@
+/* 파일 위치: 랜딩페이지 메인 CSS(launch.css) 하단 대체·반영용 */
+
+/* 1. [P0] 보고서 샘플 활성 탭 글자 실종 버그 영구 수정 (민트 위 민트 제거) */
+.report-samples [role="tablist"] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.report-samples [role="tab"] {
+  background: transparent !important;
+  color: #A1AAB8 !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  padding: 10px 12px !important;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.report-samples [role="tab"]:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #F8FAFC !important;
+}
+
+.report-samples [role="tab"][aria-selected="true"] {
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+  border-color: rgba(34, 197, 94, 0.55) !important;
+  box-shadow: 0 4px 14px -4px rgba(22, 163, 74, 0.55);
+  font-weight: 700 !important;
+}
+
+/* 4. [P1] 대형 키노트 숫자 프리미엄 메탈릭 화이트 그라디언트 (과잉 빨강 경고감 제거) */
+.hero-metric,
+.stat-figure,
+.keynote-metric {
+  background: linear-gradient(180deg, #FFFFFF 15%, #CBD5E1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+/* 요금(19,900원)과 보안(100%)만 절제된 옐로우/그린 글로우 포인트 유지 */
+#pricing .hero-metric,
+#pricing .stat-figure {
+  background: linear-gradient(180deg, #FEF08A 0%, #FACC15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#security .hero-metric,
+#security .stat-figure {
+  background: linear-gradient(180deg, #86EFAC 0%, #22C55E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 5. [P1] #security 상단 고정 내비게이션(58px)과의 안전 여백 확보 */
+#security {
+  padding-top: 96px !important;
+  padding-bottom: 84px !important;
+}
+
+/* 6. [P1] 헤딩 줄바꿈 균형 및 모바일 히어로 칩 간격 정돈 */
+.section-heading,
+section h2 {
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+#process.story-section {display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:4vw;align-items:center;padding:88px 6vw 56px;height:auto;background:#090b10}
+#process .copy-wrap,#process .layer-stack {position:relative!important;inset:auto!important;width:100%;min-width:0;max-width:none;height:auto;min-height:0;margin:0;padding:0;transform:none!important}
+#process .copy-wrap {grid-column:1;grid-row:1}
+#process .copy-block {width:100%;max-width:none;transform:none!important}
+#process .layer-stack {aspect-ratio:1.19;overflow:hidden;pointer-events:none}
+#process .layer-stack .z-scene {position:absolute;inset:0;transform:none!important;opacity:1}
+#process .layer-stack .z-scene img {position:absolute;inset:0 auto auto 0;width:230%;max-width:none;height:auto;transform:translate(-42.5%,-18%)!important;object-fit:contain}
+#process .layer-stack::after,#process .layer-stack::before {display:none}
+@media(max-width:1023px){
+ #process.story-section {grid-template-columns:minmax(0,1fr);gap:24px}
+ #process .layer-stack {max-width:520px;margin:auto}
+}
+@media(max-width:600px){
+ #method .slide-h2 {font-size:clamp(18px,6vw,28px)}
+ .report-samples [role=tablist]{grid-template-columns:repeat(2,1fr)}
+ .report-samples [role=tab]{padding:10px 2px!important}
+}
