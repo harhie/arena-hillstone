@@ -1,0 +1,239 @@
+/* ============================================================================
+   파일 경로: landing/styles/landing-process-engine-v75.css
+   목적: 랜딩 #process (03 · HOW IT WORKS) 심플 1컬럼 + 공공데이터 배경 마우스 패럴랙스
+   로드 순서: launch-monochrome.css 및 launch-signal-whisper-v63.css 바로 다음 줄
+   ============================================================================ */
+
+.landing-monochrome #process.gl-process-simple,
+#process.gl-process-simple {
+  position: relative !important;
+  min-height: 100vh;
+  padding: 0 !important;
+  background: #08080A !important;
+  color: #F4F4F5;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  font-family: var(--m-font, 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+/* 1. 풀스크린 공공데이터 배경 스테이지 */
+.gl-p75-bg-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 마우스 이동에 따라 translate3d로 움직이는 실제 이미지 레이어 (scale 1.08로 여백 방지) */
+.gl-p75-bg-parallax {
+  position: absolute;
+  inset: -4%;
+  background-image: url('/assets/bg_process_data_monochrome.jpg');
+  background-position: center right;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: translate3d(0, 0, 0) scale(1.08);
+
+}
+
+/* 좌측 텍스트 가독성 보호용 부드러운 그라데이션 스크림 */
+.gl-p75-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 8, 10, 0.93) 0%,
+    rgba(8, 8, 10, 0.74) 46%,
+    rgba(8, 8, 10, 0.16) 100%
+  );
+}
+
+/* 2. 좌측 1컬럼 컨테이너 (기존 2컬럼 그리드 오버라이드 완전 해제) */
+.landing-monochrome #process.gl-process-simple .section-inner.gl-p75-inner,
+#process.gl-process-simple .section-inner.gl-p75-inner {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  grid-template-columns: none !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 1320px !important;
+  margin: 0 auto !important;
+  padding: 94px 64px 68px !important;
+}
+
+.gl-p75-col {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.3vh, 22px);
+}
+
+.gl-p75-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 13px;
+  border-radius: 5px;
+  background: rgba(194, 163, 88, 0.08);
+  border: 1px solid rgba(194, 163, 88, 0.34);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #DEC583;
+}
+
+.gl-p75-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #C2A358;
+  display: inline-block;
+}
+
+.gl-p75-big-num {
+  font-size: clamp(64px, 6.8vw, 96px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.045em;
+  background: linear-gradient(180deg, #FFFFFF 0%, #B8B8C2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gl-p75-headline {
+  margin: -6px 0 0 0;
+  font-size: clamp(23px, 2.3vw, 32px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+  color: #FAFAFA;
+  word-break: keep-all;
+}
+
+.gl-p75-headline span {
+  color: #DEC583;
+}
+
+/* 간결한 4줄 리스트 */
+.gl-p75-steps {
+  list-style: none;
+  margin: 4px 0 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.gl-p75-step-row {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  align-items: baseline;
+}
+
+.gl-p75-step-key {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #DEC583;
+  font-variant-numeric: tabular-nums;
+}
+
+.gl-p75-step-val {
+  font-size: 14px;
+  line-height: 1.56;
+  color: #C2C2CE;
+  word-break: keep-all;
+}
+
+.gl-p75-step-val strong {
+  color: #FAFAFA;
+  font-weight: 700;
+}
+
+/* 상세 보기 CTA 버튼 */
+.gl-p75-cta-row {
+  margin-top: 6px;
+}
+
+.gl-p75-detail-btn {
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 6px;
+  background: rgba(18, 18, 24, 0.88);
+  border: 1px solid #343442;
+  color: #F4F4F5;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.gl-p75-detail-btn:hover {
+  background: #1B1B24;
+  border-color: rgba(194, 163, 88, 0.60);
+  color: #FFFFFF;
+}
+
+/* 모바일 / 태블릿 반응형 */
+@media (max-width: 900px) {
+  .landing-monochrome #process.gl-process-simple .section-inner.gl-p75-inner,
+  #process.gl-process-simple .section-inner.gl-p75-inner {
+    padding: 88px 24px 64px !important;
+  }
+  .gl-p75-bg-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 8, 10, 0.82) 0%,
+      rgba(8, 8, 10, 0.90) 65%,
+      rgba(8, 8, 10, 0.95) 100%
+    );
+  }
+}
+
+@media (max-width: 600px) {
+  .gl-p75-step-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 13px 0;
+  }
+}
+
+/* 모션 최소화 설정 사용자 보호 */
+@media (prefers-reduced-motion: reduce) {
+  .gl-p75-bg-parallax {
+    transform: translate3d(0, 0, 0) scale(1.02) !important;
+  }
+}
+
+#process.gl-process-simple::after {content:none}
+#process .gl-p75-step-key {white-space:nowrap}
+#process .gl-p75-col {min-width:0;overflow-wrap:anywhere}
+#process .gl-p75-detail-btn {max-width:100%;height:auto;min-height:46px;word-break:keep-all}
+#process .gl-p75-detail-btn:focus-visible {outline:2px solid #dec583;outline-offset:4px}
+#detail-sidebar .gl-drawer-v75 {
+  color:#c9c9d1;line-height:1.75;font-size:14px;word-break:keep-all;overflow-wrap:anywhere;
+}
+.gl-drawer-v75 h4 {font-size:17px;color:#fafafa;line-height:1.45;margin:32px 0 14px}
+.gl-drawer-v75 strong {color:#fafafa}
+.gl-drawer-v75 ul {padding-left:18px}
+.gl-drawer-v75 li+li {margin-top:14px}
+.gl-drawer-table {width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:13px}
+.gl-drawer-table :is(th,td) {vertical-align:top;padding:12px 8px;border-bottom:1px solid #35353d}
+.gl-drawer-table th {color:#dec583;background:#1e1e23}
+.gl-drawer-table th:first-child {width:30%}
+@media(max-width:600px){
+  #process .gl-p75-col {gap:16px}
+  #process .gl-p75-step-row {padding:11px 0}
+  .gl-drawer-table :is(th,td) {padding:10px 4px;word-break:normal}
+  .gl-drawer-table {font-size:12px}
+}

@@ -81,34 +81,9 @@
     },
     "3": {
       "kicker": "03 · HOW IT WORKS",
-      "title": "From an idea to measured results",
+      "title": "Four steps and the algorithm",
       "summary": "One free snapshot per new account. You approve the full diagnosis and each reassessment separately.",
-      "steps": [
-        {
-          "num": "01",
-          "badge": "STEP 1 · Free · 0P",
-          "title": "See your market in about a minute",
-          "desc": "Answer four questions about your industry, location, customers and offer. In about 15 seconds, see reference prices, key risks and 2–3 competitors with sources where available."
-        },
-        {
-          "num": "02",
-          "badge": "STEP 2–3 · 20P",
-          "title": "Test your prices and costs",
-          "desc": "Only approval unlocks the diagnosis for 20P. AI Smart Pre-fill suggests values for 22 core questions. The number varies by industry and your answers."
-        },
-        {
-          "num": "03",
-          "badge": "STEP 4 · 38–44 pages",
-          "title": "Choose your first field test",
-          "desc": "Download HTML or PDF for a three-color verdict, three scenarios, competitor complaints (VOC), an opening offer and responses to objections."
-        },
-        {
-          "num": "04",
-          "badge": "FOLLOW-UP · 5P",
-          "title": "Compare actual results to the plan",
-          "desc": "Submit measured outcomes to see if they warrant VERIFIED GREEN or which conditions still need work."
-        }
-      ]
+      "template": "process-detail-v75-en"
     },
     "axes": {
       kicker: "ANALYSIS CAPABILITIES",
@@ -378,11 +353,10 @@
     { sel: '#mobileDrawer a[href="#use-cases"]', text: 'Industry examples' },
     { sel: '#hero .trial-hint', text: 'First snapshot free · 0P · 4 questions · 15-second scan' },
     { sel: '#hero .cover-meta span:first-child', text: '38–44 page strategy report' },
-    { sel: '#process li:nth-child(1) strong', text: 'STEP 1 · 0P' },
-    { sel: '#process li:nth-child(1) span', text: 'Answer four questions in about a minute. Review prices and 2–3 competitors in about 15 seconds where available.' },
-    { sel: '#process li:nth-child(2) span', text: 'Review 22 core questions with AI suggestions. The number varies by industry and your answers.' },
-    { sel: '#process li:nth-child(3) span', text: 'Get a three-color verdict, three scenarios, VOC and a playbook in 38–44 pages of HTML and PDF.' },
-    { sel: '#process li:nth-child(4) span', text: 'Enter field results to see whether your business qualifies for VERIFIED GREEN.' },
+    { sel: '#process li:nth-child(1) .gl-p75-step-val', html: 'Scan prices and competitors in about 15 seconds using <strong>SEMAS, KOSIS and Kakao Local</strong>.' },
+    { sel: '#process li:nth-child(2) .gl-p75-step-val', html: '<strong>Six specialized AI agents</strong> cross-check your revenue streams and assumptions.' },
+    { sel: '#process li:nth-child(3) .gl-p75-step-val', html: '<strong>Financial calculations and consistency checks</strong> inform a 38–44 page report.' },
+    { sel: '#process li:nth-child(4) .gl-p75-step-val', html: 'Submit measured results to check eligibility for <strong>VERIFIED GREEN</strong>.' },
     { sel: '#tab-02 span', text: 'Verdict' },
     { sel: '#panel-02 span:first-of-type', text: 'Monthly profit, break-even sales and payback period' },
     { sel: '#panel-02 .sample-open', text: 'Enlarge ↗' },
@@ -438,9 +412,9 @@
     { sel: '#method-data .detail-trigger', text: 'View Track Record +' },
 
     // 03 How It Works
-    { sel: '#process .hero-metric', text: '4 steps' },
-    { sel: '#process .slide-h2', text: 'From first question to reassessment' },
-    { sel: '#process .detail-trigger', text: 'See all 4 steps +' },
+    { sel: '#process .gl-p75-big-num', text: '4 steps' },
+    { sel: '#process .gl-p75-headline', html: 'Public data, Kakao APIs and a <span>3-layer engine</span>' },
+    { sel: '#process .detail-trigger span:first-child', text: 'Explore the four steps and algorithm' },
 
     // 04 10 Core Axes
     { sel: '#report .hero-metric', text: '10 Axes' },
