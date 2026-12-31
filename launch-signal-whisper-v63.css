@@ -1,0 +1,237 @@
+/* ==========================================================================
+   GreenLight Landing v6.3 — Subtle Signal Whisper (96% Monochrome · 4% Signal)
+   원칙: 모노톤의 묵직함은 100% 유지하되, 오직 조사(🔴)·대안(🟡)·실행(🟢)
+         3색 프레임 안에서만 극도로 절제된 컬러 포인트를 부여합니다.
+   ========================================================================== */
+
+:root {
+  /* 톤다운 3색 시그널 (원색·형광 전면 금지) */
+  --sw-red-dot: #B84A4A;
+  --sw-red-text: #D89292;
+  --sw-red-border: rgba(184, 74, 74, 0.34);
+  --sw-red-bg: rgba(184, 74, 74, 0.08);
+  --sw-red-glow: rgba(184, 74, 74, 0.055);
+
+  --sw-yellow-dot: #C2A358;
+  --sw-yellow-text: #DEC583;
+  --sw-yellow-border: rgba(194, 163, 88, 0.34);
+  --sw-yellow-bg: rgba(194, 163, 88, 0.08);
+  --sw-yellow-glow: rgba(194, 163, 88, 0.055);
+
+  --sw-green-dot: #3F8460;
+  --sw-green-text: #7FB597;
+  --sw-green-border: rgba(63, 132, 96, 0.36);
+  --sw-green-bg: rgba(63, 132, 96, 0.085);
+  --sw-green-glow: rgba(63, 132, 96, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   1. 3색 키워드 미세 텍스트 강조 (본문 문장 내 RED / YELLOW / GREEN 전용)
+   -------------------------------------------------------------------------- */
+.sig-word-red    { color: var(--sw-red-text) !important; font-weight: 600; }
+.sig-word-yellow { color: var(--sw-yellow-text) !important; font-weight: 600; }
+.sig-word-green  { color: var(--sw-green-text) !important; font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   2. Hero (#hero) — 상단 3색 초미세 헤어라인 & 은은한 좌/우 분위기 글로우
+   -------------------------------------------------------------------------- */
+#hero {
+  background-image:
+    radial-gradient(620px 380px at 12% 28%, rgba(184, 74, 74, 0.045) 0%, transparent 68%),
+    radial-gradient(540px 340px at 52% 14%, rgba(194, 163, 88, 0.038) 0%, transparent 68%),
+    radial-gradient(620px 380px at 88% 72%, rgba(63, 132, 96, 0.05) 0%, transparent 68%) !important;
+}
+
+#hero .decision-preview,
+.report-samples {
+  position: relative;
+}
+
+#hero .decision-preview::before,
+#report-pyramid .report-samples::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(184, 74, 74, 0.62) 0%,
+    rgba(194, 163, 88, 0.62) 50%,
+    rgba(63, 132, 96, 0.62) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   3. 🔴 조사 · 검증 구간 (#method, #method-data) — 톤다운 크림슨 미세 포인트
+   -------------------------------------------------------------------------- */
+#method,
+#method-data {
+  background-image: radial-gradient(640px 400px at 16% 36%, var(--sw-red-glow) 0%, transparent 70%) !important;
+}
+
+#method .section-tag,
+#method-data .section-tag {
+  background: var(--sw-red-bg) !important;
+  border-color: var(--sw-red-border) !important;
+  color: var(--sw-red-text) !important;
+}
+
+#method .section-tag .tag-dot,
+#method-data .section-tag .tag-dot {
+  background: var(--sw-red-dot) !important;
+}
+
+#method .detail-trigger:hover,
+#method-data .detail-trigger:hover {
+  border-color: var(--sw-red-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. 🟡 대안 · 전략 설계 구간 (#process, #report) — 톤다운 브라스 골드 미세 포인트
+   -------------------------------------------------------------------------- */
+#process,
+#report {
+  background-image: radial-gradient(640px 400px at 84% 38%, var(--sw-yellow-glow) 0%, transparent 70%) !important;
+}
+
+#process .section-tag,
+#report .section-tag {
+  background: var(--sw-yellow-bg) !important;
+  border-color: var(--sw-yellow-border) !important;
+  color: var(--sw-yellow-text) !important;
+}
+
+#process .section-tag .tag-dot,
+#report .section-tag .tag-dot {
+  background: var(--sw-yellow-dot) !important;
+}
+
+#process .launch-steps strong {
+  color: var(--sw-yellow-text) !important;
+  border-color: var(--sw-yellow-border) !important;
+}
+
+#process .detail-trigger:hover,
+#report .detail-trigger:hover {
+  border-color: var(--sw-yellow-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. 🟢 실행 · 적용 · 시작 구간 (#report-pyramid, #use-cases, #pricing, #security)
+      — 톤다운 딥 파인 미세 포인트
+   -------------------------------------------------------------------------- */
+#report-pyramid,
+#use-cases,
+#pricing,
+#security {
+  background-image: radial-gradient(640px 400px at 14% 46%, var(--sw-green-glow) 0%, transparent 70%) !important;
+}
+
+#report-pyramid .section-tag,
+#use-cases .section-tag,
+#pricing .section-tag,
+#security .section-tag {
+  background: var(--sw-green-bg) !important;
+  border-color: var(--sw-green-border) !important;
+  color: var(--sw-green-text) !important;
+}
+
+#report-pyramid .section-tag .tag-dot,
+#use-cases .section-tag .tag-dot,
+#pricing .section-tag .tag-dot,
+#security .section-tag .tag-dot {
+  background: var(--sw-green-dot) !important;
+}
+
+#report-pyramid .detail-trigger:hover,
+#use-cases .detail-trigger:hover,
+#pricing .detail-trigger:hover,
+#security .detail-trigger:hover {
+  border-color: var(--sw-green-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. #report-pyramid 4개 보고서 탭 — 파트별 5px 신호등 도트 & 2px 활성 하단 선
+      (p.02 · p.04 = 🔴 조사 / p.12 · p.17 = 🟡 대안·전략)
+   -------------------------------------------------------------------------- */
+#report-pyramid .report-samples [role="tab"] {
+  position: relative !important;
+}
+
+#report-pyramid .report-samples [role="tab"]::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+  opacity: 0.72;
+}
+
+/* 탭 1(p.02) · 탭 2(p.04) = 조사 🔴 */
+#report-pyramid .report-samples [role="tab"]:nth-child(1)::before,
+#report-pyramid .report-samples [role="tab"]:nth-child(2)::before {
+  background: var(--sw-red-dot);
+}
+
+/* 탭 3(p.12) · 탭 4(p.17) = 대안·전략 🟡 */
+#report-pyramid .report-samples [role="tab"]:nth-child(3)::before,
+#report-pyramid .report-samples [role="tab"]:nth-child(4)::before {
+  background: var(--sw-yellow-dot);
+}
+
+#report-pyramid .report-samples [role="tab"][aria-selected="true"]::before {
+  opacity: 1;
+}
+
+/* 활성 탭 하단 2px 초미세 파트 시그널 바 */
+#report-pyramid .report-samples [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 18%;
+  right: 18%;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+}
+
+#report-pyramid .report-samples [role="tab"]:nth-child(1)[aria-selected="true"]::after,
+#report-pyramid .report-samples [role="tab"]:nth-child(2)[aria-selected="true"]::after {
+  background: #992B2B;
+}
+
+#report-pyramid .report-samples [role="tab"]:nth-child(3)[aria-selected="true"]::after,
+#report-pyramid .report-samples [role="tab"]:nth-child(4)[aria-selected="true"]::after {
+  background: #846A2B;
+}
+
+/* 실제 모노톤 보고서 캡처 교체 후 불필요한 채도 저하 필터 완전 제거 */
+#report-pyramid .sample-panel img {
+  filter: none !important;
+}
+
+#pricing .trial-badge::before { background: var(--sw-green-dot); }
+.pyramid-lead span { white-space: nowrap; }
+#report-pyramid [role="tab"] span { background: transparent !important; }
+@media (max-width: 640px) {
+  #report-pyramid [role="tablist"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #report-pyramid [role="tab"] { padding: 10px 2px !important; }
+  #report-pyramid [role="tab"] span { display: inline-block; margin-top: 0; }
+}
+
+/* Keep the glow above full-bleed photography, below the copy. */
+.landing-monochrome .story-section:not(#process)::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  background: transparent !important;
+  background-image: inherit !important;
+  pointer-events: none;
+  z-index: 1;
+}

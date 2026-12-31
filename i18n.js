@@ -384,7 +384,7 @@
     { sel: '#process li:nth-child(3) span', text: 'Get a three-color verdict, three scenarios, VOC and a playbook in 38–44 pages of HTML and PDF.' },
     { sel: '#process li:nth-child(4) span', text: 'Enter field results to see whether your business qualifies for VERIFIED GREEN.' },
     { sel: '#tab-02 span', text: 'Verdict' },
-    { sel: '#panel-02 span:first-of-type', text: 'Business verdict and three paths to improve earnings' },
+    { sel: '#panel-02 span:first-of-type', text: 'Monthly profit, break-even sales and payback period' },
     { sel: '#panel-02 .sample-open', text: 'Enlarge ↗' },
     { sel: '#tab-04 span', text: 'Stress test' },
     { sel: '#panel-04 span:first-of-type', text: 'Optimism check under three scenarios' },
@@ -393,9 +393,9 @@
     { sel: '#panel-12 span:first-of-type', text: 'First offer and responses to objections' },
     { sel: '#panel-12 .sample-open', text: 'Enlarge ↗' },
     { sel: '#tab-17 span', text: 'Competitor VOC' },
-    { sel: '#panel-17 span:first-of-type', text: 'Customer complaints and competitive openings' },
+    { sel: '#panel-17 span:first-of-type', text: 'Competitor pricing and industry reviews' },
     { sel: '#panel-17 .sample-open', text: 'Enlarge ↗' },
-    { sel: '.sample-note', text: 'Actual report output using fictional business and review data. Sample pages are in Korean.' },
+    { sel: '.sample-note', text: 'Report based on research into the office district around Gangnam Station in Seoul. Sample pages are in Korean.' },
     { sel: '#pricing .trial-badge', text: 'Step 0: One free market snapshot per new account (₩0)' },
     { sel: '.site-footer a[href="https://app.hillstone.cc/legal/refund"]', text: 'Refund & point policy' },
     { sel: '.nav-links a[href="#method"]', text: 'Methodology' },
@@ -448,7 +448,7 @@
     // 05 Pyramid Report
     { sel: '#report-pyramid .hero-metric', text: '38–44 pages' },
     { sel: '#report-pyramid .slide-h2', text: 'See what you get' },
-    { sel: '#report-pyramid .slide-sub', text: 'Explore seven parts and an appendix. Start with the verdict (RED / YELLOW / GREEN) and take a look at your first outreach message.' },
+    { sel: '#report-pyramid .slide-sub', html: 'Explore seven parts and an appendix.<br>From the verdict (<span class="sig-word-red">Research RED</span> · <span class="sig-word-yellow">Alternatives YELLOW</span> · <span class="sig-word-green">Action GREEN</span>) to your first customer message.' },
     { sel: '#report-pyramid .detail-trigger', text: 'View the contents +' },
 
     // 06 Use Cases
