@@ -66,45 +66,6 @@ body.landing-monochrome {
   line-height: 1.04;
 }
 
-/* [P0] #process (03 · HOW IT WORKS): 텍스트와 6인 인물 사진 2컬럼 완전 분리 + 모노톤 톤다운 */
-.landing-monochrome #process .section-inner,
-.landing-monochrome #process .process-layout {
-  display: grid !important;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr) !important;
-  gap: 52px !important;
-  align-items: center !important;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 96px 48px 64px;
-}
-
-.landing-monochrome #process .consultant-grid,
-.landing-monochrome #process .council-portraits {
-  position: relative !important;
-  inset: auto !important;
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 12px !important;
-}
-
-.landing-monochrome #process .consultant-card,
-.landing-monochrome #process .council-portraits figure {
-  border-radius: 6px !important;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border: 1px solid var(--m-line-strong);
-  background: #121216;
-}
-
-.landing-monochrome #process .consultant-card img,
-.landing-monochrome #process .council-portraits img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  filter: saturate(0.62) contrast(1.04) brightness(0.92);
-}
-
 /* [P0] #report-pyramid 활성 탭 글자 실종 영구 수정 (모노톤 고대비) */
 .landing-monochrome .report-samples [role="tablist"] {
   display: grid;
@@ -149,19 +110,6 @@ body.landing-monochrome {
   text-wrap: balance;
 }
 
-@media (max-width: 1023px) {
-  .landing-monochrome #process .section-inner,
-  .landing-monochrome #process .process-layout {
-    grid-template-columns: 1fr !important;
-    gap: 28px !important;
-    padding: 88px 20px 48px;
-  }
-  .landing-monochrome #process .consultant-grid,
-  .landing-monochrome #process .council-portraits {
-    gap: 8px !important;
-  }
-}
-
 /* Production keynote markup */
 body.landing-monochrome {--signal-red:#B84A4A;--signal-yellow:#C2A358;--signal-green:#3F8460;--gl-green:#3F8460;--gl-green-solid:#f4f4f5}
 .landing-monochrome .z-near,.landing-monochrome .story-section:after {display:none!important}
@@ -172,10 +120,10 @@ body.landing-monochrome a[data-funnel-cta] {background:#f4f4f5!important;color:#
 .landing-monochrome :is(.btn-pill-ghost,.detail-trigger,.nav-login) {color:#eee!important;background:#18181d!important;border:1px solid #38383e!important}
 .landing-monochrome .story-section .tag-dot {background:#a1a1aa!important;box-shadow:none!important;width:6px;height:6px}
 .landing-monochrome :is(.cover-wordmark span,.section-tag,.launch-steps strong,.slide-h2,.cover-subtitle,.trial-hint) {color:#f4f4f5!important;-webkit-text-fill-color:currentColor!important}
-.landing-monochrome #hero,.landing-monochrome #process {display:grid!important;place-items:center;height:auto!important;min-height:100svh;padding:106px 6vw 90px;gap:4vw}
-.hero-grid,#process.story-section {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.landing-monochrome #hero {display:grid!important;place-items:center;height:auto!important;min-height:100svh;padding:106px 6vw 90px;gap:4vw}
+.hero-grid {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
 .hero-grid {display:grid;align-items:center;gap:5vw;max-width:1280px;width:100%;position:relative;z-index:3}
-#hero .hero-grid .cover-inner,#process.story-section .copy-wrap {position:relative!important;inset:auto!important;width:100%!important;height:auto!important;max-width:none!important;margin:0!important;padding:0!important;text-align:left;align-items:flex-start;transform:none!important}
+#hero .hero-grid .cover-inner {position:relative!important;inset:auto!important;width:100%!important;height:auto!important;max-width:none!important;margin:0!important;padding:0!important;text-align:left;align-items:flex-start;transform:none!important}
 #hero .hero-grid .cover-wordmark {font-size:clamp(40px,6.6vw,100px)}
 #hero .hero-grid :is(.cover-meta,.hero-cta-row) {justify-content:flex-start;flex-wrap:wrap}
 #hero .hero-grid .cover-desc {margin-inline:0}
@@ -189,14 +137,11 @@ body.landing-monochrome a[data-funnel-cta] {background:#f4f4f5!important;color:#
 .decision-preview :is(dt,dd) {border-top:1px solid #303035;padding:13px 0;margin:0}
 .decision-preview dt {color:#a1a1aa}
 .decision-preview dd {text-align:right;font-weight:700}
-#process.story-section .layer-stack,#process.story-section .z-scene,#process.story-section .z-scene img {position:static!important;transform:none!important;inset:auto!important;width:100%!important;height:auto!important;opacity:1!important;mask-image:none!important;object-fit:contain!important;filter:none!important}
-#process.story-section .layer-stack {order:2;z-index:1;filter:saturate(.62)!important}
-#process.story-section .copy-block {max-width:100%;width:100%;transform:none!important}
 body.landing-monochrome .report-samples [role=tab] {color:#bcbcc3!important}
 body.landing-monochrome .report-samples [role=tab][aria-selected=true],body.landing-monochrome .report-samples [role=tab][aria-selected=true] span {background:#f4f4f5!important;color:#09090b!important}
 @media(max-width:960px){
- .hero-grid,#process.story-section {grid-template-columns:minmax(0,1fr)}
- .landing-monochrome #hero,.landing-monochrome #process {padding:90px 22px 54px}
+ .hero-grid {grid-template-columns:minmax(0,1fr)}
+ .landing-monochrome #hero {padding:90px 22px 54px}
  #hero .scroll-cue {display:none}
  #hero .hero-grid .cover-wordmark {font-size:clamp(40px,12vw,82px)}
  .hero-grid {gap:32px}
@@ -207,8 +152,6 @@ body.landing-monochrome .report-samples :is(.sample-open,[role=tab] span) {color
 #pricing .trial-badge {display:inline-flex;align-items:center;gap:8px;background:#141418;border:1px solid #32323a;border-radius:5px;color:#d4d4d8}
 #pricing .trial-badge::before {content:"";width:6px;height:6px;border-radius:50%;background:#3f8460}
 .landing-monochrome .cover-kicker {border-radius:5px!important}
-.landing-monochrome #process.story-section .layer-stack {overflow:hidden;border-radius:6px}
-.landing-monochrome #process.story-section .z-scene img {aspect-ratio:1.13;object-fit:cover!important;object-position:90% center}
 
 .landing-monochrome .nav-auth-group {
   display: inline-flex;

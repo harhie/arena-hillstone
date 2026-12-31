@@ -81,9 +81,9 @@
     },
     "3": {
       "kicker": "03 · HOW IT WORKS",
-      "title": "Four steps and the algorithm",
+      "title": "Four steps in detail",
       "summary": "One free snapshot per new account. You approve the full diagnosis and each reassessment separately.",
-      "template": "process-detail-v75-en"
+      "template": "process-detail-v76-en"
     },
     "axes": {
       kicker: "ANALYSIS CAPABILITIES",
@@ -353,10 +353,7 @@
     { sel: '#mobileDrawer a[href="#use-cases"]', text: 'Industry examples' },
     { sel: '#hero .trial-hint', text: 'First snapshot free · 0P · 4 questions · 15-second scan' },
     { sel: '#hero .cover-meta span:first-child', text: '38–44 page strategy report' },
-    { sel: '#process li:nth-child(1) .gl-p75-step-val', html: 'Scan prices and competitors in about 15 seconds using <strong>SEMAS, KOSIS and Kakao Local</strong>.' },
-    { sel: '#process li:nth-child(2) .gl-p75-step-val', html: '<strong>Six specialized AI agents</strong> cross-check your revenue streams and assumptions.' },
-    { sel: '#process li:nth-child(3) .gl-p75-step-val', html: '<strong>Financial calculations and consistency checks</strong> inform a 38–44 page report.' },
-    { sel: '#process li:nth-child(4) .gl-p75-step-val', html: 'Submit measured results to check eligibility for <strong>VERIFIED GREEN</strong>.' },
+
     { sel: '#tab-02 span', text: 'Verdict' },
     { sel: '#panel-02 span:first-of-type', text: 'Monthly profit, break-even sales and payback period' },
     { sel: '#panel-02 .sample-open', text: 'Enlarge ↗' },
@@ -412,9 +409,10 @@
     { sel: '#method-data .detail-trigger', text: 'View Track Record +' },
 
     // 03 How It Works
-    { sel: '#process .gl-p75-big-num', text: '4 steps' },
-    { sel: '#process .gl-p75-headline', html: 'Public data, Kakao APIs and a <span>3-layer engine</span>' },
-    { sel: '#process .detail-trigger span:first-child', text: 'Explore the four steps and algorithm' },
+    { sel: '#process .hero-metric', text: '4 steps' },
+    { sel: '#process .slide-h2', html: 'Public data &amp; Kakao APIs<br>3-layer validation' },
+    { sel: '#process .slide-sub', text: 'Six AI agents cross-check SEMAS, KOSIS and Kakao Local data. Code checks the numbers from your first market scan through reassessment.' },
+    { sel: '#process .detail-trigger', text: 'Explore all four steps +' },
 
     // 04 10 Core Axes
     { sel: '#report .hero-metric', text: '10 Axes' },
