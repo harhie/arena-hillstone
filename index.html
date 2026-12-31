@@ -1618,6 +1618,7 @@
   <script defer src="/funnel.js"></script>
   <link rel="stylesheet" href="/monochrome-tokens.css">
   <link rel="stylesheet" href="/launch-monochrome.css">
+  <link rel="stylesheet" href="/landing-detail-drawer-monochrome.css">
 </head>
 <body class="landing-monochrome">
   <!-- ─── 상단 네비게이션 ─── -->
@@ -2410,6 +2411,7 @@
         const useEn = window.GREENLIGHT_LANG === 'en' && window.GREENLIGHT_EN_DETAILS && window.GREENLIGHT_EN_DETAILS[key];
         const data = useEn ? window.GREENLIGHT_EN_DETAILS[key] : DETAILS[key];
         if (!data) return;
+        sidebar.dataset.detailId = key;
         currentSidebarReq = { detailId: key, sourceSection };
         const DETAIL_SIGNALS = {
           why: 'red',

@@ -21,8 +21,8 @@
       --text-muted: rgba(255,255,255,0.4);
       --border: rgba(255,255,255,0.08);
       --border-hover: rgba(255,255,255,0.16);
-      --accent: #8e1828;
-      --accent-light: rgba(142,24,40,0.15);
+      --accent: #d4d4d8;
+      --accent-light: rgba(161,161,170,0.15);
       --font: 'Inter', 'Noto Sans KR', sans-serif;
     }
     body {
@@ -61,8 +61,8 @@
     }
     .page-badge {
       display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent-light); border: 1px solid rgba(142,24,40,0.3);
-      color: #e87b87; font-size: 13px; font-weight: 500;
+      background: var(--accent-light); border: 1px solid rgba(161,161,170,0.3);
+      color: #d4d4d8; font-size: 13px; font-weight: 500;
       padding: 6px 14px; border-radius: 20px; margin-bottom: 24px;
     }
     .page-title {
@@ -92,7 +92,7 @@
     .faq-cat-btn:hover, .faq-cat-btn.active {
       background: var(--bg-card); color: var(--text);
     }
-    .faq-cat-btn.active { color: #e87b87; }
+    .faq-cat-btn.active { color: #d4d4d8; }
 
     @media (max-width: 768px) {
       .faq-body { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
@@ -115,7 +115,7 @@
         margin-bottom: 0;
       }
       .faq-cat-btn.active {
-        border-color: rgba(142,24,40,0.55);
+        border-color: rgba(161,161,170,0.55);
         background: var(--accent-light);
         color: #ff9aa6;
       }
@@ -142,7 +142,7 @@
       color: var(--text); font-size: 16px; font-weight: 500; line-height: 1.5;
       transition: color .2s;
     }
-    .faq-question:hover { color: #e87b87; }
+    .faq-question:hover { color: #d4d4d8; }
     .faq-icon {
       flex-shrink: 0; width: 24px; height: 24px;
       border: 1px solid var(--border); border-radius: 50%;
@@ -151,7 +151,7 @@
     }
     .faq-icon svg { transition: transform .3s; }
     .faq-question::-webkit-details-marker { display: none }
-    .faq-item[open] .faq-icon { transform: rotate(45deg); background: var(--accent-light); border-color: #8e1828; }
+    .faq-item[open] .faq-icon { transform: rotate(45deg); background: var(--accent-light); border-color: #d4d4d8; }
     .faq-cat-btn { display: block; text-decoration: none; }
     .faq-category-title { scroll-margin-top: 84px; }
     html:lang(ko) span[lang=en], html:lang(en) span[lang=ko] { display: none; }
@@ -182,6 +182,8 @@
   </style>
   <link rel="stylesheet" href="/launch-readiness.css" />
   <script defer src="/funnel.js"></script>
+<link rel="stylesheet" href="/monochrome-tokens.css">
+<link rel="stylesheet" href="/landing-subpages-monochrome.css">
 </head>
 <body>
 

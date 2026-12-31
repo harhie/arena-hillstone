@@ -1,0 +1,252 @@
+/* ==========================================================================
+   [FIX-11] 랜딩 9개 상세보기 드로어 (#detail-sidebar) 전면 모노톤 통일
+   대상: why, mbb, 2, 3, axes, 4, usecases, 5(전체 요금표), 6(보안)
+   ========================================================================== */
+
+/* 1. 드로어 백드롭 & 메인 패널 (푸른 네이비 배경 폐기 → 순수 매트 옵시디언) */
+#detail-backdrop,
+.sb-backdrop {
+  background: rgba(5, 5, 7, 0.72) !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+#detail-sidebar,
+.detail-sidebar {
+  background: #0C0C0F !important;
+  border-left: 1px solid #232329 !important;
+  border-right: 1px solid #232329 !important;
+  color: #F4F4F5 !important;
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.65) !important;
+}
+
+#detail-sidebar .sb-close,
+#sb-close-btn {
+  border-radius: 5px !important;
+  background: #141418 !important;
+  border: 1px solid #2A2A32 !important;
+  color: #A1A1AA !important;
+}
+
+#detail-sidebar .sb-close:hover,
+#sb-close-btn:hover {
+  background: #1E1E24 !important;
+  border-color: #464652 !important;
+  color: #F4F4F5 !important;
+}
+
+/* 2. 전 드로어 공통 키커·제목·본문 (원색 빨강/노랑/초록 키커 전면 제거 → 모노톤 + 6px 톤다운 도트) */
+#detail-sidebar .sb-kicker,
+#detail-sidebar .sb-sec-kicker {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  color: #8A8A93 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+}
+
+#detail-sidebar .sb-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #71717A;
+  flex-shrink: 0;
+}
+
+/* 섹션 신호등 맥락만 6px 톤다운 도트 1개로 절제 표시 (형광/원색 0%) */
+#detail-sidebar[data-detail-id="why"] .sb-kicker::before,
+#detail-sidebar[data-detail-id="mbb"] .sb-kicker::before,
+#detail-sidebar[data-detail-id="2"] .sb-kicker::before {
+  background: #B84A4A;
+}
+
+#detail-sidebar[data-detail-id="3"] .sb-kicker::before,
+#detail-sidebar[data-detail-id="axes"] .sb-kicker::before,
+#detail-sidebar[data-detail-id="6"] .sb-kicker::before {
+  background: #C2A358;
+}
+
+#detail-sidebar[data-detail-id="4"] .sb-kicker::before,
+#detail-sidebar[data-detail-id="usecases"] .sb-kicker::before,
+#detail-sidebar[data-detail-id="5"] .sb-kicker::before {
+  background: #3F8460;
+}
+
+#detail-sidebar h2,
+#detail-sidebar h3,
+#detail-sidebar .sb-title {
+  color: #FAFAFA !important;
+  letter-spacing: -0.03em !important;
+}
+
+#detail-sidebar p,
+#detail-sidebar li,
+#detail-sidebar .sb-lead {
+  color: #A1A1AA !important;
+}
+
+/* 3. 전 드로어 공통 내부 카드 (큰 곡률 16px → 6px 각진 건축 모노톤 카드) */
+#detail-sidebar .sb-why-card,
+#detail-sidebar .sb-mbb-item,
+#detail-sidebar .sb-step-card,
+#detail-sidebar .sb-axis-card,
+#detail-sidebar .sb-chapter-item,
+#detail-sidebar .sb-usecase-card,
+#detail-sidebar .sb-plan-card,
+#detail-sidebar .sb-sec-card,
+#detail-sidebar .sb-faq-item {
+  background: #121216 !important;
+  border: 1px solid #232329 !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+/* 4. 드로어별 원색(빨강/노랑/초록) 불릿·아이콘·배지 일괄 모노톤화 */
+/* why / mbb / 2 */
+#detail-sidebar .sb-why-card {
+  border-left: 2.5px solid #52525B !important;
+}
+
+#detail-sidebar .sb-mbb-dot,
+#detail-sidebar .sb-bullets li::before {
+  background: #71717A !important; /* 인라인 style="background:var(--signal-red)" 덮어쓰기 */
+  box-shadow: none !important;
+}
+
+/* 3 (4단계) / axes (10축) / 6 (보안) */
+#detail-sidebar .sb-step-num,
+#detail-sidebar .sb-step-badge,
+#detail-sidebar .sb-chapter-num,
+#detail-sidebar .sb-usecase-badge {
+  background: #18181D !important;
+  border: 1px solid #2E2E36 !important;
+  color: #D4D4D8 !important;
+  border-radius: 4px !important;
+}
+
+#detail-sidebar .sb-axis-icon {
+  background: #18181D !important;
+  border: 1px solid #2E2E36 !important;
+  border-radius: 5px !important;
+  color: #D4D4D8 !important;
+}
+
+#detail-sidebar .sb-axis-icon svg,
+#detail-sidebar .sb-axis-icon svg * {
+  stroke: #D4D4D8 !important;
+}
+
+#detail-sidebar .sb-sec-card {
+  border-top: 2px solid #32323A !important;
+}
+
+#detail-sidebar .sb-faq-heading,
+#detail-sidebar .sb-faq-icon {
+  color: #E4E4E7 !important;
+}
+
+/* 5. [핵심] 드로어 #5 '전체 요금표 보기 +' — 형광 초록 100% 제거 & 모노톤 위계 재정립 */
+#detail-sidebar .sb-plan-card {
+  padding: 20px !important;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 추천(BEST) 플랜 카드만 화이트 1.5px 보더로 정갈하게 강조 */
+#detail-sidebar .sb-plan-card.is-best {
+  background: #15151A !important;
+  border: 1.5px solid #F4F4F5 !important;
+}
+
+#detail-sidebar .sb-plan-badge {
+  background: #18181D !important;
+  border: 1px solid #2E2E36 !important;
+  color: #A1A1AA !important;
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+#detail-sidebar .sb-plan-card.is-best .sb-plan-badge {
+  background: #F4F4F5 !important;
+  border-color: #F4F4F5 !important;
+  color: #09090B !important;
+  font-weight: 700 !important;
+}
+
+/* 요금 가격: 형광 초록 → 순수 화이트 고대비 */
+#detail-sidebar .sb-plan-price {
+  color: #FAFAFA !important;
+  letter-spacing: -0.03em !important;
+}
+
+/* 할인율 배지: 형광 초록 → 모노톤 + 미세 톤다운 그린 텍스트만 허용 */
+#detail-sidebar .sb-plan-off {
+  background: #18181D !important;
+  border: 1px solid #2C2C34 !important;
+  color: #d4d4d8 !important;
+  border-radius: 4px !important;
+}
+
+/* 요금표 CTA 버튼 4종: 형광 초록 버튼 전면 폐기 */
+/* 일반 플랜 3종: 고대비 다크 모노톤 Secondary (호버 시 화이트 반전) */
+#detail-sidebar a.sb-plan-cta,
+#detail-sidebar .sb-plan-cta {
+  background: #18181D !important;
+  border: 1px solid #3A3A44 !important;
+  color: #F4F4F5 !important;
+  border-radius: 5px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+#detail-sidebar a.sb-plan-cta:hover,
+#detail-sidebar .sb-plan-cta:hover {
+  background: #F4F4F5 !important;
+  border-color: #F4F4F5 !important;
+  color: #09090B !important;
+}
+
+/* BEST 추천 플랜(피벗·비교 3회권) 버튼만 Primary 화이트 CTA 강조 */
+#detail-sidebar .sb-plan-card.is-best a.sb-plan-cta,
+#detail-sidebar .sb-plan-card.is-best .sb-plan-cta {
+  background: #F4F4F5 !important;
+  border: 1px solid #F4F4F5 !important;
+  color: #09090B !important;
+  font-weight: 700 !important;
+}
+
+#detail-sidebar .sb-plan-card.is-best a.sb-plan-cta:hover,
+#detail-sidebar .sb-plan-card.is-best .sb-plan-cta:hover {
+  background: #FFFFFF !important;
+}
+
+/* 하단 환불·포인트 정책 링크: 형광 초록 → 모노톤 링크 */
+#detail-sidebar .sb-voucher-link,
+#detail-sidebar a[href*="refund"] {
+  color: #D4D4D8 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+}
+
+#detail-sidebar .sb-voucher-link:hover,
+#detail-sidebar a[href*="refund"]:hover {
+  color: #FFFFFF !important;
+}
+
+#detail-sidebar[data-detail-id] {
+  --sb-accent:#d4d4d8;
+  --sb-accent-dark:#414149;
+  --sb-accent-soft:#19191e;
+  --sb-accent-border:#36363e;
+}
+#detail-sidebar :is(.sb-mbb-card,.sb-step,.sb-chapter,.sb-pricing-notes,.sb-kpi,.sb-chart) {
+  background:#141418;border:1px solid #29292f;border-radius:6px;
+}
+#detail-sidebar .sb-pricing-grid .sb-plan-card:not(.is-best) .sb-plan-cta {background:#202026!important;color:#f4f4f5!important}
+#detail-sidebar .sb-pricing-grid .sb-plan-card.is-best .sb-plan-cta {background:#f4f4f5!important;color:#09090b!important}
+#detail-sidebar .sb-pricing-grid .sb-plan-card .sb-plan-badge {background:#26262c!important;color:#eee!important}

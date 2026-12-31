@@ -19,10 +19,10 @@
       --text-sub: rgba(255,255,255,0.65);
       --text-muted: rgba(255,255,255,0.38);
       --border: rgba(255,255,255,0.08);
-      --border-focus: rgba(142,24,40,0.5);
-      --accent: #8e1828;
-      --accent-hover: #a01e30;
-      --accent-light: rgba(142,24,40,0.12);
+      --border-focus: rgba(161,161,170,0.5);
+      --accent: #d4d4d8;
+      --accent-hover: #d4d4d8;
+      --accent-light: rgba(161,161,170,0.12);
       --font: 'Inter', 'Noto Sans KR', sans-serif;
     }
     body {
@@ -58,8 +58,8 @@
     }
     .page-badge {
       display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent-light); border: 1px solid rgba(142,24,40,0.3);
-      color: #e87b87; font-size: 13px; font-weight: 500;
+      background: var(--accent-light); border: 1px solid rgba(161,161,170,0.3);
+      color: #d4d4d8; font-size: 13px; font-weight: 500;
       padding: 6px 14px; border-radius: 20px; margin-bottom: 24px;
     }
     .page-title {
@@ -91,13 +91,13 @@
     .info-card:hover { border-color: rgba(255,255,255,0.15); }
     .info-card-icon {
       width: 40px; height: 40px; border-radius: 10px;
-      background: var(--accent-light); border: 1px solid rgba(142,24,40,0.25);
+      background: var(--accent-light); border: 1px solid rgba(161,161,170,0.25);
       display: flex; align-items: center; justify-content: center;
-      margin-bottom: 14px; color: #e87b87;
+      margin-bottom: 14px; color: #d4d4d8;
     }
     .info-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
     .info-card p { font-size: 14px; color: var(--text-sub); margin: 0; line-height: 1.6; }
-    .info-card a { color: #e87b87; text-decoration: none; }
+    .info-card a { color: #d4d4d8; text-decoration: none; }
     .info-card a:hover { text-decoration: underline; }
 
     .divider { height: 1px; background: var(--border); margin: 32px 0; }
@@ -125,7 +125,7 @@
     @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
 
     label { font-size: 13px; font-weight: 500; color: var(--text-sub); letter-spacing: 0.02em; }
-    label span { color: #e87b87; }
+    label span { color: #d4d4d8; }
 
     input, select, textarea {
       width: 100%;
@@ -139,7 +139,7 @@
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(142,24,40,0.12);
+      box-shadow: 0 0 0 3px rgba(161,161,170,0.12);
     }
     input::placeholder, textarea::placeholder { color: var(--text-muted); }
     select option { background: #111; }
@@ -154,20 +154,20 @@
       border-radius: 5px; cursor: pointer;
       accent-color: var(--accent);
     }
-    .form-check a { color: #e87b87; text-decoration: none; }
+    .form-check a { color: #d4d4d8; text-decoration: none; }
     .form-check a:hover { text-decoration: underline; }
 
     .btn-submit {
       width: 100%;
-      background: linear-gradient(135deg, var(--accent), #a01e30);
+      background: linear-gradient(135deg, var(--accent), #d4d4d8);
       color: white; border: none; border-radius: 10px;
       padding: 16px 24px; font-family: var(--font);
       font-size: 16px; font-weight: 600; cursor: pointer;
       transition: all .25s; display: flex; align-items: center; justify-content: center; gap: 8px;
     }
     .btn-submit:hover {
-      background: linear-gradient(135deg, #a01e30, #b52338);
-      transform: translateY(-1px); box-shadow: 0 8px 24px rgba(142,24,40,0.4);
+      background: linear-gradient(135deg, #d4d4d8, #b52338);
+      transform: translateY(-1px); box-shadow: 0 8px 24px rgba(161,161,170,0.4);
     }
     .btn-submit:active { transform: translateY(0); }
 
@@ -195,6 +195,8 @@
   </style>
   <link rel="stylesheet" href="/launch-readiness.css" />
   <script defer src="/funnel.js"></script>
+<link rel="stylesheet" href="/monochrome-tokens.css">
+<link rel="stylesheet" href="/landing-subpages-monochrome.css">
 </head>
 <body>
 

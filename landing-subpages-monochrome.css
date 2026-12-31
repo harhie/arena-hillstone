@@ -1,0 +1,183 @@
+/* ==========================================================================
+   [FIX-12] 랜딩 서브페이지 4종(faq · terms · privacy · contact) 모노톤 통일
+   구형 버건디(#8e1828 / #a01e30) · 코랄 핑크(#e87b87) 전면 제거
+   ========================================================================== */
+
+:root {
+  --bg: #09090B !important;
+  --surface: #121216 !important;
+  --surface-elevated: #18181D !important;
+  --border: #232329 !important;
+  --border-focus: rgba(244, 244, 245, 0.48) !important;
+  --text: #F4F4F5 !important;
+  --text-muted: #A1A1AA !important;
+  --accent: #F4F4F5 !important;
+  --accent-hover: #FFFFFF !important;
+  --accent-light: rgba(244, 244, 245, 0.08) !important;
+}
+
+html, body {
+  background: #09090B !important;
+  color: #F4F4F5 !important;
+}
+
+/* 상단 페이지 배지 (버건디/핑크 알약 → 모노톤 각진 배지) */
+.page-badge {
+  background: #141418 !important;
+  border: 1px solid #2A2A32 !important;
+  color: #D4D4D8 !important;
+  border-radius: 4px !important;
+}
+
+/* FAQ (faq.html): 카테고리 탭 · 아코디언 활성 질문 · 토글 아이콘 모노톤화 */
+.faq-cat-btn {
+  background: #121216 !important;
+  border: 1px solid #232329 !important;
+  color: #A1A1AA !important;
+  border-radius: 5px !important;
+}
+
+.faq-cat-btn:hover {
+  border-color: #3A3A44 !important;
+  color: #F4F4F5 !important;
+}
+
+.faq-cat-btn.active {
+  background: #F4F4F5 !important;
+  border-color: #F4F4F5 !important;
+  color: #09090B !important;
+  font-weight: 700 !important;
+}
+
+.faq-item {
+  background: #121216 !important;
+  border: 1px solid #232329 !important;
+  border-radius: 6px !important;
+}
+
+.faq-item[open],
+.faq-item.open {
+  border-color: #3A3A44 !important;
+  background: #141419 !important;
+}
+
+.faq-question,
+.faq-question:hover,
+.faq-item[open] .faq-question,
+.faq-item[open] summary {
+  color: #FAFAFA !important;
+}
+
+.faq-icon,
+.faq-item[open] .faq-icon {
+  background: #18181D !important;
+  border: 1px solid #32323A !important;
+  color: #F4F4F5 !important;
+  border-radius: 4px !important;
+}
+
+.faq-answer,
+.faq-answer p {
+  color: #A1A1AA !important;
+}
+
+/* 이용약관(terms.html) · 개인정보 처리방침(privacy.html): 조항 좌측 버건디 선 제거 */
+.legal-section,
+.policy-section,
+article section,
+.terms-article,
+.section-card {
+  background: #121216 !important;
+  border: 1px solid #232329 !important;
+  border-radius: 6px !important;
+}
+
+.legal-section h2,
+.policy-section h2,
+article h2,
+.section-title {
+  border-left-color: #52525B !important; /* 구형 #8e1828 버건디 선 제거 */
+  color: #FAFAFA !important;
+}
+
+.highlight-box,
+.notice-box,
+.policy-highlight {
+  background: #15151A !important;
+  border: 1px solid #2E2E36 !important;
+  border-left: 3px solid #D4D4D8 !important;
+  border-radius: 5px !important;
+  color: #D4D4D8 !important;
+}
+
+/* 문의하기(contact.html): 버건디 제출 버튼 → 화이트 Primary CTA & 코랄 핑크 완전 제거 */
+.info-card {
+  background: #121216 !important;
+  border: 1px solid #232329 !important;
+  border-radius: 6px !important;
+}
+
+.info-card svg,
+.info-card .info-icon,
+.info-card a,
+.required,
+label span,
+.checkbox-group a,
+.consent-label a,
+a[href^="mailto:"] {
+  color: #E4E4E7 !important;
+}
+
+.info-card .info-icon {
+  background: #18181D !important;
+  border: 1px solid #2E2E36 !important;
+  border-radius: 5px !important;
+}
+
+.form-card,
+.contact-form-card {
+  background: #121216 !important;
+  border: 1px solid #232329 !important;
+  border-radius: 6px !important;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+  background: #0E0E12 !important;
+  border: 1px solid #2C2C34 !important;
+  border-radius: 5px !important;
+  color: #F4F4F5 !important;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+  border-color: rgba(244, 244, 245, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(244, 244, 245, 0.10) !important;
+  outline: none !important;
+}
+
+/* 핵심: 문의 제출 버튼 버건디(#8e1828) → v6.0 화이트 Primary CTA */
+button.btn-submit,
+.btn-submit {
+  background: #F4F4F5 !important;
+  border: 1px solid #F4F4F5 !important;
+  color: #09090B !important;
+  border-radius: 5px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+button.btn-submit:hover,
+.btn-submit:hover {
+  background: #FFFFFF !important;
+  color: #09090B !important;
+}
+
+/* 하단 응답 시간 안내 도트: 형광 초록 → 6px 톤다운 딥 파인 */
+.response-dot,
+.status-dot {
+  background: #3F8460 !important;
+  box-shadow: none !important;
+}
