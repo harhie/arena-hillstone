@@ -209,3 +209,67 @@ body.landing-monochrome .report-samples :is(.sample-open,[role=tab] span) {color
 .landing-monochrome .cover-kicker {border-radius:5px!important}
 .landing-monochrome #process.story-section .layer-stack {overflow:hidden;border-radius:6px}
 .landing-monochrome #process.story-section .z-scene img {aspect-ratio:1.13;object-fit:cover!important;object-position:90% center}
+
+.landing-monochrome .nav-auth-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.landing-monochrome .nav-auth-group[hidden] {
+  display: none !important;
+}
+
+.landing-monochrome .nav-auth-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--m-radius-sm, 5px);
+  border: 1px solid #2E2E36;
+  background: transparent;
+  color: #E4E4E7;
+  font-family: var(--m-font, 'Pretendard', sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.landing-monochrome .nav-auth-ghost:hover:not(:disabled) {
+  background: #18181D;
+  border-color: #464652;
+  color: #FFFFFF;
+}
+
+.landing-monochrome .nav-auth-ghost:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.landing-monochrome .site-nav .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media(max-width: 1120px) {
+  .landing-monochrome .nav-links {display:none}
+  .landing-monochrome .nav-hamburger {display:flex}
+}
+@media(max-width: 540px) {
+  .landing-monochrome .site-nav .nav-inner {padding-inline:10px;gap:4px}
+  .landing-monochrome .site-nav :is(.nav-right,.nav-auth-group) {gap:4px}
+  .landing-monochrome .site-nav :is(.nav-auth-ghost,.nav-cta) {padding:0 8px;font-size:12px}
+  .landing-monochrome .site-nav .nav-brand {font-size:16px;gap:4px}
+}
+@media(max-width: 400px) {
+  .landing-monochrome .site-nav .nav-brand>span {display:none}
+}

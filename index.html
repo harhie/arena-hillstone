@@ -1617,7 +1617,7 @@
   <link rel="stylesheet" href="/web-v5.css" />
   <script defer src="/funnel.js"></script>
   <link rel="stylesheet" href="/monochrome-tokens.css">
-  <link rel="stylesheet" href="/launch-monochrome.css">
+  <link rel="stylesheet" href="/launch-monochrome.css?v=65">
   <link rel="stylesheet" href="/landing-detail-drawer-monochrome.css">
   <link rel="stylesheet" href="/launch-signal-whisper-v63.css">
 </head>
@@ -1641,7 +1641,42 @@
           <button type="button" class="lang-btn active" data-lang="ko" aria-pressed="true">KO</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <a href="https://app.hillstone.cc/consulting-intake?start=1" data-funnel-cta="nav" class="nav-cta">무료 체험</a>
+        <!-- 비로그인 상태: [로그인] + [무료 체험] -->
+        <div class="nav-auth-group" data-auth-view="guest">
+          <a
+            href="https://app.hillstone.cc/"
+            class="nav-auth-ghost"
+            data-i18n="nav_login"
+          >
+            로그인
+          </a>
+          <a
+            href="https://app.hillstone.cc/consulting-intake?start=1"
+            data-funnel-cta="nav" class="nav-cta"
+            data-i18n="nav_free_trial"
+          >
+            무료 체험
+          </a>
+        </div>
+
+        <!-- 로그인 상태: [로그아웃] + [대시보드 →] (초기 hidden, 세션 확인 후 자동 표시) -->
+        <div class="nav-auth-group" data-auth-view="authenticated" hidden>
+          <button
+            type="button"
+            id="landing-logout-btn"
+            class="nav-auth-ghost"
+            data-i18n="nav_logout"
+          >
+            로그아웃
+          </button>
+          <a
+            href="https://app.hillstone.cc/"
+            class="nav-cta"
+            data-i18n="nav_dashboard"
+          >
+            대시보드 →
+          </a>
+        </div>
         <button type="button" class="nav-hamburger" id="mobileMenuBtn" aria-controls="mobileDrawer" aria-label="메뉴 열기" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -2623,6 +2658,7 @@
       });
     })();
   </script>
-  <script src="i18n.js?v=63"></script>
+  <script src="i18n.js?v=65"></script>
+  <script src="nav-auth-state.js?v=65"></script>
 </body>
 </html>

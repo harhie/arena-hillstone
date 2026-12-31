@@ -403,7 +403,10 @@
     { sel: '.nav-links a[href="#report"]', text: 'Analysis & Report' },
     { sel: '.nav-links a[href="#pricing"]', text: 'Pricing' },
     { sel: '.nav-links a[href="#security"]', text: 'Security' },
-    { sel: '.nav-cta', text: 'Free trial' },
+    { sel: '[data-i18n="nav_free_trial"]', text: 'Free trial' },
+    { sel: '[data-i18n="nav_login"]', text: 'Log in' },
+    { sel: '[data-i18n="nav_logout"]', text: 'Log out' },
+    { sel: '[data-i18n="nav_dashboard"]', text: 'Dashboard →' },
 
     { sel: '#mobileDrawer a[href="#method"]', text: 'Methodology (12 Frameworks · 1,000+ Data)' },
     { sel: '#mobileDrawer a[href="#process"]', text: 'How it works (4 steps · free first snapshot)' },
