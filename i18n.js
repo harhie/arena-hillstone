@@ -263,7 +263,7 @@
           origPrice: "KRW 59,000",
           price: "KRW 19,900",
           off: "66% OFF",
-          meta: "KRW 19,900 / case · 1 per account",
+          meta: "KRW 19,900 / case · 1 per account · 1 year",
           desc: "One-time introductory offer for first-time founders and early-stage builders.",
           ctaText: "Get Started",
           best: false
@@ -275,7 +275,7 @@
           origPrice: "KRW 59,000",
           price: "KRW 39,000",
           off: "34% OFF",
-          meta: "KRW 39,000 / case · Launch discount",
+          meta: "KRW 39,000 / case · Launch discount · 1 year",
           desc: "Ideal for validating a single business idea and receiving a full executive report.",
           ctaText: "Get Started",
           best: false
@@ -287,7 +287,7 @@
           origPrice: "KRW 177,000",
           price: "KRW 89,000",
           off: "50% OFF",
-          meta: "Approx. KRW 29,667 / case · 90 days",
+          meta: "Approx. KRW 29,667 / case · Valid for 1 year",
           desc: "Recommended for comparing 3 candidate ideas or iterating on pricing and pivot scenarios.",
           ctaText: "Start with 3-Pack",
           best: true
@@ -299,7 +299,7 @@
           origPrice: "KRW 590,000",
           price: "KRW 249,000",
           off: "58% OFF",
-          meta: "KRW 24,900 / case · 180 days",
+          meta: "KRW 24,900 / case · Valid for 1 year",
           desc: "Built for consultants, accelerators, and corporate strategy teams running multiple evaluations.",
           ctaText: "Get Started",
           best: false
@@ -316,7 +316,7 @@
         policyTitle: "Follow-up & point policy",
         policy: [
           "Second assessment using measured results: 5P per reassessment of an existing report",
-          "Packages are valid for 90 or 180 days as displayed at purchase. Unused purchases are fully refundable. Recovery from system errors is free.",
+          "Packages are valid for one year from purchase. Unused purchases are fully refundable. Recovery from system errors is free.",
           "Once delivery starts or is complete, refunds may be restricted subject to notice, consent and applicable law. Statutory rights for undelivered or defective content remain."
         ],
         voucherLabel: "Refund & point policy →",
