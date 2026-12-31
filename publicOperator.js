@@ -7,5 +7,5 @@ export const publicOperator = Object.freeze({
   address: '경기도 성남시 분당구 판교로289번길 20, 1동 6층(삼평동, 판교테크노밸리 스타트업 캠퍼스)',
   supportEmail: 'contact@hillstone.cc',
   supportPhone: '',
-  privacyOfficer: '',
+  privacyOfficer: '황라열',
 });
