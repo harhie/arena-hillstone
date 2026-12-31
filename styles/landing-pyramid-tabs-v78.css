@@ -1,6 +1,6 @@
 #report-pyramid .report-samples { container-type: inline-size; }
 #report-pyramid .report-samples [role="tablist"] {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 6px;
 }
 #report-pyramid .report-samples [role="tab"] {
@@ -11,7 +11,7 @@
 #report-pyramid .report-samples [role="tab"] span {
   display: block;
   margin-top: 3px;
-  font-size: clamp(10px, 2.05cqw, 13px);
+  font-size: clamp(10px, 1.95cqw, 13px);
   letter-spacing: -.03em;
 }
 #report-pyramid .sample-open { white-space: nowrap; }
