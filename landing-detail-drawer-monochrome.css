@@ -193,8 +193,7 @@
 
 /* 요금표 CTA 버튼 4종: 형광 초록 버튼 전면 폐기 */
 /* 일반 플랜 3종: 고대비 다크 모노톤 Secondary (호버 시 화이트 반전) */
-#detail-sidebar a.sb-plan-cta,
-#detail-sidebar .sb-plan-cta {
+#detail-sidebar .sb-pricing-grid .sb-plan-card .sb-plan-cta {
   background: #18181D !important;
   border: 1px solid #3A3A44 !important;
   color: #F4F4F5 !important;
@@ -204,8 +203,7 @@
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
 }
 
-#detail-sidebar a.sb-plan-cta:hover,
-#detail-sidebar .sb-plan-cta:hover {
+#detail-sidebar .sb-pricing-grid .sb-plan-card:not(.is-best) .sb-plan-cta:is(:hover,:focus-visible) {
   background: #F4F4F5 !important;
   border-color: #F4F4F5 !important;
   color: #09090B !important;
@@ -247,6 +245,4 @@
 #detail-sidebar :is(.sb-mbb-card,.sb-step,.sb-chapter,.sb-pricing-notes,.sb-kpi,.sb-chart) {
   background:#141418;border:1px solid #29292f;border-radius:6px;
 }
-#detail-sidebar .sb-pricing-grid .sb-plan-card:not(.is-best) .sb-plan-cta {background:#202026!important;color:#f4f4f5!important}
-#detail-sidebar .sb-pricing-grid .sb-plan-card.is-best .sb-plan-cta {background:#f4f4f5!important;color:#09090b!important}
 #detail-sidebar .sb-pricing-grid .sb-plan-card .sb-plan-badge {background:#26262c!important;color:#eee!important}
