@@ -360,10 +360,13 @@
     { sel: '#tab-04 span', text: 'Stress test' },
     { sel: '#panel-04 span:first-of-type', text: 'Optimism check under three scenarios' },
     { sel: '#panel-04 .sample-open', text: 'Enlarge ↗' },
+    { sel: '#tab-10 span', text: 'Profit chart' },
+    { sel: '#panel-10 span:first-of-type', text: 'Monthly profit before and after improvements (Waterfall)' },
+    { sel: '#panel-10 .sample-open', text: 'Enlarge ↗' },
     { sel: '#tab-12 span', text: 'Playbook' },
     { sel: '#panel-12 span:first-of-type', text: 'First offer and responses to objections' },
     { sel: '#panel-12 .sample-open', text: 'Enlarge ↗' },
-    { sel: '#tab-17 span', text: 'Competitor VOC' },
+    { sel: '#tab-17 span', text: 'Rival reviews' },
     { sel: '#panel-17 span:first-of-type', text: 'Competitor pricing and industry reviews' },
     { sel: '#panel-17 .sample-open', text: 'Enlarge ↗' },
     { sel: '.sample-note', text: 'Report based on research into the office district around Gangnam Station in Seoul. Sample pages are in Korean.' },
@@ -423,7 +426,7 @@
     // 05 Pyramid Report
     { sel: '#report-pyramid .hero-metric', text: '38–44 pages' },
     { sel: '#report-pyramid .slide-h2', text: 'See what you get' },
-    { sel: '#report-pyramid .slide-sub', html: 'Explore seven parts and an appendix.<br>From the verdict (<span class="sig-word-red">Research RED</span> · <span class="sig-word-yellow">Alternatives YELLOW</span> · <span class="sig-word-green">Action GREEN</span>) to your first customer message.' },
+    { sel: '#report-pyramid .slide-sub', html: 'Explore seven parts and an appendix.<br>From the verdict (<span class="sig-word-red">Research RED</span> · <span class="sig-word-yellow">Alternatives YELLOW</span> · <span class="sig-word-green">Action GREEN</span>) through the profit waterfall chart to your first customer message.' },
     { sel: '#report-pyramid .detail-trigger', text: 'View the contents +' },
 
     // 06 Use Cases

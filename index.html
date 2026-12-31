@@ -1613,7 +1613,8 @@
   <link rel="stylesheet" href="/monochrome-tokens.css">
   <link rel="stylesheet" href="/launch-monochrome.css?v=76">
   <link rel="stylesheet" href="/landing-detail-drawer-monochrome.css">
-  <link rel="stylesheet" href="/launch-signal-whisper-v63.css">
+  <link rel="stylesheet" href="/launch-signal-whisper-v63.css?v=77">
+  <link rel="stylesheet" href="/styles/landing-pyramid-5tabs-v77.css">
   <link rel="stylesheet" href="/styles/landing-process-unified-v76.css">
 </head>
 <body class="landing-monochrome">
@@ -1831,7 +1832,7 @@
           <div class="hero-metric">38~44장</div>
           <h2 class="slide-h2">먼저 보고 결정하세요</h2>
           <p class="slide-sub pyramid-lead">7개 PART와 부록으로 구성한 실제 진단 결과입니다.<br>
-            3색 신호등(<span class="sig-word-red">조사 RED</span> · <span class="sig-word-yellow">대안 YELLOW</span> · <span class="sig-word-green">실행 GREEN</span>) 판정부터 첫 고객에게 보낼 문안까지 살펴보세요.</p>
+            3색 신호등(<span class="sig-word-red">조사 RED</span> · <span class="sig-word-yellow">대안 YELLOW</span> · <span class="sig-word-green">실행 GREEN</span>) 판정부터 손익 브릿지 그래프, 첫 고객에게 보낼 문안까지 살펴보세요.</p>
           <div class="action-row">
             <button type="button" class="detail-trigger" data-detail-id="4">보고서 목차 보기 +</button>
           </div>
@@ -1840,6 +1841,7 @@
           <div role="tablist" aria-label="보고서 미리보기">
             <button type="button" id="tab-02" role="tab" aria-controls="panel-02" aria-selected="true" tabindex="0">p.02 <span>핵심 판정표</span></button>
             <button type="button" id="tab-04" role="tab" aria-controls="panel-04" aria-selected="false" tabindex="-1">p.04 <span>스트레스 테스트</span></button>
+            <button type="button" id="tab-10" role="tab" aria-controls="panel-10" aria-selected="false" tabindex="-1">p.10 <span>손익 그래프</span></button>
             <button type="button" id="tab-12" role="tab" aria-controls="panel-12" aria-selected="false" tabindex="-1">p.12 <span>실전 키트</span></button>
             <button type="button" id="tab-17" role="tab" aria-controls="panel-17" aria-selected="false" tabindex="-1">p.17 <span>경쟁사 VOC</span></button>
           </div>
@@ -1853,6 +1855,12 @@
             <a href="/assets/p4.png?v=63" target="_blank" rel="noopener">
               <img src="/assets/p4.png?v=63" alt="낙관 편향 경고와 세 가지 시나리오" loading="lazy" width="1920" height="1080" />
               <span>낙관 편향 경고와 세 가지 시나리오</span><span class="sample-open">확대 ↗</span>
+            </a>
+          </div>
+          <div class="sample-panel" role="tabpanel" aria-labelledby="tab-10" id="panel-10" hidden>
+            <a href="/assets/p10.png" target="_blank" rel="noopener">
+              <img src="/assets/p10.png" alt="개선 전·후 월 손익 변화 브릿지 그래프 (Waterfall)" loading="lazy" width="1920" height="1080" />
+              <span>개선 전·후 월 손익 변화 브릿지 그래프 (Waterfall)</span><span class="sample-open">확대 ↗</span>
             </a>
           </div>
           <div class="sample-panel" role="tabpanel" aria-labelledby="tab-12" id="panel-12" hidden>
@@ -2745,6 +2753,11 @@
 
       const tabs = Array.from(document.querySelectorAll('.report-samples [role="tab"]'));
       function selectSample(active) {
+        const list = active.parentElement;
+        if (list.scrollWidth > list.clientWidth) {
+          const offset = active.getBoundingClientRect().left - list.getBoundingClientRect().left;
+          list.scrollBy({ left: offset - (list.clientWidth - active.offsetWidth) / 2 });
+        }
         for (const tab of tabs) {
           const selected = tab === active;
           tab.setAttribute('aria-selected', String(selected));
@@ -2783,7 +2796,7 @@
       });
     })();
   </script>
-  <script src="i18n.js?v=76"></script>
+  <script src="i18n.js?v=77"></script>
   <script src="nav-auth-state.js?v=65"></script>
 </body>
 </html>

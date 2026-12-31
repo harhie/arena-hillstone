@@ -1,0 +1,33 @@
+#report-pyramid .report-samples { container-type: inline-size; }
+#report-pyramid .report-samples [role="tablist"] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+#report-pyramid .report-samples [role="tab"] {
+  min-width: 0;
+  padding: 10px 1px !important;
+  white-space: nowrap;
+}
+#report-pyramid .report-samples [role="tab"] span {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(10px, 2.05cqw, 13px);
+  letter-spacing: -.03em;
+}
+#report-pyramid .sample-open { white-space: nowrap; }
+@media (max-width: 640px) {
+  #report-pyramid .report-samples [role="tablist"] {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 5px;
+  }
+  #report-pyramid .report-samples [role="tab"] {
+    flex: 0 0 108px;
+    scroll-snap-align: center;
+  }
+  #report-pyramid .report-samples [role="tab"] span { font-size: 12px; }
+  @media (prefers-reduced-motion: no-preference) {
+    #report-pyramid .report-samples [role="tablist"] { scroll-behavior: smooth; }
+  }
+}

@@ -173,16 +173,18 @@
   opacity: 0.72;
 }
 
-/* 탭 1(p.02) · 탭 2(p.04) = 조사 🔴 */
-#report-pyramid .report-samples [role="tab"]:nth-child(1)::before,
-#report-pyramid .report-samples [role="tab"]:nth-child(2)::before {
-  background: var(--sw-red-dot);
+#report-pyramid .report-samples :is(#tab-02, #tab-04, #tab-10) {
+  --sample-dot: #B84A4A;
+  --sample-bar: #992B2B;
 }
 
-/* 탭 3(p.12) · 탭 4(p.17) = 대안·전략 🟡 */
-#report-pyramid .report-samples [role="tab"]:nth-child(3)::before,
-#report-pyramid .report-samples [role="tab"]:nth-child(4)::before {
-  background: var(--sw-yellow-dot);
+#report-pyramid .report-samples :is(#tab-12, #tab-17) {
+  --sample-dot: #C2A358;
+  --sample-bar: #846A2B;
+}
+
+#report-pyramid .report-samples [role="tab"]::before {
+  background: var(--sample-dot);
 }
 
 #report-pyramid .report-samples [role="tab"][aria-selected="true"]::before {
@@ -198,16 +200,7 @@
   right: 18%;
   height: 2px;
   border-radius: 2px 2px 0 0;
-}
-
-#report-pyramid .report-samples [role="tab"]:nth-child(1)[aria-selected="true"]::after,
-#report-pyramid .report-samples [role="tab"]:nth-child(2)[aria-selected="true"]::after {
-  background: #992B2B;
-}
-
-#report-pyramid .report-samples [role="tab"]:nth-child(3)[aria-selected="true"]::after,
-#report-pyramid .report-samples [role="tab"]:nth-child(4)[aria-selected="true"]::after {
-  background: #846A2B;
+  background: var(--sample-bar);
 }
 
 /* 실제 모노톤 보고서 캡처 교체 후 불필요한 채도 저하 필터 완전 제거 */
