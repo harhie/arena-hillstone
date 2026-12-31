@@ -216,3 +216,22 @@ body.landing-monochrome .report-samples :is(.sample-open,[role=tab] span) {color
 @media(max-width: 400px) {
   .landing-monochrome .site-nav .nav-brand>span {display:none}
 }
+
+#security .copy-block {
+  max-width: 780px;
+}
+
+#security .slide-h2 {
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+#security .slide-sub {
+  max-width: 660px;
+  margin-left: auto;
+  margin-right: auto;
+  word-break: keep-all;
+}
+@media (max-width: 600px) {
+  #security .slide-h2 { font-size: clamp(17px, 5.3vw, 30px); }
+}

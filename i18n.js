@@ -300,46 +300,46 @@
     },
     "6": {
       "kicker": "SECURITY & CONFIDENTIALITY",
-      "title": "Four ways to protect your information",
-      "summary": "Manage what you enter, who sees your report, how you share it and when to request deletion.",
+      "title": "Four principles for protecting your business idea",
+      "summary": "Learn what AI processes, what we encrypt, how to share reports and what rights you retain.",
       "securityCards": [
         {
-          "kicker": "01 · INPUT",
-          "title": "Enter only what is needed",
-          "desc": "Use customer groups, volumes and prices instead of personal details. AI analysis and market research use information about your business and your answers."
+          "kicker": "01 · AI ANALYSIS",
+          "title": "Share only what is needed",
+          "desc": "We use your business details and answers for AI analysis and market research. Leave out unnecessary personal data and trade secrets."
         },
         {
-          "kicker": "02 · ACCOUNT",
-          "title": "Manage your account and files",
-          "desc": "Sign in to resume saved answers in ongoing sessions. Sign out and check for downloaded files before leaving a shared computer."
+          "kicker": "02 · ENCRYPTION",
+          "title": "Encryption in transit and for field notes",
+          "desc": "We use HTTPS and encrypt execution plan notes on the server before storing them."
         },
         {
-          "kicker": "03 · CONTROL",
-          "title": "Read-only access",
-          "desc": "Send the PIN separately from the report link. Revoke the link once you finish sharing."
+          "kicker": "03 · ACCESS CONTROL",
+          "title": "PIN-protected read-only sharing",
+          "desc": "Send the link and PIN separately. Revoke the link after review."
         },
         {
-          "kicker": "04 · DATA",
-          "title": "Deletion and retention",
-          "desc": "Removing a session from the list does not permanently erase server records immediately. Use Contact for deletion requests."
+          "kicker": "04 · RIGHTS & DELETION",
+          "title": "Your rights and deletion requests",
+          "desc": "You retain intellectual property rights to your input. We use it only to provide the service. Commercial resale of reports requires prior permission."
         }
       ],
       "securityFaqs": [
         {
-          "q": "Q. What information is used for analysis?",
-          "a": "AI processes your business information, answers and public research. Avoid entering personal data or trade secrets. Check the privacy policy for details."
+          "q": "Q. What should I provide?",
+          "a": "Describe customer groups, expected sales and prices instead of individual names or contact details."
         },
         {
-          "q": "Q. How can I leave feedback?",
-          "a": "Rate the report with stars and optional tags. You do not need to submit your business idea again."
+          "q": "Q. How are field notes protected?",
+          "a": "We encrypt execution plan notes using AES-256-GCM. Protect any files you download separately."
         },
         {
           "q": "Q. What happens when I revoke a link?",
-          "a": "The report can no longer be opened with that link. Revocation does not remove copies that recipients have already saved separately."
+          "a": "The link no longer opens the report. Copies saved by recipients remain available to them."
         },
         {
-          "q": "Q. Who owns my inputs and how may I use the output?",
-          "a": "You retain rights to your input. See the terms for permitted uses in providing the service and restrictions such as resale of reports."
+          "q": "Q. How can I request deletion?",
+          "a": "Removing a session from the list does not immediately erase server records. Request deletion of personal data through account settings or Contact."
         }
       ]
     }
@@ -447,8 +447,8 @@
 
     // 08 Security
     { sel: '#security .hero-metric', text: '100%' },
-    { sel: '#security .slide-h2', html: 'Report sharing is<br />your decision' },
-    { sel: '#security .slide-sub', text: 'Create a read-only link when you want another opinion. Require a PIN and revoke access when the review is over.' },
+    { sel: '#security .slide-h2', html: 'Your unpublished business idea<br />is protected by strong security' },
+    { sel: '#security .slide-sub', text: 'Hesitant to share your business concept, costs and revenue structure? GreenLight uses encryption and access controls to protect your confidential business information and your rights.' },
     { sel: '#security .btn-pill-primary', text: 'Try it free →' },
     { sel: '#security .detail-trigger', text: '4 Security Principles & FAQ +' },
 
