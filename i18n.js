@@ -504,6 +504,29 @@
     koSectionNames[sec.id] = sec.dataset.sectionName || '';
   });
 
+  function styleGreenLightNames(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.data.includes('GreenLight') && !node.parentElement.closest('script,style,textarea,code')) nodes.push(node);
+    }
+    for (const node of nodes) {
+      const fragment = document.createDocumentFragment();
+      node.data.split('GreenLight').forEach((text, i) => {
+        if (i) {
+          const mark = document.createElement('span');
+          mark.style.whiteSpace = 'nowrap';
+          mark.innerHTML = '<span class="w-green">Green</span><span class="w-light">Light</span>';
+          fragment.append(mark);
+        }
+        fragment.append(text);
+      });
+      node.replaceWith(fragment);
+    }
+  }
+  window.styleGreenLightNames = styleGreenLightNames;
+
   function applyLang(lang, updateUrl) {
     const isEn = lang === 'en';
     window.GREENLIGHT_LANG = isEn ? 'en' : 'ko';
@@ -523,6 +546,7 @@
       }
     });
 
+    styleGreenLightNames(document.body);
     document.querySelectorAll('.sample-panel img').forEach(img => {
       img.alt = img.nextElementSibling.textContent;
     });
@@ -588,5 +612,7 @@
   }
   if (initialLang === 'en') {
     applyLang('en', false);
+  } else {
+    styleGreenLightNames(document.body);
   }
 })();
